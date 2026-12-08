@@ -1,90 +1,125 @@
 [
   {
-    "ids": ["y0low"],
-    "version": "original",
+    "ids": [
+      "y0low"
+    ],
+    "version": [
+      "original"
+    ],
     "artista": "Queen",
     "titulo": "I Want To Break Free",
     "album": "The Works",
     "lanzamiento": "1984-04-02",
     "genero": "Rock",
-    "youtube_urls": ["https://www.youtube.com/watch?v=fJ9rUzIMcZQ"]
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=fJ9rUzIMcZQ"
+    ]
   },
   {
-    "ids": ["HIT_002"],
-    "version": "original",
+    "ids": [
+      "HIT_002"
+    ],
+    "version": [
+      "original"
+    ],
     "artista": "Michael Jackson",
     "titulo": "Billie Jean",
     "album": "Thriller",
     "lanzamiento": "1982-11-30",
     "genero": "Pop",
-    "youtube_urls": ["https://www.youtube.com/watch?v=Zi_XLOBDo_Y"]
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=Zi_XLOBDo_Y"
+    ]
   },
   {
-    "ids": ["HIT_003"],
-    "version": "original",
+    "ids": [
+      "HIT_003"
+    ],
+    "version": [
+      "original"
+    ],
     "artista": "ABBA",
     "titulo": "Dancing Queen",
     "album": "Arrival",
     "lanzamiento": "1976-08-16",
     "genero": "Disco",
-    "youtube_urls": ["https://www.youtube.com/watch?v=xFrGuyw1V8s"]
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=xFrGuyw1V8s"
+    ]
   },
   {
-    "ids": ["HIT_004"],
-    "version": "original",
-    "artista": "Nirvana",
-    "titulo": "Smells Like Teen Spirit",
-    "album": "Nevermind",
-    "lanzamiento": "1991-09-10",
-    "genero": "Grunge",
-    "youtube_urls": ["https://www.youtube.com/watch?v=hTWKbfoikeg"]
-  },
-  {
-    "ids": ["HIT_005", "porta"],
-    "version": "original",
+    "ids": [
+      "HIT_005",
+      "porta"
+    ],
+    "version": [
+      "original"
+    ],
     "artista": "The Killers",
     "titulo": "Mr. Brightside",
     "album": "Hot Fuss",
     "lanzamiento": "2003-09-29",
     "genero": "Rock alternativo",
-    "youtube_urls": ["https://www.youtube.com/watch?v=gGdGFtwCN0k",
-                  "https://youtu.be/gGdGFtwCNBE?list=RDgGdGFtwCNBE"]
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=gGdGFtwCN0k",
+      "https://youtu.be/gGdGFtwCNBE?list=RDgGdGFtwCNBE"
+    ]
   },
   {
-    "ids": ["HIT_006"],
-    "version": "original",
+    "ids": [
+      "HIT_006"
+    ],
+    "version": [
+      "original"
+    ],
     "artista": "Soda Stereo",
     "titulo": "De Música Ligera",
     "album": "Canción Animal",
     "lanzamiento": "1990-08-07",
     "genero": "Rock en español",
-    "youtube_urls": ["https://www.youtube.com/watch?v=T_FkEw27XJ0"]
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=T_FkEw27XJ0"
+    ]
   },
   {
-    "ids": ["HIT_007"],
-    "version": "original",
+    "ids": [
+      "HIT_007"
+    ],
+    "version": [
+      "original"
+    ],
     "artista": "Bon Jovi",
     "titulo": "Livin' On A Prayer",
     "album": "Slippery When Wet",
     "lanzamiento": "1986-10-31",
     "genero": "Hard rock",
-    "youtube_urls": ["https://www.youtube.com/watch?v=lDK9QqIzhwk"]
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=lDK9QqIzhwk"
+    ]
   },
   {
-    "ids": ["HIT_008"],
-    "version": "original",
+    "ids": [
+      "HIT_008"
+    ],
+    "version": [
+      "original"
+    ],
     "artista": "Dua Lipa",
     "titulo": "Levitating",
     "album": "Future Nostalgia",
     "lanzamiento": "2020-03-27",
     "genero": "Dance-pop",
-    "youtube_urls": ["https://www.youtube.com/watch?v=TUVcZfQe-Kw"]
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=TUVcZfQe-Kw"
+    ]
   },
   {
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00308"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Mumford & Sons",
     "titulo": "I Will Wait",
     "album": "Babel",
@@ -98,7 +133,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00307"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Cream",
     "titulo": "White Room",
     "album": "Wheels of Fire",
@@ -112,7 +149,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00306"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Lynyrd Skynyrd",
     "titulo": "Sweet Home Alabama",
     "album": "Second Helping",
@@ -126,7 +165,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00305"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Simon & Garfunkel",
     "titulo": "Bridge over Troubled Water",
     "album": "Bridge over Troubled Water",
@@ -140,7 +181,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00304"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Aerosmith",
     "titulo": "Walk This Way",
     "album": "Toys in the Attic",
@@ -154,7 +197,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00303"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "The Champs",
     "titulo": "Tequila",
     "album": "Go! Champs! Go!",
@@ -168,7 +213,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00302"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "The Mamas & the Papas",
     "titulo": "Monday, Monday",
     "album": "If You Can Believe Your Eyes and Ears",
@@ -182,7 +229,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00301"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "The Weeknd",
     "titulo": "Blinding Lights",
     "album": "After Hours",
@@ -196,7 +245,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00300"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "AC/DC",
     "titulo": "You Shook Me All Night Long",
     "album": "Back in Black",
@@ -210,7 +261,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00299"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Missy Elliott",
     "titulo": "Work It",
     "album": "Under Construction",
@@ -224,7 +277,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00298"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Commodores",
     "titulo": "Easy",
     "album": "Commodores",
@@ -238,7 +293,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00297"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Three Dog Night",
     "titulo": "Joy to the World",
     "album": "Naturally",
@@ -252,7 +309,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00296"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Fergie feat. Ludacris",
     "titulo": "Glamorous",
     "album": "The Dutchess",
@@ -266,7 +325,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00295"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Jan & Dean",
     "titulo": "Surf City",
     "album": "Surf City",
@@ -280,7 +341,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00294"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Miley Cyrus",
     "titulo": "Wrecking Ball",
     "album": "Bangerz",
@@ -294,7 +357,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00293"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Trampled by Turtles",
     "titulo": "Wait So Long",
     "album": "Palomino",
@@ -308,7 +373,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00292"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Doja Cat",
     "titulo": "Say So",
     "album": "Hot Pink",
@@ -322,7 +389,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00291"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Tones and I",
     "titulo": "Dance Monkey",
     "album": "The Kids Are Coming",
@@ -336,7 +405,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00290"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Russell Dickerson feat. Jake Scott",
     "titulo": "She Likes It",
     "album": "She Likes It",
@@ -350,7 +421,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00289"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Meat Loaf",
     "titulo": "Paradise by the Dashboard Light",
     "album": "Bat Out of Hell",
@@ -364,7 +437,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00288"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Culture Beat",
     "titulo": "Mr. Vain",
     "album": "Serenity",
@@ -378,7 +453,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00287"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Lady Gaga",
     "titulo": "Poker Face",
     "album": "The Fame",
@@ -392,7 +469,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00286"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Chic",
     "titulo": "Le Freak",
     "album": "C'est Chic",
@@ -406,7 +485,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00309"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "John Legend",
     "titulo": "All of Me",
     "album": "Love in the Future",
@@ -420,7 +501,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00284"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Looking Glass",
     "titulo": "Brandy (You're a Fine Girl)",
     "album": "Looking Glass",
@@ -434,7 +517,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00283"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Lewis Capaldi",
     "titulo": "Someone You Loved",
     "album": "Divinely Uninspired to a Hellish Extent",
@@ -448,7 +533,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00282"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Post Malone feat. Doja Cat",
     "titulo": "I Like You (A Happier Song)",
     "album": "Twelve Carat Toothache",
@@ -462,7 +549,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00281"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "David Bowie",
     "titulo": "Life on Mars?",
     "album": "Hunky Dory",
@@ -476,7 +565,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00280"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Hot Chocolate",
     "titulo": "You Sexy Thing",
     "album": "Hot Chocolate",
@@ -490,7 +581,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00279"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Golden Earring",
     "titulo": "Radar Love",
     "album": "Moontan",
@@ -504,7 +597,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00278"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Kay Starr",
     "titulo": "Wheel of Fortune",
     "album": "Single",
@@ -518,7 +613,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00277"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Kelly Clarkson",
     "titulo": "Because of You",
     "album": "Breakaway",
@@ -532,7 +629,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00276"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Frankie Valli & The Four Seasons",
     "titulo": "December, 1963 (Oh, What a Night)",
     "album": "Who Loves You",
@@ -546,7 +645,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00275"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "ABBA",
     "titulo": "Take a Chance on Me",
     "album": "The Album",
@@ -560,7 +661,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00274"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "The Archies",
     "titulo": "Sugar, Sugar",
     "album": "Everything's Archies",
@@ -574,7 +677,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00273"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Dolly Parton",
     "titulo": "Jolene",
     "album": "Jolene",
@@ -588,7 +693,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00272"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Toni Basil",
     "titulo": "Mickey",
     "album": "Word of Mouth",
@@ -602,7 +709,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00271"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Soulja Boy",
     "titulo": "Crank That (Soulja Boy)",
     "album": "SouljaBoyTellem.com",
@@ -616,7 +725,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00270"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Neil Diamond",
     "titulo": "Girl, You'll Be a Woman Soon",
     "album": "Just for You",
@@ -630,7 +741,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00269"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "The Byrds",
     "titulo": "Mr. Tambourine Man",
     "album": "Mr. Tambourine Man",
@@ -644,7 +757,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00268"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Megan Thee Stallion",
     "titulo": "Savage",
     "album": "Suga",
@@ -658,7 +773,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00267"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "The White Stripes",
     "titulo": "Seven Nation Army",
     "album": "Elephant",
@@ -672,7 +789,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00239"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "New Radicals",
     "titulo": "You Get What You Give",
     "album": "Maybe You've Been Brainwashed Too",
@@ -686,7 +805,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00238"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Jim Croce",
     "titulo": "Bad, Bad Leroy Brown",
     "album": "Life and Times",
@@ -700,7 +821,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00237"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Journey",
     "titulo": "Don't Stop Believin'",
     "album": "Escape",
@@ -714,7 +837,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00236"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Lorde",
     "titulo": "Royals",
     "album": "Pure Heroine",
@@ -728,7 +853,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00235"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Pink Floyd",
     "titulo": "Another Brick in the Wall, Part 2",
     "album": "The Wall",
@@ -742,7 +869,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00248"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Dion",
     "titulo": "The Wanderer",
     "album": "Runaround Sue",
@@ -756,7 +885,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00247"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Chris Stapleton",
     "titulo": "You Should Probably Leave",
     "album": "Starting Over",
@@ -770,7 +901,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00246"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Gnarls Barkley",
     "titulo": "Crazy",
     "album": "St. Elsewhere",
@@ -784,7 +917,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00245"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Bill Haley & His Comets",
     "titulo": "Rock Around the Clock",
     "album": "Rock Around the Clock",
@@ -798,7 +933,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00244"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Beyoncé feat. Jay-Z",
     "titulo": "Crazy in Love",
     "album": "Dangerously in Love",
@@ -812,7 +949,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00243"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Yazoo",
     "titulo": "Don't Go",
     "album": "Upstairs at Eric's",
@@ -826,7 +965,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00242"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Alicia Keys",
     "titulo": "No One",
     "album": "As I Am",
@@ -840,7 +981,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00241"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Sir Mix-a-Lot",
     "titulo": "Baby Got Back",
     "album": "Mack Daddy",
@@ -854,7 +997,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00240"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "The Beach Boys",
     "titulo": "Surfin' U.S.A.",
     "album": "Surfin' U.S.A.",
@@ -868,7 +1013,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00263"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Alicia Keys",
     "titulo": "Fallin'",
     "album": "Songs in A Minor",
@@ -882,7 +1029,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00262"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Wet Wet Wet",
     "titulo": "Love Is All Around",
     "album": "End of Part One: Their Greatest Hits",
@@ -896,7 +1045,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00261"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Ray Charles",
     "titulo": "I Got a Woman",
     "album": "Ray Charles",
@@ -910,7 +1061,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00260"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "The Beatles",
     "titulo": "Let It Be",
     "album": "Let It Be",
@@ -924,7 +1077,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00259"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Justin Timberlake feat. Timbaland",
     "titulo": "SexyBack",
     "album": "FutureSex/LoveSounds",
@@ -938,7 +1093,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00258"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Daryl Hall & John Oates",
     "titulo": "Maneater",
     "album": "H2O",
@@ -952,7 +1109,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00257"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Harry Styles",
     "titulo": "Adore You",
     "album": "Fine Line",
@@ -966,7 +1125,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00256"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Soundgarden",
     "titulo": "Black Hole Sun",
     "album": "Superunknown",
@@ -980,7 +1141,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00255"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "The Doors",
     "titulo": "Light My Fire",
     "album": "The Doors",
@@ -994,7 +1157,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00254"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Justin Bieber",
     "titulo": "Anyone",
     "album": "Justice",
@@ -1008,7 +1173,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00253"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Harry Styles",
     "titulo": "As It Was",
     "album": "Harry's House",
@@ -1022,7 +1189,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00252"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Crowded House",
     "titulo": "Don't Dream It's Over",
     "album": "Crowded House",
@@ -1036,7 +1205,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00251"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Nelly feat. Kelly Rowland",
     "titulo": "Dilemma",
     "album": "Nellyville",
@@ -1050,7 +1221,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00250"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Enya",
     "titulo": "Orinoco Flow",
     "album": "Watermark",
@@ -1064,7 +1237,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00249"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Daft Punk",
     "titulo": "One More Time",
     "album": "Discovery",
@@ -1078,7 +1253,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00234"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Jimmy Eat World",
     "titulo": "The Middle",
     "album": "Bleed American",
@@ -1092,7 +1269,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00232"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Duffy",
     "titulo": "Mercy",
     "album": "Rockferry",
@@ -1106,7 +1285,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00233"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Rick James",
     "titulo": "Super Freak",
     "album": "Street Songs",
@@ -1120,7 +1301,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00266"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Lily Allen",
     "titulo": "Smile",
     "album": "Alright, Still",
@@ -1134,7 +1317,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00265"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Prince",
     "titulo": "Purple Rain",
     "album": "Purple Rain",
@@ -1148,7 +1333,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00264"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "The Black Eyed Peas",
     "titulo": "Where Is the Love?",
     "album": "Elephunk",
@@ -1162,7 +1349,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00085"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Juice WRLD",
     "titulo": "Lucid Dreams",
     "album": "Goodbye & Good Riddance",
@@ -1176,7 +1365,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00151"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Imagine Dragons",
     "titulo": "Thunder",
     "album": "Evolve",
@@ -1190,7 +1381,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00098"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "The Chainsmokers feat. Halsey",
     "titulo": "Closer",
     "album": "Collage",
@@ -1204,7 +1397,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00118"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "The Black Eyed Peas",
     "titulo": "I Gotta Feeling",
     "album": "The E.N.D.",
@@ -1218,7 +1413,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00103"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Britney Spears",
     "titulo": "Toxic",
     "album": "In the Zone",
@@ -1232,7 +1429,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00104"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Seal",
     "titulo": "Crazy",
     "album": "Seal",
@@ -1246,7 +1445,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00133"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Usher feat. Lil Jon & Ludacris",
     "titulo": "Yeah!",
     "album": "Confessions",
@@ -1260,7 +1461,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00134"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Vanilla Ice",
     "titulo": "Ice Ice Baby",
     "album": "To the Extreme",
@@ -1274,7 +1477,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00135"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Soul Asylum",
     "titulo": "Runaway Train",
     "album": "Grave Dancers Union",
@@ -1288,7 +1493,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00136"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Céline Dion",
     "titulo": "My Heart Will Go On",
     "album": "Let's Talk About Love",
@@ -1302,7 +1509,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00137"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Toto",
     "titulo": "Africa",
     "album": "Toto IV",
@@ -1316,7 +1525,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00138"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Steve Lacy",
     "titulo": "Bad Habit",
     "album": "Gemini Rights",
@@ -1330,7 +1541,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00139"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Alice in Chains",
     "titulo": "Man in the Box",
     "album": "Facelift",
@@ -1344,7 +1557,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00140"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Tears for Fears",
     "titulo": "Shout",
     "album": "Songs from the Big Chair",
@@ -1358,7 +1573,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00141"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Britney Spears",
     "titulo": "Oops!... I Did It Again",
     "album": "Oops!... I Did It Again",
@@ -1372,7 +1589,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00142"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "NSYNC",
     "titulo": "Bye Bye Bye",
     "album": "No Strings Attached",
@@ -1386,7 +1605,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00144"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Hank Williams",
     "titulo": "Hey, Good Lookin'",
     "album": "Single",
@@ -1400,7 +1621,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00078"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Red Hot Chili Peppers",
     "titulo": "Under the Bridge",
     "album": "Blood Sugar Sex Magik",
@@ -1414,7 +1637,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00145"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Bon Jovi",
     "titulo": "It's My Life",
     "album": "Crush",
@@ -1428,7 +1653,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00112"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "The Kid LAROI & Justin Bieber",
     "titulo": "Stay",
     "album": "F*ck Love 3: Over You",
@@ -1442,7 +1669,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00149"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Zach Bryan",
     "titulo": "Something in the Orange",
     "album": "American Heartbreak",
@@ -1456,7 +1685,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00107"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Hanson",
     "titulo": "MMMBop",
     "album": "Middle of Nowhere",
@@ -1470,7 +1701,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00101"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Rihanna feat. Jay-Z",
     "titulo": "Umbrella",
     "album": "Good Girl Gone Bad",
@@ -1484,7 +1717,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00083"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Nat King Cole",
     "titulo": "Mona Lisa",
     "album": "Single",
@@ -1498,7 +1733,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00100"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Neil Diamond",
     "titulo": "Sweet Caroline",
     "album": "Brother Love's Traveling Salvation Show",
@@ -1512,7 +1749,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00088"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Florida Georgia Line",
     "titulo": "H.O.L.Y.",
     "album": "Dig Your Roots",
@@ -1526,7 +1765,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00086"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Nelly Furtado",
     "titulo": "Maneater",
     "album": "Loose",
@@ -1540,7 +1781,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00153"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Avril Lavigne",
     "titulo": "Sk8er Boi",
     "album": "Let Go",
@@ -1554,7 +1797,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00106"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Village People",
     "titulo": "Y.M.C.A.",
     "album": "Cruisin'",
@@ -1568,7 +1813,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00154"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Daryl Hall & John Oates",
     "titulo": "Rich Girl",
     "album": "Bigger Than Both of Us",
@@ -1582,7 +1829,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00111"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Nancy Sinatra",
     "titulo": "These Boots Are Made for Walkin'",
     "album": "Boots",
@@ -1596,7 +1845,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00146"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Johnny Cash",
     "titulo": "Ring of Fire",
     "album": "Ring of Fire: The Best of Johnny Cash",
@@ -1610,7 +1861,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00116"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Bobby Darin",
     "titulo": "Dream Lover",
     "album": "That's All",
@@ -1624,7 +1877,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00147"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Chuck Berry",
     "titulo": "Johnny B. Goode",
     "album": "Single",
@@ -1638,7 +1893,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00105"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Fats Domino",
     "titulo": "Ain't That a Shame",
     "album": "Rock and Rollin' with Fats Domino",
@@ -1652,7 +1909,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00121"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Alessia Cara",
     "titulo": "Scars to Your Beautiful",
     "album": "Know-It-All",
@@ -1666,7 +1925,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00122"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Train",
     "titulo": "Hey, Soul Sister",
     "album": "Save Me, San Francisco",
@@ -1680,7 +1941,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00123"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Don McLean",
     "titulo": "American Pie",
     "album": "American Pie",
@@ -1694,7 +1957,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00124"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Eric Church",
     "titulo": "Springsteen",
     "album": "Chief",
@@ -1708,7 +1973,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00125"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Chubby Checker",
     "titulo": "The Twist",
     "album": "Your Twist Party",
@@ -1722,7 +1989,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00126"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Bill Medley & Jennifer Warnes",
     "titulo": "(I've Had) The Time of My Life",
     "album": "Dirty Dancing Soundtrack",
@@ -1736,7 +2005,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00127"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Shaggy feat. Ricardo 'Rikrok' Ducent",
     "titulo": "It Wasn't Me",
     "album": "Hot Shot",
@@ -1750,7 +2021,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00128"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Carly Simon",
     "titulo": "You're So Vain",
     "album": "No Secrets",
@@ -1764,7 +2037,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00129"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Destiny's Child",
     "titulo": "Jumpin', Jumpin'",
     "album": "The Writing's on the Wall",
@@ -1778,7 +2053,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00130"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Tracy Chapman",
     "titulo": "Fast Car",
     "album": "Tracy Chapman",
@@ -1792,7 +2069,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00131"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Culture Club",
     "titulo": "Karma Chameleon",
     "album": "Colour by Numbers",
@@ -1806,7 +2085,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00132"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Akon",
     "titulo": "Lonely",
     "album": "Trouble",
@@ -1820,7 +2101,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00087"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Alanis Morissette",
     "titulo": "Ironic",
     "album": "Jagged Little Pill",
@@ -1834,7 +2117,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00096"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Christina Aguilera",
     "titulo": "Genie in a Bottle",
     "album": "Christina Aguilera",
@@ -1848,7 +2133,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00094"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "John Denver",
     "titulo": "Take Me Home, Country Roads",
     "album": "Poems, Prayers & Promises",
@@ -1862,7 +2149,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00092"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "R.E.M.",
     "titulo": "Everybody Hurts",
     "album": "Automatic for the People",
@@ -1876,7 +2165,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00089"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "The Cranberries",
     "titulo": "Zombie",
     "album": "No Need to Argue",
@@ -1890,7 +2181,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00082"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Ciara feat. Missy Elliott",
     "titulo": "1, 2 Step",
     "album": "Goodies",
@@ -1904,7 +2197,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00079"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Blondie",
     "titulo": "Heart of Glass",
     "album": "Parallel Lines",
@@ -1918,7 +2213,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00148"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Lil Nas X feat. Jack Harlow",
     "titulo": "Industry Baby",
     "album": "Montero",
@@ -1932,7 +2229,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00080"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Kool & the Gang",
     "titulo": "Celebration",
     "album": "Celebrate!",
@@ -1946,7 +2245,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00152"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Mary J. Blige",
     "titulo": "Family Affair",
     "album": "No More Drama",
@@ -1960,7 +2261,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00150"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "The Script",
     "titulo": "Superheroes",
     "album": "No Sound Without Silence",
@@ -1974,7 +2277,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00120"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Sonny & Cher",
     "titulo": "I Got You Babe",
     "album": "Look at Us",
@@ -1988,7 +2293,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00110"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "The Everly Brothers",
     "titulo": "Bye Bye Love",
     "album": "The Everly Brothers",
@@ -2002,7 +2309,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00081"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Mac Davis",
     "titulo": "Baby Don't Get Hooked on Me",
     "album": "Baby Don't Get Hooked on Me",
@@ -2016,7 +2325,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00091"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Billy Idol",
     "titulo": "White Wedding",
     "album": "Billy Idol",
@@ -2030,7 +2341,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00093"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "A-ha",
     "titulo": "Take On Me",
     "album": "Hunting High and Low",
@@ -2044,7 +2357,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00084"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Survivor",
     "titulo": "Burning Heart",
     "album": "Rocky IV Soundtrack",
@@ -2058,7 +2373,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00095"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Nirvana",
     "titulo": "Smells Like Teen Spirit",
     "album": "Nevermind",
@@ -2072,7 +2389,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00099"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Lenny Kravitz",
     "titulo": "Fly Away",
     "album": "5",
@@ -2086,7 +2405,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00117"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "James Blunt",
     "titulo": "You're Beautiful",
     "album": "Back to Bedlam",
@@ -2100,7 +2421,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00115"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Jack Harlow",
     "titulo": "Whats Poppin",
     "album": "Sweet Action",
@@ -2114,7 +2437,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00090"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Dean Martin",
     "titulo": "That's Amore",
     "album": "Dino: Italian Love Songs",
@@ -2128,7 +2453,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00119"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "The Beatles",
     "titulo": "Get Back",
     "album": "Let It Be",
@@ -2142,7 +2469,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00108"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Starland Vocal Band",
     "titulo": "Afternoon Delight",
     "album": "Starland Vocal Band",
@@ -2156,7 +2485,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00097"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "The Offspring",
     "titulo": "Self Esteem",
     "album": "Smash",
@@ -2170,7 +2501,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00113"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Dierks Bentley",
     "titulo": "Somewhere on a Beach",
     "album": "Black",
@@ -2184,7 +2517,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00114"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Elvis Presley",
     "titulo": "Jailhouse Rock",
     "album": "Jailhouse Rock",
@@ -2198,7 +2533,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00102"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Bruce Springsteen",
     "titulo": "Dancing in the Dark",
     "album": "Born in the U.S.A.",
@@ -2212,7 +2549,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00109"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Fleetwood Mac",
     "titulo": "Everywhere",
     "album": "Tango in the Night",
@@ -2226,7 +2565,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00077"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Shawn Mendes & Camila Cabello",
     "titulo": "Señorita",
     "album": "Shawn Mendes / Romance",
@@ -2240,7 +2581,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00076"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Gene Austin",
     "titulo": "My Blue Heaven",
     "album": "Single",
@@ -2254,7 +2597,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00231"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Hootie & the Blowfish",
     "titulo": "Let Her Cry",
     "album": "Cracked Rear View",
@@ -2268,7 +2613,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00075"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "The Police",
     "titulo": "Every Breath You Take",
     "album": "Synchronicity",
@@ -2282,7 +2629,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00074"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Ritchie Valens",
     "titulo": "La Bamba",
     "album": "Ritchie Valens",
@@ -2296,7 +2645,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00073"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Rupert Holmes",
     "titulo": "Escape (The Piña Colada Song)",
     "album": "Partners in Crime",
@@ -2310,7 +2661,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00071"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Gotye feat. Kimbra",
     "titulo": "Somebody That I Used to Know",
     "album": "Making Mirrors",
@@ -2324,7 +2677,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00067"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Moby",
     "titulo": "Porcelain",
     "album": "Play",
@@ -2338,7 +2693,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00066"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Justin Bieber feat. Ludacris",
     "titulo": "Baby",
     "album": "My World 2.0",
@@ -2352,7 +2709,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00064"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Linda Ronstadt",
     "titulo": "Blue Bayou",
     "album": "Simple Dreams",
@@ -2366,7 +2725,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00006"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Lukas Graham",
     "titulo": "7 Years",
     "album": "Lukas Graham (Blue Album)",
@@ -2380,7 +2741,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00062"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "The Monkees",
     "titulo": "I'm a Believer",
     "album": "More of The Monkees",
@@ -2394,7 +2757,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00059"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Whitney Houston",
     "titulo": "I Will Always Love You",
     "album": "The Bodyguard: Original Soundtrack Album",
@@ -2408,7 +2773,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00056"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Kelly Clarkson",
     "titulo": "Since U Been Gone",
     "album": "Breakaway",
@@ -2422,7 +2789,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00007"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Outkast",
     "titulo": "Hey Ya!",
     "album": "Speakerboxxx/The Love Below",
@@ -2436,7 +2805,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00050"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Amy Winehouse",
     "titulo": "Rehab",
     "album": "Back to Black",
@@ -2450,7 +2821,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00010"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "The Trammps",
     "titulo": "Disco Inferno",
     "album": "Disco Inferno",
@@ -2464,7 +2837,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00043"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Queen & David Bowie",
     "titulo": "Under Pressure",
     "album": "Hot Space",
@@ -2478,7 +2853,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00038"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Blondie",
     "titulo": "Call Me",
     "album": "American Gigolo Soundtrack",
@@ -2492,7 +2869,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00040"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Ed Sheeran",
     "titulo": "Bad Habits",
     "album": "= (Equals)",
@@ -2506,7 +2885,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00033"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Lipps Inc.",
     "titulo": "Funkytown",
     "album": "Mouth to Mouth",
@@ -2520,7 +2901,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00014"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Dire Straits",
     "titulo": "Walk of Life",
     "album": "Brothers in Arms",
@@ -2534,7 +2917,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00012"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "UB40",
     "titulo": "Kingston Town",
     "album": "Labour of Love II",
@@ -2548,7 +2933,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00019"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Billie Eilish",
     "titulo": "Bad Guy",
     "album": "When We All Fall Asleep, Where Do We Go?",
@@ -2562,7 +2949,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00015"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Haddaway",
     "titulo": "What Is Love",
     "album": "The Album",
@@ -2576,7 +2965,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00003"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "The Human League",
     "titulo": "Don't You Want Me",
     "album": "Dare",
@@ -2590,7 +2981,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00061"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "The O'Jays",
     "titulo": "Love Train",
     "album": "Back Stabbers",
@@ -2604,7 +2997,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00058"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Taylor Swift",
     "titulo": "Shake It Off",
     "album": "1989",
@@ -2618,21 +3013,25 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00054"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Supertramp",
     "titulo": "Give a Little Bit",
     "album": "Even in the Quietest Moments...",
     "lanzamiento": "1977-04-08",
     "genero": "Pop rock",
     "youtube_urls": [
-      "https://www.youtube.com/watch?v=SHN2PECP2wU"
+      "https://www.youtube.com/watch?v=xfFUg_wb31s"
     ]
   },
   {
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00052"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Dua Lipa",
     "titulo": "Break My Heart",
     "album": "Future Nostalgia",
@@ -2646,7 +3045,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00049"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "INXS",
     "titulo": "Need You Tonight",
     "album": "Kick",
@@ -2660,7 +3061,10 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00046"
     ],
-    "version": "original",
+    "version": [
+      "original",
+      "nt-colombianas"
+    ],
     "artista": "Shakira feat. Wyclef Jean",
     "titulo": "Hips Don't Lie",
     "album": "Oral Fixation, Vol. 2",
@@ -2674,7 +3078,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00045"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Frank Sinatra",
     "titulo": "Strangers in the Night",
     "album": "Strangers in the Night",
@@ -2688,7 +3094,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00021"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Morgan Wallen",
     "titulo": "Whiskey Glasses",
     "album": "If I Know Me",
@@ -2702,7 +3110,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00037"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Milli Vanilli",
     "titulo": "Girl You Know It's True",
     "album": "All or Nothing",
@@ -2716,7 +3126,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00035"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Billy Joel",
     "titulo": "Piano Man",
     "album": "Piano Man",
@@ -2730,7 +3142,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00032"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "The Supremes",
     "titulo": "You Can't Hurry Love",
     "album": "The Supremes A' Go-Go",
@@ -2744,7 +3158,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00030"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Boston",
     "titulo": "More Than a Feeling",
     "album": "Boston",
@@ -2758,7 +3174,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00028"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "The Rolling Stones",
     "titulo": "Start Me Up",
     "album": "Tattoo You",
@@ -2772,7 +3190,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00027"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Portugal. The Man",
     "titulo": "Feel It Still",
     "album": "Woodstock",
@@ -2786,7 +3206,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00024"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "OneRepublic",
     "titulo": "Counting Stars",
     "album": "Native",
@@ -2800,7 +3222,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00022"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Post Malone",
     "titulo": "White Iverson",
     "album": "Stoney",
@@ -2814,7 +3238,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00009"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Ace of Base",
     "titulo": "All That She Wants",
     "album": "Happy Nation",
@@ -2828,7 +3254,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00018"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Simple Minds",
     "titulo": "Belfast Child",
     "album": "Street Fighting Years",
@@ -2842,7 +3270,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00017"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Irene Cara",
     "titulo": "Flashdance... What a Feeling",
     "album": "What a Feeling",
@@ -2856,7 +3286,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00072"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Jessie J feat. B.o.B",
     "titulo": "Price Tag",
     "album": "Who You Are",
@@ -2870,7 +3302,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00070"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Cheap Trick",
     "titulo": "I Want You to Want Me",
     "album": "In Color",
@@ -2884,7 +3318,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00069"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Barenaked Ladies",
     "titulo": "One Week",
     "album": "Stunt",
@@ -2898,7 +3334,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00068"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Pearl Jam",
     "titulo": "Alive",
     "album": "Ten",
@@ -2912,7 +3350,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00065"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Sia",
     "titulo": "Cheap Thrills",
     "album": "This Is Acting",
@@ -2926,7 +3366,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00001"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Chicago",
     "titulo": "If You Leave Me Now",
     "album": "Chicago X",
@@ -2940,7 +3382,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00002"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Guns N' Roses",
     "titulo": "Sweet Child O' Mine",
     "album": "Appetite for Destruction",
@@ -2954,7 +3398,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00063"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Sylvester",
     "titulo": "You Make Me Feel (Mighty Real)",
     "album": "Step II",
@@ -2968,7 +3414,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00060"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Twenty One Pilots",
     "titulo": "Stressed Out",
     "album": "Blurryface",
@@ -2982,7 +3430,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00057"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "TLC",
     "titulo": "Waterfalls",
     "album": "CrazySexyCool",
@@ -2996,7 +3446,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00055"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Steppenwolf",
     "titulo": "Born to Be Wild",
     "album": "Steppenwolf",
@@ -3010,7 +3462,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00053"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Icona Pop feat. Charli XCX",
     "titulo": "I Love It",
     "album": "Icona Pop",
@@ -3024,7 +3478,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00004"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Sam Cooke",
     "titulo": "(What A) Wonderful World",
     "album": "The Wonderful World of Sam Cooke",
@@ -3038,7 +3494,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00005"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Avicii feat. Sandro Cavazza",
     "titulo": "Without You",
     "album": "Avīci (01)",
@@ -3052,7 +3510,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00051"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Glenn Miller",
     "titulo": "In the Mood",
     "album": "Single",
@@ -3066,7 +3526,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00048"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Goo Goo Dolls",
     "titulo": "Iris",
     "album": "Dizzy Up the Girl",
@@ -3080,7 +3542,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00047"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "ABBA",
     "titulo": "Waterloo",
     "album": "Waterloo",
@@ -3094,7 +3558,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00008"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Guns N' Roses",
     "titulo": "November Rain",
     "album": "Use Your Illusion I",
@@ -3108,7 +3574,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00044"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Jennifer Lopez",
     "titulo": "If You Had My Love",
     "album": "On the 6",
@@ -3122,7 +3590,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00042"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Richard Marx",
     "titulo": "Right Here Waiting",
     "album": "Repeat Offender",
@@ -3136,7 +3606,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00041"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Counting Crows",
     "titulo": "Mr. Jones",
     "album": "August and Everything After",
@@ -3150,7 +3622,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00039"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "The Bangles",
     "titulo": "Manic Monday",
     "album": "Different Light",
@@ -3164,7 +3638,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00036"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Little River Band",
     "titulo": "Cool Change",
     "album": "Time Exposure",
@@ -3178,7 +3654,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00034"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Glen Campbell",
     "titulo": "Rhinestone Cowboy",
     "album": "Rhinestone Cowboy",
@@ -3192,7 +3670,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00031"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Owl City",
     "titulo": "Fireflies",
     "album": "Ocean Eyes",
@@ -3206,7 +3686,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00029"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Gwen Stefani",
     "titulo": "Hollaback Girl",
     "album": "Love. Angel. Music. Baby.",
@@ -3220,7 +3702,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00026"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Spice Girls",
     "titulo": "Wannabe",
     "album": "Spice",
@@ -3234,7 +3718,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00025"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Oasis",
     "titulo": "Wonderwall",
     "album": "(What's the Story) Morning Glory?",
@@ -3248,7 +3734,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00023"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Little Eva",
     "titulo": "The Loco-Motion",
     "album": "Llllloco-Motion",
@@ -3262,7 +3750,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00020"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Brian Hyland",
     "titulo": "Itsy Bitsy Teenie Weenie Yellow Polka Dot Bikini",
     "album": "The Bashful Blond",
@@ -3276,7 +3766,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00016"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Corinne Bailey Rae",
     "titulo": "Put Your Records On",
     "album": "Corinne Bailey Rae",
@@ -3290,7 +3782,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00011"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Stevie Wonder",
     "titulo": "Signed, Sealed, Delivered (I'm Yours)",
     "album": "Signed, Sealed & Delivered",
@@ -3304,7 +3798,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00013"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "The Waterboys",
     "titulo": "The Whole of the Moon",
     "album": "This Is the Sea",
@@ -3318,7 +3814,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00221"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Bryan Adams",
     "titulo": "Heaven",
     "album": "Reckless",
@@ -3332,7 +3830,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00218"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Blackstreet feat. Dr. Dre & Queen Pen",
     "titulo": "No Diggity",
     "album": "Another Level",
@@ -3346,7 +3846,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00211"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Coolio feat. L.V.",
     "titulo": "Gangsta's Paradise",
     "album": "Gangsta's Paradise",
@@ -3360,7 +3862,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00208"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Chumbawamba",
     "titulo": "Tubthumping",
     "album": "Tubthumper",
@@ -3374,7 +3878,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00207"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Ray Charles",
     "titulo": "Hit the Road Jack",
     "album": "Ray Charles Greatest Hits",
@@ -3388,7 +3894,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00206"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Rae Sremmurd feat. Gucci Mane",
     "titulo": "Black Beatles",
     "album": "SremmLife 2",
@@ -3402,7 +3910,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00202"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Van Halen",
     "titulo": "Jump",
     "album": "1984",
@@ -3416,7 +3926,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00201"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Mark Morrison",
     "titulo": "Return of the Mack",
     "album": "Return of the Mack",
@@ -3430,7 +3942,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00200"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "The Platters",
     "titulo": "Smoke Gets in Your Eyes",
     "album": "Remember When?",
@@ -3444,7 +3958,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00199"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Eurythmics",
     "titulo": "Sweet Dreams (Are Made of This)",
     "album": "Sweet Dreams (Are Made of This)",
@@ -3458,7 +3974,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00198"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Rascal Flatts",
     "titulo": "I Like the Sound of That",
     "album": "Rewind",
@@ -3472,7 +3990,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00195"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Miley Cyrus",
     "titulo": "Flowers",
     "album": "Endless Summer Vacation",
@@ -3486,7 +4006,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00190"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Four Tops",
     "titulo": "I Can't Help Myself (Sugar Pie Honey Bunch)",
     "album": "Four Tops' Second Album",
@@ -3500,7 +4022,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00188"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Destiny's Child",
     "titulo": "Survivor",
     "album": "Survivor",
@@ -3514,7 +4038,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00186"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Deee-Lite",
     "titulo": "Groove Is in the Heart",
     "album": "World Clique",
@@ -3528,7 +4054,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00184"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "J. Cole",
     "titulo": "No Role Modelz",
     "album": "2014 Forest Hills Drive",
@@ -3542,7 +4070,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00183"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Coldplay",
     "titulo": "Viva la Vida",
     "album": "Viva la Vida or Death and All His Friends",
@@ -3556,7 +4086,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00182"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "The Verve",
     "titulo": "Bitter Sweet Symphony",
     "album": "Urban Hymns",
@@ -3570,7 +4102,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00181"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Kip Moore",
     "titulo": "Somethin' 'Bout a Truck",
     "album": "Up All Night",
@@ -3584,7 +4118,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00179"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Eric Prydz",
     "titulo": "Call on Me",
     "album": "Single",
@@ -3598,7 +4134,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00177"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Olivia Rodrigo",
     "titulo": "drivers license",
     "album": "SOUR",
@@ -3612,7 +4150,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00176"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Eric Clapton",
     "titulo": "I Shot the Sheriff",
     "album": "461 Ocean Boulevard",
@@ -3626,7 +4166,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00193"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Pitbull feat. Kesha",
     "titulo": "Timber",
     "album": "Meltdown",
@@ -3640,7 +4182,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00196"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Daft Punk feat. Pharrell Williams & Nile Rodgers",
     "titulo": "Get Lucky",
     "album": "Random Access Memories",
@@ -3654,7 +4198,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00222"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Iyaz",
     "titulo": "Replay",
     "album": "Replay",
@@ -3668,7 +4214,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00185"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "R.E.M.",
     "titulo": "Losing My Religion",
     "album": "Out of Time",
@@ -3682,7 +4230,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00204"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Phil Collins",
     "titulo": "Another Day in Paradise",
     "album": "...But Seriously",
@@ -3696,7 +4246,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00226"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "U2",
     "titulo": "With or Without You",
     "album": "The Joshua Tree",
@@ -3710,7 +4262,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00189"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "The Kinks",
     "titulo": "Lola",
     "album": "Lola Versus Powerman and the Moneygoround, Part One",
@@ -3724,7 +4278,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00230"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "The Isley Brothers",
     "titulo": "Twist and Shout",
     "album": "Twist & Shout",
@@ -3738,7 +4294,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00210"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Johnny Cash",
     "titulo": "I Walk the Line",
     "album": "Johnny Cash with His Hot and Blue Guitar!",
@@ -3752,7 +4310,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00228"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Marvin Gaye",
     "titulo": "I Heard It Through the Grapevine",
     "album": "In the Groove",
@@ -3766,7 +4326,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00219"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Aqua",
     "titulo": "Barbie Girl",
     "album": "Aquarium",
@@ -3780,7 +4342,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00203"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Kendrick Lamar",
     "titulo": "HUMBLE.",
     "album": "DAMN.",
@@ -3794,7 +4358,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00178"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Backstreet Boys",
     "titulo": "I Want It That Way",
     "album": "Millennium",
@@ -3808,7 +4374,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00223"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Roy Orbison",
     "titulo": "Oh, Pretty Woman",
     "album": "Oh, Pretty Woman",
@@ -3822,7 +4390,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00213"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Ludacris feat. Shawnna",
     "titulo": "What's Your Fantasy",
     "album": "Back for the First Time",
@@ -3836,7 +4406,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00214"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Sean Kingston",
     "titulo": "Beautiful Girls",
     "album": "Sean Kingston",
@@ -3850,7 +4422,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00215"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Sheryl Crow",
     "titulo": "Soak Up the Sun",
     "album": "C'mon C'mon",
@@ -3864,7 +4438,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00209"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Shania Twain",
     "titulo": "That Don't Impress Me Much",
     "album": "Come On Over",
@@ -3878,7 +4454,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00224"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Rednex",
     "titulo": "Cotton Eye Joe",
     "album": "Sex & Violins",
@@ -3892,7 +4470,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00212"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Reel 2 Real feat. The Mad Stuntman",
     "titulo": "I Like to Move It",
     "album": "Move It!",
@@ -3906,7 +4486,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00227"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "James Brown",
     "titulo": "I Got You (I Feel Good)",
     "album": "Out of Sight",
@@ -3920,7 +4502,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00216"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Def Leppard",
     "titulo": "Pour Some Sugar on Me",
     "album": "Hysteria",
@@ -3934,7 +4518,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00174"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Maroon 5 feat. Christina Aguilera",
     "titulo": "Moves Like Jagger",
     "album": "Hands All Over",
@@ -3948,7 +4534,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00173"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Wings",
     "titulo": "Silly Love Songs",
     "album": "Wings at the Speed of Sound",
@@ -3962,7 +4550,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00172"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "AC/DC",
     "titulo": "Thunderstruck",
     "album": "The Razors Edge",
@@ -3976,7 +4566,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00171"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Katy Perry",
     "titulo": "Firework",
     "album": "Teenage Dream",
@@ -3990,7 +4582,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00170"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "P!nk feat. Nate Ruess",
     "titulo": "Just Give Me a Reason",
     "album": "The Truth About Love",
@@ -4004,7 +4598,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00169"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "No Doubt",
     "titulo": "Don't Speak",
     "album": "Tragic Kingdom",
@@ -4018,7 +4614,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00168"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Biz Markie",
     "titulo": "Just a Friend",
     "album": "The Biz Never Sleeps",
@@ -4032,7 +4630,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00167"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Aloe Blacc",
     "titulo": "I Need a Dollar",
     "album": "Good Things",
@@ -4046,7 +4646,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00166"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Aretha Franklin",
     "titulo": "Respect",
     "album": "I Never Loved a Man the Way I Love You",
@@ -4060,7 +4662,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00165"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Whitney Houston",
     "titulo": "I Wanna Dance with Somebody (Who Loves Me)",
     "album": "Whitney",
@@ -4074,7 +4678,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00192"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Billy Ray Cyrus",
     "titulo": "Achy Breaky Heart",
     "album": "Some Gave All",
@@ -4088,7 +4694,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00164"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Prince",
     "titulo": "Little Red Corvette",
     "album": "1999",
@@ -4102,7 +4710,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00163"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Paul Simon",
     "titulo": "You Can Call Me Al",
     "album": "Graceland",
@@ -4116,7 +4726,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00162"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Gerry Rafferty",
     "titulo": "Baker Street",
     "album": "City to City",
@@ -4130,7 +4742,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00161"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Steve Miller Band",
     "titulo": "The Joker",
     "album": "The Joker",
@@ -4144,7 +4758,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00160"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Janis Joplin",
     "titulo": "Me and Bobby McGee",
     "album": "Pearl",
@@ -4158,7 +4774,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00159"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Bob Marley & The Wailers",
     "titulo": "No Woman, No Cry",
     "album": "Natty Dread",
@@ -4172,7 +4790,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00158"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Roxette",
     "titulo": "The Look",
     "album": "Look Sharp!",
@@ -4186,7 +4806,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00157"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Gin Blossoms",
     "titulo": "Follow You Down",
     "album": "Congratulations I'm Sorry",
@@ -4200,7 +4822,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00156"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Roddy Ricch",
     "titulo": "The Box",
     "album": "Please Excuse Me for Being Antisocial",
@@ -4214,7 +4838,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00175"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Van McCoy",
     "titulo": "The Hustle",
     "album": "Disco Baby",
@@ -4228,7 +4854,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00155"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Eagles",
     "titulo": "Hotel California",
     "album": "Hotel California",
@@ -4242,7 +4870,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00229"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Meghan Trainor",
     "titulo": "All About That Bass",
     "album": "Title",
@@ -4256,7 +4886,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00225"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Nickelback",
     "titulo": "How You Remind Me",
     "album": "Silver Side Up",
@@ -4270,7 +4902,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00180"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Calvin Harris",
     "titulo": "Summer",
     "album": "Motion",
@@ -4284,7 +4918,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00217"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Salt-N-Pepa",
     "titulo": "Push It",
     "album": "Hot, Cool & Vicious",
@@ -4298,7 +4934,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00191"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "The Smashing Pumpkins",
     "titulo": "1979",
     "album": "Mellon Collie and the Infinite Sadness",
@@ -4312,7 +4950,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00205"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Cyndi Lauper",
     "titulo": "True Colors",
     "album": "True Colors",
@@ -4326,7 +4966,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00194"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Rihanna feat. Drake",
     "titulo": "Work",
     "album": "Anti",
@@ -4340,7 +4982,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00220"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "Sweet",
     "titulo": "Ballroom Blitz",
     "album": "Desolation Boulevard",
@@ -4354,7 +4998,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00187"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "50 Cent feat. Olivia",
     "titulo": "Candy Shop",
     "album": "The Massacre",
@@ -4368,7 +5014,9 @@
     "ids": [
       "www.hitstergame.com/us/aaaa0023/00197"
     ],
-    "version": "original",
+    "version": [
+      "original"
+    ],
     "artista": "50 Cent",
     "titulo": "In Da Club",
     "album": "Get Rich or Die Tryin'",
@@ -4376,6 +5024,3223 @@
     "genero": "Hip hop",
     "youtube_urls": [
       "https://www.youtube.com/watch?v=5qm8PH4xAss"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Lucho Bermúdez",
+    "titulo": "Prende la Vela",
+    "album": "Prende la Vela",
+    "lanzamiento": "1943-00-00",
+    "genero": "Porro",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=0pbQFZtvCM4"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Lucho Bermúdez",
+    "titulo": "Tolú",
+    "album": "Tolú",
+    "lanzamiento": "1960-00-00",
+    "genero": "Porro",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=t56EbOYxTt4"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Lucho Bermúdez",
+    "titulo": "Carmen de Bolívar",
+    "album": "San Fernando y Otros Éxitos Inolvidables de Lucho Bermúdez y Matilde Díaz",
+    "lanzamiento": "1954-00-00",
+    "genero": "Porro",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=Y4CiR-tTSNM"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Pacho Galán",
+    "titulo": "Ay, Cosita Linda",
+    "album": "Ay, Cosita Linda - single",
+    "lanzamiento": "1955-07-00",
+    "genero": "Merecumbé",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=aLuAxwDTzLY"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Leonor González Mina",
+    "titulo": "Yo Me Llamo Cumbia",
+    "album": "Yo Me Llamo Cumbia",
+    "lanzamiento": "1968-00-00",
+    "genero": "Cumbia",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=_sOav6GrLr8"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Nelson Pinedo",
+    "titulo": "Momposina",
+    "album": "Momposina",
+    "lanzamiento": "1954-02-09",
+    "genero": "Cumbia",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=dnRaN1X1yng"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Totó la Momposina",
+    "titulo": "La Candela Viva",
+    "album": "La Candela Viva",
+    "lanzamiento": "1993-09-09",
+    "genero": "Cumbia",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=LnmtdHiKdTE"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Leonor González Mina",
+    "titulo": "Mi Buenaventura",
+    "album": "La Reina del Afro-Colombiano",
+    "lanzamiento": "1995-05-05",
+    "genero": "Currulao",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=WR93sc3Q0IM"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Lisandro Meza",
+    "titulo": "El Guayabo de la Ye",
+    "album": "El Inocente",
+    "lanzamiento": "1978-09-01",
+    "genero": "Cumbia",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=YL6W6OZmE2w"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Lisandro Meza",
+    "titulo": "¿Y de la plata qué?",
+    "album": "Y De La Plata Qué?",
+    "lanzamiento": "1984-03-17",
+    "genero": "Cumbia",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=dvFLfKELKKo"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Aníbal Velásquez",
+    "titulo": "El Turco Perro",
+    "album": "El Turco Perro",
+    "lanzamiento": "1972-02-18",
+    "genero": "Guaracha",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=GMUXXqcsX1g"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Rodolfo Aicardi",
+    "titulo": "Adonay",
+    "album": "De Triunfo Y Triunfo",
+    "lanzamiento": "1970-11-20",
+    "genero": "Cumbia",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=AkJBox146RY"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Rodolfo Aicardi",
+    "titulo": "La colegiala",
+    "album": "La colegiala - single",
+    "lanzamiento": "1980-00-00",
+    "genero": "Cumbia",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=BOjuL8WxnE0"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Pastor López",
+    "titulo": "Traicionera",
+    "album": "Traicionera",
+    "lanzamiento": "1978-00-00",
+    "genero": "Cumbia",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=Uz4OOpYWs0A"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Los Corraleros de Majagual",
+    "titulo": "Los Sabanales",
+    "album": "Los Sabanales",
+    "lanzamiento": "1966-00-00",
+    "genero": "Porro",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=LVSZzqZLERo"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Los Corraleros de Majagual",
+    "titulo": "Hace un Mes",
+    "album": "Hace un Mes - single",
+    "lanzamiento": "1967-01-27",
+    "genero": "Cumbia",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=eNyoFJAbDxw"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Afrosound",
+    "titulo": "La Danza de los Mirlos",
+    "album": "La Danza De Los Mirlos",
+    "lanzamiento": "1973-03-22",
+    "genero": "Cumbia",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=F64dprITENk"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Fruko y sus Tesos",
+    "titulo": "El Preso",
+    "album": "El Grande",
+    "lanzamiento": "1975-00-00",
+    "genero": "Salsa",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=FN5oLBXiNvM"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Fruko y sus Tesos",
+    "titulo": "Manyoma",
+    "album": "El Grande",
+    "lanzamiento": "1975-04-25",
+    "genero": "Salsa",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=8PLriQfWGGs"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "The Latin Brothers",
+    "titulo": "Las Caleñas Son Como las Flores",
+    "album": "Buscándote ",
+    "lanzamiento": "1975-00-00",
+    "genero": "Salsa",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=EAdrmq3uGns"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Wganda Kenya",
+    "titulo": "Homenaje a los Embajadores",
+    "album": "Afromanía Caribe",
+    "lanzamiento": "1970-11-20",
+    "genero": "Afro-Colombian",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=FgJ7oOo2nZw"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Nelson y sus Estrellas",
+    "titulo": "La Sirena",
+    "album": "La Sirena - single",
+    "lanzamiento": "1963-00-00",
+    "genero": "Salsa",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=dPj4eQV1Pls"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Gustavo \"El Loko\" Quintero",
+    "titulo": "Carita de Ángel",
+    "album": "Carita de Ángel - single",
+    "lanzamiento": "1962-00-00",
+    "genero": "Tropical",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=45lfyuEyCzo"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Pedro Laza y sus Pelayeros",
+    "titulo": "Cumbia Cienaguera",
+    "album": "Navidad Negra",
+    "lanzamiento": "1960-09-13",
+    "genero": "Cumbia",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=s4JtNfeoWrQ"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Gabriel Romero",
+    "titulo": "La Piragua",
+    "album": "La Piragua",
+    "lanzamiento": "1969-00-00",
+    "genero": "Cumbia",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=jQ9Y1uqTrhw"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Petrona Martínez",
+    "titulo": "La Vida Vale la Pena",
+    "album": "Bonito Que Canta",
+    "lanzamiento": "2002-00-00",
+    "genero": "Bullerengue",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=bfnVouWZxTk"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Bomba Estéreo",
+    "titulo": "Fuego",
+    "album": "Estalla",
+    "lanzamiento": "2008-00-00",
+    "genero": "Electro-Cumbia",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=MZXlgNMDK3E"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Bomba Estéreo",
+    "titulo": "Soy Yo",
+    "album": "Amanecer",
+    "lanzamiento": "2015-06-02",
+    "genero": "Electro-Cumbia",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=bxWxXncl53U"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "ChocQuibTown",
+    "titulo": "Somos Pacífico",
+    "album": "Somos Pacífico",
+    "lanzamiento": "2007-00-00",
+    "genero": "Hip Hop",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=l_iR0H62O-A"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "ChocQuibTown",
+    "titulo": "De Donde Vengo Yo",
+    "album": "Oro",
+    "lanzamiento": "2009-00-00",
+    "genero": "Hip Hop",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=yMS4J6Gp6e4"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Systema Solar",
+    "titulo": "Rumbera",
+    "album": "Rumbo a Tierra",
+    "lanzamiento": "2016-00-00",
+    "genero": "Berbenautika",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=FfbNEorBB00"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Monsieur Periné",
+    "titulo": "Suin Romanticón",
+    "album": "Hecho a Mano",
+    "lanzamiento": "2012-03-09",
+    "genero": "Swing",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=UYfp4ypbFZI"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Lido Pimienta",
+    "titulo": "Nada",
+    "album": "Miss Colombia",
+    "lanzamiento": "2020-04-17",
+    "genero": "Art Pop",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=Cje1mE92Ymg"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Esteban Copete y su Kinteto Pacífico",
+    "titulo": "Adiós Morena",
+    "album": "Esteban Copete y su Kinteto Pacífico",
+    "lanzamiento": "2012-07-00",
+    "genero": "Currulao",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=a_qq6Rr8IZg"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Herencia de Timbiquí",
+    "titulo": "Amanecé",
+    "album": "Amanecé - single",
+    "lanzamiento": "2011-00-00",
+    "genero": "Fusión Pacífico",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=BuBrF_npl_g"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Rafael Escalona",
+    "titulo": "La Casa en el Aire",
+    "album": "La Casa en el Aire - single",
+    "lanzamiento": "1958-00-00",
+    "genero": "Vallenato",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=gTHXOrIXfyo"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Alejo Durán",
+    "titulo": "Fidelina",
+    "album": "Rey Negro del Acordeón Vallenato, Vol. 7",
+    "lanzamiento": "1967-00-00",
+    "genero": "Vallenato",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=JmQGnTCOFNI"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Jorge Oñate",
+    "titulo": "Nido de Amor",
+    "album": "El Cambio de Mi Vida",
+    "lanzamiento": "1978-00-00",
+    "genero": "Vallenato",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=ky4Um6rX6to"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Diomedes Díaz",
+    "titulo": "La Plata",
+    "album": "26 de Mayo",
+    "lanzamiento": "1994-00-00",
+    "genero": "Vallenato",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=EtZ4LRr9mQ8"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Diomedes Díaz",
+    "titulo": "Sin Medir Distancias",
+    "album": "Brindo con el Alma",
+    "lanzamiento": "1986-00-00",
+    "genero": "Vallenato",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=lAITJiV8xbQ"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Diomedes Díaz",
+    "titulo": "Amarte Más No Pude",
+    "album": "Título de Amor",
+    "lanzamiento": "1993-00-00",
+    "genero": "Vallenato",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=OVfQD-A2RiY"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Binomio de Oro de América",
+    "titulo": "Niña Bonita",
+    "album": "De América",
+    "lanzamiento": "1991-00-00",
+    "genero": "Vallenato",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=DR6ED6lvkb4"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Binomio de Oro de América",
+    "titulo": "Olvídala",
+    "album": "2.000",
+    "lanzamiento": "1998-00-00",
+    "genero": "Vallenato",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=yry3rgGlRUw"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Binomio de Oro de América",
+    "titulo": "Rebeca",
+    "album": "El Binomio de Oro",
+    "lanzamiento": "1976-09-15",
+    "genero": "Vallenato",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=mzR2H2ZPQ28"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Rafael Orozco",
+    "titulo": "Solo para Ti",
+    "album": "De América",
+    "lanzamiento": "1991-00-00",
+    "genero": "Vallenato",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=_ptHsR0cGPM"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Patricia Teherán",
+    "titulo": "Tarde lo conocí",
+    "album": "Con aroma de mujer",
+    "lanzamiento": "1994-08-03",
+    "genero": "Vallenato",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=iN_5sKv_l74"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Los Diablitos",
+    "titulo": "Los Caminos de la Vida",
+    "album": "Sorpresa Caribe",
+    "lanzamiento": "1993-08-27",
+    "genero": "Vallenato",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=5L9itEadUCE"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Los Inquietos del Vallenato",
+    "titulo": "Nunca Niegues Que Te Amo",
+    "album": "Presente Y Futuro",
+    "lanzamiento": "1999-04-06",
+    "genero": "Vallenato",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=vNR-vEvj7_0"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Iván Villazón",
+    "titulo": "El Pechiche",
+    "album": "Amores",
+    "lanzamiento": "2000-07-07",
+    "genero": "Vallenato",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=MdI598nxHrI"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Miguel Morales",
+    "titulo": "Sirena Encantada",
+    "album": "Gracias, Mi Gente",
+    "lanzamiento": "1995-00-00",
+    "genero": "Vallenato",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=C_dBXlnPP9Y"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Jesús Manuel & Víctor Naín",
+    "titulo": "Tres Noches",
+    "album": "Fantástico",
+    "lanzamiento": "1998-00-00",
+    "genero": "Vallenato",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=HSJPdcbGuX0"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Jorge Celedón",
+    "titulo": "Esta Vida",
+    "album": "Son... Para el Mundo",
+    "lanzamiento": "2006-00-00",
+    "genero": "Vallenato",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=BudVsICXxF8"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Jorge Celedón",
+    "titulo": "Ay Hombe",
+    "album": "Canto Vallenato",
+    "lanzamiento": "2002-00-00",
+    "genero": "Vallenato",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=sqgrvPMetRY"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Kaleth Morales",
+    "titulo": "Lo Mejor Para Los Dos (Todo de Cabeza)",
+    "album": "Kaleth Morales En Guitarras",
+    "lanzamiento": "2006-06-23",
+    "genero": "Vallenato",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=OyeuXFFFPTk",
+      "https://www.youtube.com/watch?v=aiOyp572ZEE"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Kaleth Morales",
+    "titulo": "Vivo en el Limbo",
+    "album": "La Hora de la Verdad",
+    "lanzamiento": "2004-10-23",
+    "genero": "Vallenato",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=8TgZyPzcuYI"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Peter Manjarrés",
+    "titulo": "Tragao de Ti",
+    "album": "El Caballero del Vallenato",
+    "lanzamiento": "2009-00-00",
+    "genero": "Vallenato",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=q0FX4czufkI"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Silvestre Dangond",
+    "titulo": "Cásate Conmigo",
+    "album": "Cásate Conmigo - Single",
+    "lanzamiento": "2017-09-15",
+    "genero": "Vallenato",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=cpN78ZjnCZY"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Jhonny Rivera",
+    "titulo": "Comprendí que te perdí",
+    "album": "Te Sigo Queriendo",
+    "lanzamiento": "2011-00-00",
+    "genero": "Música popular colombiana",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=U9GFert9tkU"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Yeison Jiménez",
+    "titulo": "Aventurero",
+    "album": "Aventurero - Single",
+    "lanzamiento": "2018-09-28",
+    "genero": "Música popular colombiana",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=n6zvD8kA3z4"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Yeison Jiménez",
+    "titulo": "Vete",
+    "album": "Vete - Single",
+    "lanzamiento": "2023-08-17",
+    "genero": "Música popular colombiana",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=a11Bd5-jzGE"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Jessi Uribe",
+    "titulo": "Dulce Pecado",
+    "album": "Dulce Pecado - Single",
+    "lanzamiento": "2017-08-11",
+    "genero": "Música popular colombiana",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=-b21-NCfNzM"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Jessi Uribe",
+    "titulo": "Repítela",
+    "album": "Repítela - Single",
+    "lanzamiento": "2015-08-11",
+    "genero": "Música popular colombiana",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=g5KBAYYoKp4"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Paola Jara",
+    "titulo": "Murió el Amor",
+    "album": "En Tus Manos",
+    "lanzamiento": "2017-06-20",
+    "genero": "Música popular colombiana",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=Rx1NUDfju3E"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Paola Jara & Jessi Uribe",
+    "titulo": "Como Si Nada",
+    "album": "Como Si Nada - Single",
+    "lanzamiento": "2019-02-01",
+    "genero": "Música popular colombiana",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=2qerGi6V5c4"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Arelys Henao",
+    "titulo": "Lo Pasado Pisado",
+    "album": "Lo Pasado Pisado - Single",
+    "lanzamiento": "2021-08-27",
+    "genero": "Música popular colombiana",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=16qJZfxWxRE"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Francy",
+    "titulo": "Si Se Fue Se Fue",
+    "album": "La Voz Popular de América",
+    "lanzamiento": "2013-00-00",
+    "genero": "Música popular colombiana",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=Nf4GNFghEn4"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Alzate",
+    "titulo": "Maldita Traición",
+    "album": "Maldita Traición",
+    "lanzamiento": "2015-10-29",
+    "genero": "Música popular colombiana",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=nbvg_D8v7gs"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Pipe Bueno",
+    "titulo": "Te Parece Poco",
+    "album": "Pipe Bueno",
+    "lanzamiento": "2008-00-00",
+    "genero": "Música popular colombiana",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=ymRJNSUecV4"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Ciro Quiñonez",
+    "titulo": "Regalada Sales Cara",
+    "album": "Regalada Sales Cara",
+    "lanzamiento": "2018-00-00",
+    "genero": "Música popular colombiana",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=Zta4DBsSa0w"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Giovanny Ayala",
+    "titulo": "De Rodillas Te Pido",
+    "album": "Así Es Que Se Canta, Vol. 8",
+    "lanzamiento": "2008-00-00",
+    "genero": "Música popular colombiana",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=VyavlyockWw"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Joaquín Guiller",
+    "titulo": "El Agropecuario",
+    "album": "El Agropecuario",
+    "lanzamiento": "2025-03-20",
+    "genero": "Música popular colombiana",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=HKjA5Xxsvig"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Fredy Montoya & Luisito Muñoz",
+    "titulo": "Ángel o Demonio",
+    "album": "Ángel o Demonio - single",
+    "lanzamiento": "2016-03-14",
+    "genero": "Música popular colombiana",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=ba3Aq_dBiUc"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Hernán Gómez",
+    "titulo": "La Cantina",
+    "album": "La Cantina - Single",
+    "lanzamiento": "2020-02-15",
+    "genero": "Música popular colombiana",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=t-am5Cq3hyU"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Alan Ramírez",
+    "titulo": "Y Que Siga La Fiesta",
+    "album": "Y Que Siga La Fiesta",
+    "lanzamiento": "2025-09-25",
+    "genero": "Música popular colombiana",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=xqj_m1OLgxc"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Espinoza Paz",
+    "titulo": "El Próximo Viernes",
+    "album": "El Canta Autor del Pueblo",
+    "lanzamiento": "2008-03-18",
+    "genero": "Música popular",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=79xXIGiltEo"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "El Afinaíto",
+    "titulo": "Loba Herida",
+    "album": "El artista, soy yo",
+    "lanzamiento": "2016-11-29",
+    "genero": "Champeta",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=LKjTu9IOWV8"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Viviano Torres",
+    "titulo": "causa de mi muerte",
+    "album": "Leyenda Viva",
+    "lanzamiento": "2002-07-01",
+    "genero": "Champeta",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=zM61VgXV0aM"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Mr. Black",
+    "titulo": "El Serrucho",
+    "album": "El Presidente de la Champeta",
+    "lanzamiento": "2013-11-29",
+    "genero": "Champeta",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=PQyZvADhNMs"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Kevin Flórez",
+    "titulo": "La Pikotera",
+    "album": "La Pikotera - Single",
+    "lanzamiento": "2018-03-09",
+    "genero": "Champeta",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=CcKfQE8EnoI"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Twister El Rey",
+    "titulo": "La Espelucá",
+    "album": "Cinco Siete",
+    "lanzamiento": "2014-00-00",
+    "genero": "Champeta",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=DtEXcC5Z9wE"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Young F",
+    "titulo": "Dios Te Hizo para Mi",
+    "album": "Dios Te Hizo para Mi - Single",
+    "lanzamiento": "2015-06-30",
+    "genero": "Champeta",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=mCVTEJZN5I4"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Reykon",
+    "titulo": "La Santa",
+    "album": "La Santa - Single",
+    "lanzamiento": "2009-12-31",
+    "genero": "Reguetón",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=u5KFYnfKgWo"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Reykon",
+    "titulo": "Secretos",
+    "album": "Secretos - Single",
+    "lanzamiento": "2014-04-06",
+    "genero": "Reguetón",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=ZFwpzIz8eWE"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "J Balvin",
+    "titulo": "Ginza",
+    "album": "Energía",
+    "lanzamiento": "2015-07-17",
+    "genero": "Reguetón",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=zZjSX01P5dE"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "J Balvin & Willy William",
+    "titulo": "Mi Gente",
+    "album": "Vibras",
+    "lanzamiento": "2017-06-29",
+    "genero": "Reguetón",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=wnJ6LuUFpMo"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "J Balvin",
+    "titulo": "Ay Vamos",
+    "album": "La Familia B Sides",
+    "lanzamiento": "2014-07-22",
+    "genero": "Reguetón",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=TapXs54Ah3E"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "J Balvin feat. Farruko",
+    "titulo": "6 AM",
+    "album": "La Familia",
+    "lanzamiento": "2013-10-15",
+    "genero": "Reguetón",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=yUV9JwiQLog"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Maluma",
+    "titulo": "Borró Cassette",
+    "album": "Pretty Boy, Dirty Boy",
+    "lanzamiento": "2015-06-29",
+    "genero": "Reguetón",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=Xk0wdDTTPA0"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Maluma",
+    "titulo": "Felices los 4",
+    "album": "F.A.M.E.",
+    "lanzamiento": "2017-04-21",
+    "genero": "Reguetón",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=t_jHrUE5IOk"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Maluma",
+    "titulo": "Hawái",
+    "album": "Papi Juancho",
+    "lanzamiento": "2020-07-29",
+    "genero": "Reguetón",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=pK060iUFWXg"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Karol G & Nicki Minaj",
+    "titulo": "Tusa",
+    "album": "KG0516",
+    "lanzamiento": "2019-11-07",
+    "genero": "Reguetón",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=tbneQDc2H3I"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Karol G",
+    "titulo": "Provenza",
+    "album": "Mañana Será Bonito",
+    "lanzamiento": "2022-04-21",
+    "genero": "Reguetón",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=ca48oMV59LU"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Karol G",
+    "titulo": "Bichota",
+    "album": "KG0516",
+    "lanzamiento": "2020-10-23",
+    "genero": "Reguetón",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=QaXhVryxVBk"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Karol G",
+    "titulo": "Amargura",
+    "album": "Mañana Será Bonito",
+    "lanzamiento": "2023-02-24",
+    "genero": "Reguetón",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=hlgx4OKsWtE"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Feid",
+    "titulo": "Ferxxo 100",
+    "album": "Feliz Cumpleaños Ferxxo Te Pirateamos el Álbum",
+    "lanzamiento": "2022-06-02",
+    "genero": "Reguetón",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=qIOYw9Yx0N8"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Feid",
+    "titulo": "Normal",
+    "album": "Feliz Cumpleaños Ferxxo Te Pirateamos el Álbum",
+    "lanzamiento": "2022-07-07",
+    "genero": "Reguetón",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=oD5f55ohsc4"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Feid & ATL Jacob",
+    "titulo": "LUNA",
+    "album": "FERXXOCALIPSIS",
+    "lanzamiento": "2023-12-01",
+    "genero": "Reguetón",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=ZA7ZKB8Mo9k"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Ryan Castro",
+    "titulo": "Jordan",
+    "album": "Jordan - Single",
+    "lanzamiento": "2022-04-29",
+    "genero": "Reguetón",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=oFKu8wm7RcA"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Ryan Castro & Sog",
+    "titulo": "El Ritmo Que Nos Une",
+    "album": "El Ritmo Que Nos Une",
+    "lanzamiento": "2024-06-08",
+    "genero": "Urbano",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=6Y1dtxb-2lE"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Blessd",
+    "titulo": "Medallo",
+    "album": "Hecho en Medellín",
+    "lanzamiento": "2021-10-27",
+    "genero": "Reguetón",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=OWCSbDaBHMY"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Blessd & Ovy On The Drums",
+    "titulo": "Mírame",
+    "album": "Mírame",
+    "lanzamiento": "2024-04-17",
+    "genero": "Reguetón",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=zcw8NlHljF4"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Beéle",
+    "titulo": "Loco",
+    "album": "Loco",
+    "lanzamiento": "2019-08-08",
+    "genero": "Afrobeats",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=A9WHpDefTsw"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Beéle",
+    "titulo": "Frente al Mar",
+    "album": "Frente al Mar",
+    "lanzamiento": "2024-09-26",
+    "genero": "Afrobeats",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=IryOLXtyTRU"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Kapo",
+    "titulo": "Ohnana",
+    "album": "Ohnana",
+    "lanzamiento": "2024-06-06",
+    "genero": "Afrobeats",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=lmDfmilZ4Xo"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Cris Valencia",
+    "titulo": "Ya No Volverás",
+    "album": "Ya No Volverás",
+    "lanzamiento": "2024-07-19",
+    "genero": "Urbano",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=SQytItLy4kY"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Pirlo",
+    "titulo": "Cuál es esa",
+    "album": "FERXXOCALIPSIS",
+    "lanzamiento": "2023-12-01",
+    "genero": "Trap",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=b3LSVDQPbxU"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Karol G, Cris MJ & Ryan Castro",
+    "titulo": "Una noche en Medellín (Remix)",
+    "album": "Mañana será bonito (Bichota Season)",
+    "lanzamiento": "2023-08-11",
+    "genero": "Reguetón",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=jWNXYYVHeJI"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Piso 21",
+    "titulo": "Me Llamas",
+    "album": "Ubuntu",
+    "lanzamiento": "2016-07-08",
+    "genero": "Pop urbano",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=A12g_0CK7PE"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Manuel Turizo",
+    "titulo": "La Bachata",
+    "album": "2000",
+    "lanzamiento": "2022-05-26",
+    "genero": "Bachata",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=TiM_TFpT_DE"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Sebastián Yatra",
+    "titulo": "Cristina",
+    "album": "Fantasía",
+    "lanzamiento": "2019-03-21",
+    "genero": "Pop latino",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=1Jw_mhoCiFY"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Nicky Jam & Enrique Iglesias",
+    "titulo": "El Perdón",
+    "album": "Fénix",
+    "lanzamiento": "2015-01-17",
+    "genero": "Reguetón",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=hXI8RQYC36Q"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Golpe a Golpe",
+    "titulo": "Estar Enamorado",
+    "album": "Más Lunáticos",
+    "lanzamiento": "2010-08-02",
+    "genero": "Reguetón",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=Tr6oZwrnn3Q"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Tr3sdeCoraZón",
+    "titulo": "Intentando Olvidar",
+    "album": "Cien Por Ciento",
+    "lanzamiento": "2005-03-12",
+    "genero": "Pop punk",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=_Pc2Q5Vcd3M"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Dragón & Caballero",
+    "titulo": "Se Siente Bien",
+    "album": "Historias",
+    "lanzamiento": "2010-08-29",
+    "genero": "Tropipop",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=gfJUNhUUcy0"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Jiggy Drama",
+    "titulo": "La Fuga (La La La)",
+    "album": "Nerdside",
+    "lanzamiento": "2010-06-24",
+    "genero": "Hip hop",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=-64x6B2F1y4"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Joe Arroyo",
+    "titulo": "En Barranquilla Me Quedo",
+    "album": "Fuego en Mi Mente",
+    "lanzamiento": "1988-11-04",
+    "genero": "Salsa",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=ZGjt_dXh1Lo"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Wilson Choperena",
+    "titulo": "La Pollera Colorá",
+    "album": "La Pollera Colorá",
+    "lanzamiento": "1960-00-00",
+    "genero": "Cumbia",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=HEJtvN_oTzM"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Alkilados",
+    "titulo": "Solitaria",
+    "album": "Pura Playa",
+    "lanzamiento": "2014-10-06",
+    "genero": "Pop urbano",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=VU34MIYBuL8"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Kevin Roldán",
+    "titulo": "Ruleta Rusa",
+    "album": "The New King",
+    "lanzamiento": "2016-08-00",
+    "genero": "Reguetón",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=_hHS2bkHb7A"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Richie Ray & Bobby Cruz",
+    "titulo": "Sonido Bestial",
+    "album": "El Bestial Sonido de Ricardo Ray y Bobby Cruz",
+    "lanzamiento": "1971-00-00",
+    "genero": "Salsa",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=sULrMvUZric"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Son de Cali",
+    "titulo": "Por haberme alejado",
+    "album": "Creciendo",
+    "lanzamiento": "2003-00-00",
+    "genero": "Salsa",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=wg4EbvY1LWs"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Yuri Buenaventura",
+    "titulo": "Ne Me Quitte Pas",
+    "album": "Herencia Africana",
+    "lanzamiento": "1995-00-00",
+    "genero": "Salsa",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=E0bSJkhMKMs"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "La-33",
+    "titulo": "La Pantera Mambo",
+    "album": "La-33",
+    "lanzamiento": "2004-12-04",
+    "genero": "Salsa",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=KLsGFDeiY5I"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Willy García",
+    "titulo": "Todavía te veo",
+    "album": "Viviendo",
+    "lanzamiento": "2025-05-09",
+    "genero": "Salsa",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=_vb2U5uv9Pc"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Grupo Niche",
+    "titulo": "Cali Ají",
+    "album": "Cielo de tambores",
+    "lanzamiento": "1990-12-20",
+    "genero": "Salsa",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=oWI9Tr-1FBk"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Willie Colón",
+    "titulo": "El Gran Varón",
+    "album": "Top Secrets",
+    "lanzamiento": "1989-00-00",
+    "genero": "Salsa",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=Qy0GworETbU"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Julio Nava",
+    "titulo": "Maldita flor",
+    "album": "La vida es gratis",
+    "lanzamiento": "2003-00-00",
+    "genero": "Rock",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=aWUWzgXGkIk"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Hansel y Raúl",
+    "titulo": "María Teresa y Danilo",
+    "album": "La Magia de Hansel y Raúl",
+    "lanzamiento": "1986-00-00",
+    "genero": "Salsa",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=dk0zuC_z0KA"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Mauro Castillo",
+    "titulo": "Viene y se va",
+    "album": "Bailá Salsa",
+    "lanzamiento": "2011-10-12",
+    "genero": "Salsa",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=IM_7MJKX5bU"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Cali Flow Latino",
+    "titulo": "Ras Tas Tas",
+    "album": "Ras Tas Tas",
+    "lanzamiento": "2014-00-00",
+    "genero": "Salsa choke",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=LonKjk9nFcg"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Junior Jein",
+    "titulo": "turin taran",
+    "album": "Made In Tura",
+    "lanzamiento": "2012-05-15",
+    "genero": "Salsa choke",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=9gcA7E85eAQ"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Shakira",
+    "titulo": "Estoy Aquí",
+    "album": "Pies Descalzos",
+    "lanzamiento": "1995-08-29",
+    "genero": "Pop latino",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=NmJHH026X0c"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Shakira",
+    "titulo": "Suerte (Whenever, Wherever)",
+    "album": "Servicio de Lavandería",
+    "lanzamiento": "2001-08-27",
+    "genero": "Pop latino",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=weRHyjj34ZE"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Shakira",
+    "titulo": "Antología",
+    "album": "Pies descalzos",
+    "lanzamiento": "1995-10-06",
+    "genero": "Pop latino",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=pWgVRK_Ggww"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Shakira feat. Freshlyground",
+    "titulo": "Waka Waka (This Time for Africa)",
+    "album": "Listen Up! The Official 2010 FIFA World Cup Album",
+    "lanzamiento": "2010-05-07",
+    "genero": "Pop",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=pRpeEdMmmQ0"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Juanes",
+    "titulo": "A Dios le Pido",
+    "album": "Un Día Normal",
+    "lanzamiento": "2002-03-25",
+    "genero": "Pop rock",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=kMIaYXxLnUA"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Juanes",
+    "titulo": "La Camisa Negra",
+    "album": "Mi Sangre",
+    "lanzamiento": "2004-09-28",
+    "genero": "Pop rock",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=kRt2sRyup6A"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Juanes",
+    "titulo": "Me Enamora",
+    "album": "La Vida... Es un Ratico",
+    "lanzamiento": "2007-09-03",
+    "genero": "Pop rock",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=voxgN3Dhjuo"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Aterciopelados",
+    "titulo": "Bolero Falaz",
+    "album": "El Dorado",
+    "lanzamiento": "1995-06-13",
+    "genero": "Rock alternativo",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=qgU-rmenGAg"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Aterciopelados",
+    "titulo": "Baracunatana",
+    "album": "La Pipa de la Paz",
+    "lanzamiento": "1996-00-00",
+    "genero": "Rock alternativo",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=mqOCHYhRaGY"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Andrés Cepeda",
+    "titulo": "Día Tras Día",
+    "album": "Día Tras Día",
+    "lanzamiento": "2009-12-01",
+    "genero": "Pop latino",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=iOCmXggrcqM"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Andrés Cepeda",
+    "titulo": "Lo Mejor Que Hay en Mi Vida",
+    "album": "Lo Mejor Que Hay en Mi Vida",
+    "lanzamiento": "2012-07-06",
+    "genero": "Pop latino",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=MvITnIylaQ8"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Bacilos",
+    "titulo": "Caraluna",
+    "album": "Caraluna",
+    "lanzamiento": "2002-07-16",
+    "genero": "Pop latino",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=-zgDXIi1uYw"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Bacilos",
+    "titulo": "Mi Primer Millón",
+    "album": "Caraluna",
+    "lanzamiento": "2002-11-18",
+    "genero": "Pop latino",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=F5-oCyBQW8k"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Fonseca",
+    "titulo": "Te Mando Flores",
+    "album": "Corazón",
+    "lanzamiento": "2005-04-04",
+    "genero": "Tropipop",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=9oLBY9QqTAQ"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Fonseca",
+    "titulo": "Eres Mi Sueño",
+    "album": "Ilusión",
+    "lanzamiento": "2011-11-30",
+    "genero": "Tropipop",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=00QVU7voMq8"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Santiago Cruz",
+    "titulo": "Y Si Te Quedas, ¿Qué?",
+    "album": "Cruce de Caminos",
+    "lanzamiento": "2009-07-22",
+    "genero": "Pop latino",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=geFJZW9vpSM"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Cabas",
+    "titulo": "Bonita",
+    "album": "Amores Difíciles",
+    "lanzamiento": "2008-02-26",
+    "genero": "Tropipop",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=t20F-0C7oIA"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Mauricio & Palo de Agua",
+    "titulo": "Niña",
+    "album": "Un Canto Caribeño",
+    "lanzamiento": "2003-00-00",
+    "genero": "Tropipop",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=iLDf3X2Aeio"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Lucas Arnau",
+    "titulo": "Te Doy Mi Vida",
+    "album": "Un Poco Más",
+    "lanzamiento": "2004-03-19",
+    "genero": "Tropipop",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=8HnxjPmZlSw"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Bonka",
+    "titulo": "La Mona",
+    "album": "Lo Que Nunca Nos Contamos",
+    "lanzamiento": "2006-06-01",
+    "genero": "Tropipop",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=50eCkKDinB4"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Morat",
+    "titulo": "Cómo Te Atreves",
+    "album": "Sobre el Amor y Sus Efectos Secundarios",
+    "lanzamiento": "2015-11-13",
+    "genero": "Folk pop",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=_gm5piKnrS4"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Morat & Juanes",
+    "titulo": "Besos en Guerra",
+    "album": "Balas Perdidas",
+    "lanzamiento": "2017-11-03",
+    "genero": "Pop rock",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=1oeD2m2UQAI"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Morat",
+    "titulo": "No Se Va",
+    "album": "Balas Perdidas",
+    "lanzamiento": "2019-03-07",
+    "genero": "Pop latino",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=USDX0X-d588"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Sebastián Yatra",
+    "titulo": "Traicionera",
+    "album": "Mantra",
+    "lanzamiento": "2016-06-24",
+    "genero": "Pop latino",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=NE3IkFadCHM"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Sebastián Yatra",
+    "titulo": "Tacones Rojos",
+    "album": "Dharma",
+    "lanzamiento": "2021-10-22",
+    "genero": "Pop latino",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=Qz9gmiLBVFA"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Camilo & Pedro Capó",
+    "titulo": "Tutu",
+    "album": "Por Primera Vez",
+    "lanzamiento": "2019-08-09",
+    "genero": "Pop latino",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=5AkDqm-cEgg"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Camilo",
+    "titulo": "Vida de Rico",
+    "album": "Mis Manos",
+    "lanzamiento": "2020-09-21",
+    "genero": "Cumbia pop",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=qKp1f7Vn9dM"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Manuel Medrano",
+    "titulo": "Bajo el Agua",
+    "album": "Manuel Medrano",
+    "lanzamiento": "2015-07-17",
+    "genero": "Pop latino",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=zLX_GcXt2pI"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Esteman",
+    "titulo": "No Te Metas a Mi Facebook",
+    "album": "1er Acto",
+    "lanzamiento": "2009-09-03",
+    "genero": "Indie pop",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=ViDcJpe-e78"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Diamante Eléctrico",
+    "titulo": "Suéltame, Bogotá",
+    "album": "Suéltame, Bogotá",
+    "lanzamiento": "2021-02-09",
+    "genero": "Rock alternativo",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=sO3UIoD0Ays"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "LosPetitFellas",
+    "titulo": "11:50 P.M.",
+    "album": "Souvenir (Deluxe)",
+    "lanzamiento": "2012-00-00",
+    "genero": "Hip hop",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=-ghuwzCRWJA"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Doctor Krápula",
+    "titulo": "El Pibe de Mi Barrio",
+    "album": "Bombea",
+    "lanzamiento": "2005-03-08",
+    "genero": "Rock mestizo",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=JjjY-abZWOE"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Kraken",
+    "titulo": "Lenguaje de Mi Piel",
+    "album": "Kraken IV: Piel de Cobre",
+    "lanzamiento": "1993-11-04",
+    "genero": "Hard rock",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=vP5k0AoxDbo"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Ekhymosis",
+    "titulo": "La Tierra",
+    "album": "Ekhymosis",
+    "lanzamiento": "1997-08-12",
+    "genero": "Rock",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=aHSQxtYni6o"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "1280 Almas",
+    "titulo": "Soledad Criminal",
+    "album": "Háblame de Horror",
+    "lanzamiento": "1993-02-12",
+    "genero": "Rock alternativo",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=0hs1EISDFcE"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Darío Gómez",
+    "titulo": "Nadie Es Eterno en el Mundo",
+    "album": "Nadie Es Eterno",
+    "lanzamiento": "1989-00-00",
+    "genero": "Música popular colombiana",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=YIo5Rq8ptFU"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Darío Gómez",
+    "titulo": "Sobreviviré",
+    "album": "Nuestro Ídolo",
+    "lanzamiento": "1992-00-00",
+    "genero": "Música popular colombiana",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=tU2cmjNO7og"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Helenita Vargas",
+    "titulo": "Señor",
+    "album": "Señor",
+    "lanzamiento": "1995-04-30",
+    "genero": "Ranchera",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=rw3mTspZuiU"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Luis Alberto Posada",
+    "titulo": "Doble Dosis de Licor",
+    "album": "Ayer y Hoy",
+    "lanzamiento": "1993-08-08",
+    "genero": "Música popular colombiana",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=HsudVSbaFMY"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "El Charrito Negro",
+    "titulo": "Quererte Fue Un Error",
+    "album": "Más Grande Que Nunca",
+    "lanzamiento": "2004-03-05",
+    "genero": "Música popular colombiana",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=sK4VXcqozIE"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Jhon Alex Castaño",
+    "titulo": "Amigos con Derechos",
+    "album": "El Rey del Chupe",
+    "lanzamiento": "2014-00-00",
+    "genero": "Música popular colombiana",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=7Utamz7a11Y"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Jhonny Rivera",
+    "titulo": "El Mujeriego",
+    "album": "El Mujeriego",
+    "lanzamiento": "2021-10-22",
+    "genero": "Música popular colombiana",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=VazD45BRodk"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Silvestre Dangond & Juancho De la Espriella",
+    "titulo": "La Gringa",
+    "album": "No Me Compares Con Nadie",
+    "lanzamiento": "2011-08-31",
+    "genero": "Vallenato",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=iJdEOImLJq0"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Silvestre Dangond feat. Nicky Jam",
+    "titulo": "Materialista",
+    "album": "Gente Valiente",
+    "lanzamiento": "2015-09-25",
+    "genero": "Vallenato",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=J4NFpmGsoCk"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Felipe Peláez",
+    "titulo": "El Amor Más Grande del Planeta",
+    "album": "A Paso Firme",
+    "lanzamiento": "2008-07-14",
+    "genero": "Vallenato",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=FBScYYaoeRc"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Jean Carlos Centeno",
+    "titulo": "Qué Vaina",
+    "album": "Ave Libre",
+    "lanzamiento": "1996-06-11",
+    "genero": "Vallenato",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=7nL4kP9mR2w"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "El Gran Martín Elías",
+    "titulo": "El Látigo",
+    "album": "Imparables",
+    "lanzamiento": "2015-08-21",
+    "genero": "Vallenato",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=4X72-xQvXRA"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Kvrass & Kevin Flórez",
+    "titulo": "Que Me Beses",
+    "album": "Sin Censura",
+    "lanzamiento": "2014-09-26",
+    "genero": "Vallenato",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=4mL8kP2nR9w"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Elder Dayán Díaz & Lucas Dangond",
+    "titulo": "Reina Guajira",
+    "album": "El Disco Que Me Gusta",
+    "lanzamiento": "2019-06-28",
+    "genero": "Vallenato",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=99qhB9YGbnc"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Ana del Castillo",
+    "titulo": "Ya Es Mío",
+    "album": "El Favor de Dios",
+    "lanzamiento": "2019-03-28",
+    "genero": "Vallenato",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=jlsixLP70u0"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Diego Daza & Carlos Rueda",
+    "titulo": "La Soltería",
+    "album": "Esto Que Dice!",
+    "lanzamiento": "2018-09-21",
+    "genero": "Vallenato",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=rm1qruGD5d4"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Silvestre Dangond & Rolando Ochoa",
+    "titulo": "La Traga Loca",
+    "album": "La 9ª Batalla",
+    "lanzamiento": "2013-06-13",
+    "genero": "Vallenato",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=_EmZ0wf31Ak"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Carlos Vives",
+    "titulo": "La Gota Fría",
+    "album": "Clásicos de la Provincia",
+    "lanzamiento": "1993-08-24",
+    "genero": "Vallenato",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=Nmb80HXWsFQ"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Carlos Vives",
+    "titulo": "Fruta Fresca",
+    "album": "El Amor de Mi Tierra",
+    "lanzamiento": "1999-10-19",
+    "genero": "Vallenato",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=lyBKKX0knRk"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Carlos Vives & Shakira",
+    "titulo": "La Bicicleta",
+    "album": "Vives",
+    "lanzamiento": "2016-05-27",
+    "genero": "Vallenato pop",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=-UV0QGLmYys"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Grupo Niche",
+    "titulo": "Cali Pachanguero",
+    "album": "No Hay Quinto Malo",
+    "lanzamiento": "1984-01-01",
+    "genero": "Salsa",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=7KxkMLAZlzw"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Grupo Niche",
+    "titulo": "Una Aventura",
+    "album": "Cielo de Tambores",
+    "lanzamiento": "1990-12-20",
+    "genero": "Salsa",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=lOT45bvAv4Q"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Grupo Niche",
+    "titulo": "Gotas de Lluvia",
+    "album": "Huellas del Pasado",
+    "lanzamiento": "1995-01-01",
+    "genero": "Salsa",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=BlCiQbxMxlc"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Grupo Niche",
+    "titulo": "Busca por Dentro",
+    "album": "Cielo de Tambores",
+    "lanzamiento": "1990-12-20",
+    "genero": "Salsa",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=k_hQpzWwl9k"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Guayacán Orquesta",
+    "titulo": "Oiga, Mire, Vea",
+    "album": "Sentimental de Punta a Punta",
+    "lanzamiento": "1991-01-01",
+    "genero": "Salsa",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=xm9T4PbzTTs"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Guayacán Orquesta",
+    "titulo": "Torero",
+    "album": "Sentimental de Punta a Punta",
+    "lanzamiento": "1991-01-01",
+    "genero": "Salsa",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=SC1LeQ5ArJ0"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Joe Arroyo y La Verdad",
+    "titulo": "Rebelión",
+    "album": "Musa Original",
+    "lanzamiento": "1986-01-01",
+    "genero": "Salsa",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=qSi2j6FM0dc"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Joe Arroyo y La Verdad",
+    "titulo": "La Noche",
+    "album": "La Guerra de los Callados",
+    "lanzamiento": "1990-01-01",
+    "genero": "Salsa",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=B-VBhgh_G8Q"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Joe Arroyo y La Verdad",
+    "titulo": "Tania",
+    "album": "Fuego en Mi Mente",
+    "lanzamiento": "1988-01-01",
+    "genero": "Salsa",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=XkfO33yIk4o"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Fruko y sus Tesos",
+    "titulo": "Los Charcos",
+    "album": "El Grande",
+    "lanzamiento": "1975-01-01",
+    "genero": "Salsa",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=EhM6qKx-ECI"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Octavio Mesa",
+    "titulo": "Trovas Maliciosas",
+    "album": "Los Relajos del Arriero, Vol. 1",
+    "lanzamiento": "2007-00-00",
+    "genero": "Carrilera",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=m66b6jLrJCo"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Octavio Mesa",
+    "titulo": "Relajos del arriero",
+    "album": "Los Relajos Del Arriero",
+    "lanzamiento": "1987-00-00",
+    "genero": "Carrilera",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=q-VzQzeeqP8"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Pastor López",
+    "titulo": "El Hijo Ausente",
+    "album": "Para Todos",
+    "lanzamiento": "1983-00-00",
+    "genero": "Salsa",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=vvTOScNMQB4"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Grupo Niche",
+    "titulo": "Droga",
+    "album": "Llegando al 100%",
+    "lanzamiento": "1991-11-19",
+    "genero": "Salsa",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=uAiE-BHHOZs"
+    ]
+  },
+  {
+    "ids": [
+      "NT"
+    ],
+    "version": [
+      "nt-colombianas"
+    ],
+    "artista": "Joaquín Bedoya y Su Conjunto",
+    "titulo": "El Enredo",
+    "album": "Diciembre Parrandero",
+    "lanzamiento": "1994-00-00",
+    "genero": "Música parrandera",
+    "youtube_urls": [
+      "https://www.youtube.com/watch?v=npXxmiu8rho"
     ]
   }
 ]

@@ -3,11 +3,12 @@
  * TubesTer - Script Principal (app.js)
  * ============================================================================
  * 
- * VERSIÓN 1.1.1
+ * VERSIÓN 1.2.0
  * - Modo Ciego (Fase 3): Reproducción anti-spoilers con inicio aleatorio 15%-80%.
  * - Pantalla de Revelación (Fase 4): Video visible, Gran Año y Controles Duales.
  * - Despliegue PWA (Fase 5): Service Worker con Network-First y aceleración móvil.
  * - Temporizador de inicio de partida: inicio inmediato, cuenta regresiva o por clic.
+ * - Catálogo con varias etiquetas de versión, lista con búsqueda de duplicados y dificultad individual.
  * - Lista de canciones: filtros por versión y género con paginación de diez canciones.
  * - Herramienta de Registro: Captura guiada de cartas físicas con
  *   referencia, filtro de duplicados, persistencia y exportación.
@@ -93,15 +94,22 @@ document.addEventListener("DOMContentLoaded", () => {
     const btnAbrirRegistro = document.getElementById("btn-abrir-registro");
     const filtroVersionCanciones = document.getElementById("filtro-version-canciones");
     const filtroGeneroCanciones = document.getElementById("filtro-genero-canciones");
+    const btnBuscarDuplicados = document.getElementById("btn-buscar-duplicados");
     const contadorListaCanciones = document.getElementById("contador-lista-canciones");
     const elementosListaCanciones = document.getElementById("elementos-lista-canciones");
     const btnPaginaAnterior = document.getElementById("btn-pagina-anterior");
     const btnPaginaSiguiente = document.getElementById("btn-pagina-siguiente");
     const estadoPaginacionCanciones = document.getElementById("estado-paginacion-canciones");
+    const configuracionDuracionCompartida = document.getElementById("configuracion-duracion-compartida");
+    const configuracionDuracionIndividual = document.getElementById("configuracion-duracion-individual");
+    const cantidadJugadores = document.getElementById("cantidad-jugadores");
+    const valorCantidadJugadores = document.getElementById("valor-cantidad-jugadores");
+    const opcionesDuracionJugadores = document.getElementById("opciones-duracion-jugadores");
 
     // --- Referencias: Tarjeta del Juego ---
     const seccionJuego = document.getElementById("seccion-juego");
     const badgeModoJuego = document.getElementById("badge-modo-juego");
+    const indicadorJugador = document.getElementById("indicador-jugador");
     const indicadorIdCarta = document.getElementById("indicador-id-carta");
     const indicadorMarca = document.getElementById("indicador-marca");
     const cortinaCiega = document.getElementById("cortina-ciega");
@@ -158,6 +166,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const contadorPendientes = document.getElementById("contador-pendientes");
     const listaPendientes = document.getElementById("lista-pendientes");
     const btnCopiarPendientes = document.getElementById("btn-copiar-pendientes");
+    const btnCopiarPlantillaNt = document.getElementById("btn-copiar-plantilla-nt");
     const btnDescargarPendientes = document.getElementById("btn-descargar-pendientes");
     const btnLimpiarPendientes = document.getElementById("btn-limpiar-pendientes");
 
@@ -175,6 +184,10 @@ document.addEventListener("DOMContentLoaded", () => {
     };
     const cancionesPorPagina = 10;
     let paginaListaCanciones = 1;
+    let mostrarDuplicadosLista = false;
+    let dificultadPartida = "compartida";
+    let jugadorActual = 0;
+    const duracionesJugadores = Array(10).fill("aficionado");
     let html5QrCode = null;
     let isScanning = false;
     let ytPlayer = null;
@@ -607,9 +620,10 @@ document.addEventListener("DOMContentLoaded", () => {
     /**
      * Configura la ronda a ciegas y prepara la reproducción según la selección de inicio.
      * @param {Object} cancion - Canción encontrada en el catálogo.
-     * @param {string} [idEscaneado] - ID leído, usado para mostrar el sufijo correcto.
+     * @param {string} [idEscaneado] - ID leído; las canciones sin tarjeta muestran "NT".
      */
     function iniciarModoCiego(cancion, idEscaneado) {
+        actualizarDificultadEnPartida();
         detenerTemporizadorInicio();
         estadoJuego.cancionActual = cancion;
         estadoJuego.saltoRealizado = false;
@@ -637,7 +651,7 @@ document.addEventListener("DOMContentLoaded", () => {
         badgeModoJuego.textContent = "🎧 Modo Ciego";
         badgeModoJuego.className = "badge-modo";
         const idCarta = String(idEscaneado || (Array.isArray(cancion.ids) ? cancion.ids[0] : "") || "");
-        indicadorIdCarta.textContent = idCarta.slice(-5);
+        indicadorIdCarta.textContent = idCarta ? idCarta.slice(-5) : "NT";
         actualizarIndicadorRondaTubester();
         estadoReproduccion.textContent = "Conectando con YouTube...";
         textoCortina.textContent = "Música en reproducción a ciegas";
@@ -669,6 +683,99 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         reproducirYoutubeActual();
+    }
+
+    /**
+     * Aplica al temporizador la duración seleccionada para un jugador.
+     * @param {string} dificultad - Clave de dificultad elegida.
+     */
+    function aplicarDuracionDificultad(dificultad) {
+        const duraciones = {
+            melomano: 15,
+            aficionado: 30,
+            amusia: 60,
+            chill: null
+        };
+        CONFIG_JUEGO.reproducirCancionCompleta = dificultad === "chill";
+        CONFIG_JUEGO.duracionFragmentoSegundos = duraciones[dificultad];
+    }
+
+    /**
+     * Sincroniza el jugador activo, su dificultad y el indicador visible en la partida.
+     */
+    function actualizarDificultadEnPartida() {
+        if (dificultadPartida !== "individual") {
+            const dificultadCompartida = document.querySelector('input[name="duracion"]:checked');
+            if (dificultadCompartida) {
+                aplicarDuracionDificultad(dificultadCompartida.value);
+            }
+            indicadorJugador.classList.add("oculto");
+            return;
+        }
+
+        const dificultad = duracionesJugadores[jugadorActual] || "aficionado";
+        aplicarDuracionDificultad(dificultad);
+        indicadorJugador.textContent = `🎮 Jugador ${jugadorActual + 1}`;
+        indicadorJugador.classList.remove("oculto");
+    }
+
+    /**
+     * Pasa el turno al siguiente jugador en una partida individual.
+     */
+    function avanzarJugadorActual() {
+        if (dificultadPartida === "individual") {
+            jugadorActual = (jugadorActual + 1) % Number(cantidadJugadores.value);
+        }
+    }
+
+    /**
+     * Construye una fila de dificultades individuales por jugador.
+     */
+    function renderizarDificultadesJugadores() {
+        const opciones = [
+            { valor: "melomano", texto: "Melo..", etiqueta: "Melómano, 15 segundos" },
+            { valor: "aficionado", texto: "Afic..", etiqueta: "Aficionado, 30 segundos" },
+            { valor: "amusia", texto: "Amus..", etiqueta: "Amusia, 60 segundos" },
+            { valor: "chill", texto: "Chill", etiqueta: "Chill, canción completa" }
+        ];
+        const totalJugadores = Number(cantidadJugadores.value);
+        opcionesDuracionJugadores.replaceChildren();
+
+        for (let indice = 0; indice < totalJugadores; indice += 1) {
+            const fila = document.createElement("div");
+            fila.className = "fila-dificultad-jugador";
+
+            const nombre = document.createElement("strong");
+            nombre.className = "nombre-jugador-dificultad";
+            nombre.textContent = `Jugador ${indice + 1}`;
+            fila.appendChild(nombre);
+
+            const controles = document.createElement("div");
+            controles.className = "opciones-segmentadas opciones-duracion-jugador";
+            opciones.forEach(opcion => {
+                const etiqueta = document.createElement("label");
+                etiqueta.className = "opcion-segmentada opcion-duracion-jugador";
+
+                const radio = document.createElement("input");
+                radio.type = "radio";
+                radio.name = `duracion-jugador-${indice}`;
+                radio.value = opcion.valor;
+                radio.checked = duracionesJugadores[indice] === opcion.valor;
+                radio.setAttribute("aria-label", `Jugador ${indice + 1}: ${opcion.etiqueta}`);
+                radio.addEventListener("change", () => {
+                    duracionesJugadores[indice] = opcion.valor;
+                });
+
+                const texto = document.createElement("span");
+                texto.textContent = opcion.texto;
+                texto.title = opcion.etiqueta;
+                etiqueta.append(radio, texto);
+                controles.appendChild(etiqueta);
+            });
+
+            fila.appendChild(controles);
+            opcionesDuracionJugadores.appendChild(fila);
+        }
     }
 
     /**
@@ -906,6 +1013,7 @@ document.addEventListener("DOMContentLoaded", () => {
         estadoPartidaTubester.rondasActivadas = btnRondasTubester.getAttribute("aria-pressed") === "true";
         estadoPartidaTubester.cantidadRondas = Number(cantidadRondasTubester.value);
         estadoPartidaTubester.rondaActual = 1;
+        jugadorActual = 0;
         estadoPartidaTubester.cancionesDisponibles = cancionesElegibles;
         estadoPartidaTubester.cancionesRestantes = [...cancionesElegibles];
         elegirSiguienteCancionTubester();
@@ -952,6 +1060,7 @@ document.addEventListener("DOMContentLoaded", () => {
             return;
         }
 
+        avanzarJugadorActual();
         estadoPartidaTubester.rondaActual += 1;
         elegirSiguienteCancionTubester();
     }
@@ -985,6 +1094,7 @@ document.addEventListener("DOMContentLoaded", () => {
         indicadorMarca.classList.add("oculto");
         indicadorIdCarta.classList.remove("oculto");
 
+        avanzarJugadorActual();
         iniciarScanner();
     }
 
@@ -1020,6 +1130,8 @@ document.addEventListener("DOMContentLoaded", () => {
         estadoPartidaTubester.cancionesDisponibles = [];
         estadoPartidaTubester.cancionesRestantes = [];
         indicadorRondaTubester.classList.add("oculto");
+        indicadorJugador.classList.add("oculto");
+        jugadorActual = 0;
         btnSiguienteCarta.textContent = "🃏 Siguiente Carta";
         seccionJuego.classList.add("oculto");
         seccionConfiguracion.classList.add("oculto");
@@ -1186,13 +1298,10 @@ document.addEventListener("DOMContentLoaded", () => {
             const id = document.createElement("span");
             id.className = "item-id";
             id.textContent = carta.id;
-            const version = document.createElement("span");
-            version.className = "item-version";
-            version.textContent = carta.version;
             const referencia = document.createElement("span");
             referencia.className = "item-referencia";
             referencia.textContent = carta.referencia || "Sin referencia";
-            detalles.append(id, version, referencia);
+            detalles.append(id, referencia);
 
             const eliminar = document.createElement("button");
             eliminar.className = "btn-eliminar-item";
@@ -1211,6 +1320,18 @@ document.addEventListener("DOMContentLoaded", () => {
                 eliminarCartaPendiente(idx);
             });
         });
+    }
+
+    /**
+     * Devuelve las etiquetas de versión de una canción, aceptando el formato anterior.
+     * @param {Object} cancion - Registro del catálogo.
+     * @returns {string[]} Etiquetas de versión normalizadas.
+     */
+    function obtenerVersionesCancion(cancion) {
+        const versiones = Array.isArray(cancion.version) ? cancion.version : [cancion.version];
+        return [...new Set(versiones
+            .filter(version => typeof version === "string" && version.trim())
+            .map(version => version.trim()))];
     }
 
     /**
@@ -1234,7 +1355,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         agregarOpciones(
             filtroVersionCanciones,
-            cancionesDB.map(cancion => cancion.version),
+            cancionesDB.flatMap(obtenerVersionesCancion),
             "Todas las versiones"
         );
         agregarOpciones(
@@ -1269,7 +1390,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         actualizarSelector(
             selectorVersionTubester,
-            cancionesDB.map(cancion => cancion.version),
+            cancionesDB.flatMap(obtenerVersionesCancion),
             "Todas las versiones",
             versionesTubester
         );
@@ -1290,7 +1411,7 @@ document.addEventListener("DOMContentLoaded", () => {
      */
     function obtenerCancionesElegiblesTubester() {
         return cancionesDB.filter(cancion =>
-            (!versionesTubester.size || versionesTubester.has(cancion.version)) &&
+            (!versionesTubester.size || obtenerVersionesCancion(cancion).some(version => versionesTubester.has(version))) &&
             (!generosTubester.size || generosTubester.has(cancion.genero))
         );
     }
@@ -1351,9 +1472,63 @@ document.addEventListener("DOMContentLoaded", () => {
         const versionSeleccionada = filtroVersionCanciones.value;
         const generoSeleccionado = filtroGeneroCanciones.value;
         return cancionesDB.filter(cancion =>
-            (!versionSeleccionada || cancion.version === versionSeleccionada) &&
+            (!versionSeleccionada || obtenerVersionesCancion(cancion).includes(versionSeleccionada)) &&
             (!generoSeleccionado || cancion.genero === generoSeleccionado)
         );
+    }
+
+    /**
+     * Normaliza artista o título para comparar duplicados sin distinguir tildes o puntuación.
+     * @param {string} valor - Texto a normalizar.
+     * @returns {string} Texto normalizado para comparar.
+     */
+    function normalizarTextoDuplicado(valor) {
+        return String(valor || "")
+            .normalize("NFD")
+            .replace(/[\u0300-\u036f]/g, "")
+            .toLocaleLowerCase("es")
+            .replace(/[^a-z0-9]+/g, " ")
+            .trim()
+            .replace(/\s+/g, " ");
+    }
+
+    /**
+     * Agrupa canciones filtradas que comparten artista y título, sin importar versión o IDs.
+     * @param {Object[]} canciones - Canciones filtradas por los controles activos.
+     * @returns {Object[][]} Grupos que contienen dos o más registros duplicados.
+     */
+    function buscarDuplicados(canciones) {
+        const grupos = new Map();
+        canciones.forEach(cancion => {
+            const artista = normalizarTextoDuplicado(cancion.artista);
+            const titulo = normalizarTextoDuplicado(cancion.titulo);
+            if (!artista || !titulo) return;
+
+            const clave = `${artista}|${titulo}`;
+            if (!grupos.has(clave)) grupos.set(clave, []);
+            grupos.get(clave).push(cancion);
+        });
+        return [...grupos.values()].filter(grupo => grupo.length > 1);
+    }
+
+    /**
+     * Crea una tarjeta visual para un registro del catálogo.
+     * @param {Object} cancion - Canción del catálogo.
+     * @returns {HTMLElement} Tarjeta de canción.
+     */
+    function crearElementoCancion(cancion) {
+        const elemento = document.createElement("article");
+        elemento.className = "elemento-cancion";
+
+        const titulo = document.createElement("h3");
+        titulo.textContent = `${cancion.artista || "Artista desconocido"} - ${cancion.titulo || "Canción sin título"}`;
+
+        const detalles = document.createElement("p");
+        detalles.className = "detalles-cancion";
+        const versiones = obtenerVersionesCancion(cancion);
+        detalles.textContent = `Género: ${cancion.genero || "Sin especificar"} · Versión: ${versiones.join(", ") || "Sin especificar"}`;
+        elemento.append(titulo, detalles);
+        return elemento;
     }
 
     /**
@@ -1361,39 +1536,32 @@ document.addEventListener("DOMContentLoaded", () => {
      */
     function renderizarListaCanciones() {
         const cancionesFiltradas = obtenerCancionesFiltradas();
-        const totalCanciones = cancionesFiltradas.length;
+        const gruposDuplicados = mostrarDuplicadosLista ? buscarDuplicados(cancionesFiltradas) : [];
+        const cancionesMostradas = mostrarDuplicadosLista
+            ? gruposDuplicados.flat()
+            : cancionesFiltradas;
+        const totalCanciones = cancionesMostradas.length;
         const totalPaginas = Math.ceil(totalCanciones / cancionesPorPagina);
         paginaListaCanciones = totalPaginas
             ? Math.min(paginaListaCanciones, totalPaginas)
             : 1;
         const inicio = (paginaListaCanciones - 1) * cancionesPorPagina;
-        const cancionesPagina = cancionesFiltradas.slice(inicio, inicio + cancionesPorPagina);
+        const cancionesPagina = cancionesMostradas.slice(inicio, inicio + cancionesPorPagina);
 
-        contadorListaCanciones.textContent = `${totalCanciones} ${totalCanciones === 1 ? "canción encontrada" : "canciones encontradas"}`;
+        contadorListaCanciones.textContent = mostrarDuplicadosLista
+            ? `${totalCanciones} registros duplicados en ${gruposDuplicados.length} ${gruposDuplicados.length === 1 ? "grupo" : "grupos"}`
+            : `${totalCanciones} ${totalCanciones === 1 ? "canción encontrada" : "canciones encontradas"}`;
         elementosListaCanciones.replaceChildren();
 
         if (cancionesPagina.length === 0) {
             const vacio = document.createElement("p");
             vacio.className = "lista-canciones-vacia";
-            vacio.textContent = "No hay canciones que coincidan con estos filtros.";
+            vacio.textContent = mostrarDuplicadosLista
+                ? "No hay duplicados en la lista actual."
+                : "No hay canciones que coincidan con estos filtros.";
             elementosListaCanciones.appendChild(vacio);
         } else {
-            cancionesPagina.forEach(cancion => {
-                const elemento = document.createElement("article");
-                elemento.className = "elemento-cancion";
-
-                const titulo = document.createElement("h3");
-                const artista = cancion.artista || "Artista desconocido";
-                const nombreCancion = cancion.titulo || "Canción sin título";
-                titulo.textContent = `${artista} - ${nombreCancion}`;
-
-                const detalles = document.createElement("p");
-                detalles.className = "detalles-cancion";
-                detalles.textContent = `Género: ${cancion.genero || "Sin especificar"} · Versión: ${cancion.version || "Sin especificar"}`;
-
-                elemento.append(titulo, detalles);
-                elementosListaCanciones.appendChild(elemento);
-            });
+            cancionesPagina.forEach(cancion => elementosListaCanciones.appendChild(crearElementoCancion(cancion)));
         }
 
         estadoPaginacionCanciones.textContent = `${totalPaginas ? paginaListaCanciones : 0} / ${totalPaginas}`;
@@ -1599,7 +1767,6 @@ document.addEventListener("DOMContentLoaded", () => {
         const idLeido = codigoCartaEscaneada;
         cartasPendientes.push({
             id: idLeido,
-            version: selectVersionRegistro.value,
             referencia,
             fecha: new Date().toLocaleDateString()
         });
@@ -1612,17 +1779,23 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     /**
-     * Genera el listado de cartas pendientes con instrucciones para completar el catálogo.
+     * Genera la lista de IDs y referencias, aplicando la edición seleccionada a todos los registros.
      */
-    function generarTextoPendientes() {
-        let texto = `=== TUBESTER - NUEVAS CARTAS PARA AGREGAR ===\n`;
-        texto += `Total de cartas: ${cartasPendientes.length}\n\n`;
+    function generarTextoPendientes(cartas = cartasPendientes, titulo = "NUEVAS CARTAS PARA AGREGAR", { idFijo = null } = {}) {
+        const version = selectVersionRegistro.value;
+        let texto = `=== TUBESTER - ${titulo} ===\n`;
+        texto += `Total de cartas: ${cartas.length}\n\n`;
 
-        cartasPendientes.forEach((c, i) => {
-            texto += `${i + 1}. ID: "${c.id}" | Versión: "${c.version}" | Nombre / referencia: "${c.referencia || ""}"\n`;
+        cartas.forEach((c, i) => {
+            texto += idFijo
+                ? `${i + 1}. Nombre / referencia: "${c.referencia || ""}"\n`
+                : `${i + 1}. ID: "${c.id}" | Nombre / referencia: "${c.referencia || ""}"\n`;
         });
 
         texto += `
+Versión seleccionada para toda la lista: "${version}"
+${idFijo ? `IDs para todas las canciones: ["${idFijo}"]` : ""}
+
 INSTRUCCIONES CRÍTICAS PARA COMPLETAR EL CATÁLOGO Y LOS ENLACES:
 Investiga cada canción de la lista usando su nombre o referencia como pista. Verifica los datos con fuentes confiables y NO INVENTES información bajo ninguna circunstancia. 
 
@@ -1640,8 +1813,8 @@ Para cada canción, busca obligatoriamente:
 
 Genera un archivo .txt con todas las canciones. El archivo debe contener por cada canción un bloque como el especificado, sin comentarios ni texto adicional, con exactamente la estructura y el orden de propiedades usados:
 {
-  "ids": ["ID leído del QR de esta entrada"],
-  "version": "versión elegida para esta entrada",
+  "ids": ["${idFijo || "ID leído del QR de esta entrada"}"],
+  "version": ["${version}"],
   "artista": "artista original",
   "titulo": "título original de la canción",
   "album": "álbum",
@@ -1650,9 +1823,56 @@ Genera un archivo .txt con todas las canciones. El archivo debe contener por cad
   "youtube_urls": ["https://www.youtube.com/watch?v=..."]
 }
 
-Para cada objeto, coloca el ID indicado en la lista como primer dato dentro del array ids y la versión indicada como segundo atributo, version. Usa el nombre o referencia únicamente para identificar e investigar la canción; el título final debe ser el título original verificado. Mantén los nombres y el orden de las propiedades tal como aparecen en el ejemplo. Entrega únicamente el archivo .txt resultante.
+Para cada objeto, coloca ${idFijo ? `"${idFijo}" como único elemento del array ids en todas las canciones` : "el ID indicado en la lista como primer dato dentro del array ids"} y usa "${version}" como único elemento del array de version para todas las canciones. Usa el nombre o referencia únicamente para identificar e investigar la canción; el título final debe ser el título original verificado. Mantén los nombres y el orden de las propiedades tal como aparecen en el ejemplo. Entrega únicamente el archivo .txt resultante.
+
         `;
         return texto;
+    }
+
+    /**
+     * Genera el mismo formato de exportación que las cartas pendientes, con una entrada NT vacía.
+     * No requiere cartas escaneadas y usa la edición elegida en el selector de registro.
+     * @returns {string} Plantilla lista para copiar y completar.
+     */
+    function generarPlantillaCancionesSinTarjeta() {
+        return generarTextoPendientes(
+            [{ id: "NT", referencia: "[ESCRIBE AQUÍ LA CANCIÓN O REFERENCIA]" }],
+            "NUEVAS CANCIONES SIN TARJETA",
+            { idFijo: "NT" }
+        );
+    }
+
+    /**
+     * Copia texto usando el portapapeles moderno o el fallback del navegador.
+     * @param {string} texto - Contenido que se copiará.
+     * @param {string} mensajeExito - Confirmación que se mostrará al copiar.
+     */
+    async function copiarTextoRegistro(texto, mensajeExito) {
+        try {
+            await navigator.clipboard.writeText(texto);
+            mostrarAlertaRegistro(mensajeExito, "exito");
+            return;
+        } catch (errorPortapapeles) {
+            const textarea = document.createElement("textarea");
+            textarea.value = texto;
+            textarea.setAttribute("readonly", "");
+            textarea.style.position = "fixed";
+            textarea.style.opacity = "0";
+            document.body.appendChild(textarea);
+            textarea.select();
+
+            try {
+                if (!document.execCommand("copy")) {
+                    throw new Error("El navegador rechazó la copia al portapapeles.");
+                }
+                mostrarAlertaRegistro(mensajeExito, "exito");
+            } catch (errorFallback) {
+                console.error("[Registro] No se pudo copiar al portapapeles:", errorPortapapeles, errorFallback);
+                mostrarAlertaRegistro("No se pudo copiar. Revisa los permisos del portapapeles e inténtalo de nuevo.", "error");
+            } finally {
+                textarea.remove();
+            }
+        }
     }
 
     /**
@@ -1661,20 +1881,20 @@ Para cada objeto, coloca el ID indicado en la lista como primer dato dentro del 
     async function copiarPendientesAlPortapapeles() {
         if (cartasPendientes.length === 0) return;
 
-        const texto = generarTextoPendientes();
-        try {
-            await navigator.clipboard.writeText(texto);
-            mostrarAlertaRegistro("📋 ¡Lista copiada al portapapeles! Pégala en el chat.", "exito");
-        } catch (err) {
-            // Fallback para navegadores antiguos
-            const textarea = document.createElement("textarea");
-            textarea.value = texto;
-            document.body.appendChild(textarea);
-            textarea.select();
-            document.execCommand("copy");
-            document.body.removeChild(textarea);
-            mostrarAlertaRegistro("📋 ¡Lista copiada al portapapeles!", "exito");
-        }
+        await copiarTextoRegistro(
+            generarTextoPendientes(),
+            "📋 ¡Lista copiada al portapapeles! Pégala en el chat."
+        );
+    }
+
+    /**
+     * Copia la plantilla NT con la edición actualmente seleccionada.
+     */
+    async function copiarPlantillaCancionesSinTarjeta() {
+        await copiarTextoRegistro(
+            generarPlantillaCancionesSinTarjeta(),
+            "📝 ¡Plantilla NT copiada! Agrega la lista de canciones antes de usarla."
+        );
     }
 
     /**
@@ -1760,6 +1980,9 @@ Para cada objeto, coloca el ID indicado en la lista como primer dato dentro del 
         seccionJuego.classList.add("oculto");
         seccionListaCanciones.classList.remove("oculto");
         paginaListaCanciones = 1;
+        mostrarDuplicadosLista = false;
+        btnBuscarDuplicados.setAttribute("aria-pressed", "false");
+        btnBuscarDuplicados.textContent = "🔎 Buscar duplicados";
         actualizarFiltrosListaCanciones();
         renderizarListaCanciones();
     });
@@ -1775,13 +1998,24 @@ Para cada objeto, coloca el ID indicado en la lista como primer dato dentro del 
         paginaListaCanciones = 1;
         renderizarListaCanciones();
     });
+    btnBuscarDuplicados.addEventListener("click", () => {
+        mostrarDuplicadosLista = !mostrarDuplicadosLista;
+        btnBuscarDuplicados.setAttribute("aria-pressed", String(mostrarDuplicadosLista));
+        btnBuscarDuplicados.textContent = mostrarDuplicadosLista
+            ? "← Ver lista completa"
+            : "🔎 Buscar duplicados";
+        paginaListaCanciones = 1;
+        renderizarListaCanciones();
+    });
     btnPaginaAnterior.addEventListener("click", () => {
         if (paginaListaCanciones <= 1) return;
         paginaListaCanciones -= 1;
         renderizarListaCanciones();
     });
     btnPaginaSiguiente.addEventListener("click", () => {
-        const totalCanciones = obtenerCancionesFiltradas().length;
+        const totalCanciones = mostrarDuplicadosLista
+            ? buscarDuplicados(obtenerCancionesFiltradas()).flat().length
+            : obtenerCancionesFiltradas().length;
         const totalPaginas = Math.ceil(totalCanciones / cancionesPorPagina);
         if (paginaListaCanciones >= totalPaginas) return;
         paginaListaCanciones += 1;
@@ -1791,16 +2025,22 @@ Para cada objeto, coloca el ID indicado en la lista como primer dato dentro del 
         seccionConfiguracion.classList.add("oculto");
         seccionMenu.classList.remove("oculto");
     });
+    document.querySelectorAll('input[name="dificultad-partida"]').forEach(opcion => {
+        opcion.addEventListener("change", () => {
+            dificultadPartida = opcion.value;
+            const individual = dificultadPartida === "individual";
+            configuracionDuracionCompartida.classList.toggle("oculto", individual);
+            configuracionDuracionIndividual.classList.toggle("oculto", !individual);
+            if (individual) renderizarDificultadesJugadores();
+        });
+    });
+    cantidadJugadores.addEventListener("input", () => {
+        valorCantidadJugadores.textContent = cantidadJugadores.value;
+        renderizarDificultadesJugadores();
+    });
     document.querySelectorAll('input[name="duracion"]').forEach((opcion) => {
         opcion.addEventListener("change", () => {
-            const duraciones = {
-                melomano: 15,
-                aficionado: 30,
-                amusia: 60,
-                chill: null
-            };
-            CONFIG_JUEGO.reproducirCancionCompleta = opcion.value === "chill";
-            CONFIG_JUEGO.duracionFragmentoSegundos = duraciones[opcion.value];
+            aplicarDuracionDificultad(opcion.value);
         });
     });
     document.querySelectorAll('input[name="temporizador-inicio"]').forEach((opcion) => {
@@ -1815,7 +2055,10 @@ Para cada objeto, coloca el ID indicado en la lista como primer dato dentro del 
             ayudaTemporizadorInicio.textContent = descripciones[opcion.value];
         });
     });
-    btnPartidaClasica.addEventListener("click", iniciarScanner);
+    btnPartidaClasica.addEventListener("click", () => {
+        jugadorActual = 0;
+        iniciarScanner();
+    });
     btnCerrarScanner.addEventListener("click", detenerScanner);
     btnCancelarScanner.addEventListener("click", detenerScanner);
 
@@ -1873,6 +2116,7 @@ Para cada objeto, coloca el ID indicado en la lista como primer dato dentro del 
     btnAgregarCarta.addEventListener("click", agregarCartaEscaneada);
 
     btnCopiarPendientes.addEventListener("click", copiarPendientesAlPortapapeles);
+    btnCopiarPlantillaNt.addEventListener("click", copiarPlantillaCancionesSinTarjeta);
     btnDescargarPendientes.addEventListener("click", descargarPendientesTxt);
     btnLimpiarPendientes.addEventListener("click", limpiarPendientes);
 

@@ -1,4 +1,4 @@
-# 🎵 TubesTer v1.1.1
+# 🎵 TubesTer v1.2.0
 
 > **Nota importante:** Este proyecto es una versión pensada para utilizarse como plataforma de música basada en YouTube, **sin ánimo de lucro**, con el objetivo principal de ayudar y servir de alternativa a aquellas personas que no dispongan de Spotify.
 
@@ -9,6 +9,8 @@
 
 Al iniciar una partida clásica puedes elegir entre fragmentos de **15, 30 o 60 segundos**, o escuchar la canción completa en modo **Chill**. También puedes elegir si la canción comienza inmediatamente, tras una cuenta regresiva o al pulsar un botón. Al terminar el fragmento, la canción se revela después de una breve pausa y vuelve a reproducirse desde el inicio.
 
+La configuración permite compartir una sola dificultad o elegir una dificultad individual para cada jugador. En el modo individual, los turnos rotan entre los jugadores y cada uno escucha la duración que seleccionó.
+
 El visualizador de audio es una animación decorativa; no analiza directamente el sonido del reproductor de YouTube.
 
 La pantalla de canción revelada prioriza el botón **Siguiente Carta** para facilitar rondas continuas en móviles; los controles de reproducción compactos incluyen etiquetas accesibles y ayuda emergente en escritorio.
@@ -18,7 +20,7 @@ El catálogo usa `ids` para asociar varias cartas físicas a una canción y `you
 ```json
 {
   "ids": ["HIT_001", "EDICION_001"],
-  "version": "original",
+  "version": ["original"],
   "titulo": "Nombre de la canción",
   "artista": "Nombre del artista",
   "genero": "Rock",
@@ -29,22 +31,21 @@ El catálogo usa `ids` para asociar varias cartas físicas a una canción y `you
 }
 ```
 
+El campo `version` es un array de etiquetas. La plantilla para una canción sin tarjeta usa `"NT"` como ID y la edición elegida en el selector, igual que una carta normal. Si luego se agrega una tarjeta para esa canción, se añade su ID al registro existente. Las canciones con el mismo artista y título se pueden revisar desde **Buscar duplicados** en la lista, respetando los filtros seleccionados.
+
 ## 🛠️ Tecnologías Utilizadas
 * **JavaScript (~60%):** Lógica del juego, manejo de eventos y control de reproducción[cite: 1].
 * **CSS (~24.1%):** Estilos personalizados, diseño responsivo y atractiva interfaz de usuario[cite: 1].
 * **HTML (~15.9%):** Estructura base de la aplicación[cite: 1].
 * **PWA:** Configuración mediante Service Worker (`sw.js`) y `manifest.json`[cite: 1].
 
-## Cambios de la versión 1.1.0
-- Se agregó **Lista de canciones** al menú principal para consultar artista, título, género y versión de las canciones del catálogo.
-- La lista incluye filtros dinámicos por versión y género, un contador de resultados y paginación de diez canciones.
-- Se habilitó **Partida Tubester**, con selección múltiple de versiones y géneros, contador de canciones elegibles y partidas aleatorias sin repetir hasta agotar el grupo filtrado.
-- La partida Tubester permite activar de 1 a 100 rondas; muestra la ronda actual y termina al completar el límite. Sin rondas, la selección disponible se reinicia al agotarse para continuar jugando.
-
-## Cambios de la versión 1.1.1
-- Se aplicaron colores rojo y verde al título de configuración de **Partida Tubester** y a las partes de la marca.
-- La barra para elegir la cantidad de rondas ahora muestra un degradado de rojo a verde.
-- Al iniciar una partida Tubester, se oculta la pantalla de configuración y queda visible el modo de juego.
+## Cambios de la versión 1.2.0
+- Se agregó un paquete de 202 canciones colombianas.
+- `version` ahora es un array para asociar varias ediciones o etiquetas a una canción.
+- Los filtros de versiones de la lista y de Partida Tubester aceptan todas las etiquetas asociadas a cada canción.
+- **Buscar duplicados** muestra registros con el mismo artista y título según los filtros actuales, sin distinguir tildes, mayúsculas o puntuación.
+- La configuración de partida permite elegir dificultad **Compartida** o **Individual**. En Individual se configuran de 2 a 10 jugadores, cada uno con su duración, y los turnos avanzan cíclicamente durante la partida.
+- En **Registrar Cartas**, la salida de cartas escaneadas muestra cada ID y su referencia; la plantilla sin tarjeta omite el ID repetido y especifica que todos los `ids` deben ser `["NT"]`. En ambas salidas, la edición seleccionada al copiar se aplica a todas las canciones.
 
 ## 📁 Estructura del Repositorio
 * `index.html` - Página principal de la interfaz[cite: 1].

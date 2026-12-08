@@ -19,7 +19,7 @@
     <div class="contenedor-principal">
         <!-- Pantalla de Inicio / Menú Principal -->
         <header>
-            <h1><span class="brand-tube">Tube</span><span class="brand-ster">sTer</span><span class="brand-version"><span>ver.</span>1.1.1</span></h1>
+            <h1><span class="brand-tube">Tube</span><span class="brand-ster">sTer</span><span class="brand-version"><span>ver.</span>1.2.0</span></h1>
             <p>La fiesta sin límites</p>
         </header>
 
@@ -49,6 +49,7 @@
                 </div>
             </div>
 
+            <button id="btn-buscar-duplicados" class="btn-secundario" type="button" aria-pressed="false">🔎 Buscar duplicados</button>
             <p id="contador-lista-canciones" class="contador-lista-canciones" aria-live="polite">Cargando canciones...</p>
             <div id="elementos-lista-canciones" class="elementos-lista-canciones"></div>
             <nav class="paginacion-lista-canciones" aria-label="Paginación de canciones">
@@ -63,26 +64,50 @@
             <h2 id="titulo-configuracion">Configurar partida</h2>
 
             <fieldset class="grupo-opciones">
-                <legend>Duración de la canción</legend>
-                <div class="opciones-duracion">
-                    <label class="opcion-radio">
-                        <input type="radio" name="duracion" value="melomano">
-                        <span><strong>Melómano</strong><small>15 segundos</small></span>
+                <legend>Dificultad</legend>
+                <div class="opciones-segmentadas opciones-dificultad">
+                    <label class="opcion-segmentada">
+                        <input type="radio" name="dificultad-partida" value="compartida" checked>
+                        <span>Compartida</span>
                     </label>
-                    <label class="opcion-radio">
-                        <input type="radio" name="duracion" value="aficionado" checked>
-                        <span><strong>Aficionado</strong><small>30 segundos</small></span>
-                    </label>
-                    <label class="opcion-radio">
-                        <input type="radio" name="duracion" value="amusia">
-                        <span><strong>Amusia</strong><small>60 segundos</small></span>
-                    </label>
-                    <label class="opcion-radio">
-                        <input type="radio" name="duracion" value="chill">
-                        <span><strong>Chill</strong><small>Canción completa</small></span>
+                    <label class="opcion-segmentada">
+                        <input type="radio" name="dificultad-partida" value="individual">
+                        <span>Individual</span>
                     </label>
                 </div>
             </fieldset>
+
+            <div id="configuracion-duracion-compartida">
+                <fieldset class="grupo-opciones">
+                    <legend>Duración de la canción</legend>
+                    <div class="opciones-duracion">
+                        <label class="opcion-radio">
+                            <input type="radio" name="duracion" value="melomano">
+                            <span><strong>Melómano</strong><small>15 segundos</small></span>
+                        </label>
+                        <label class="opcion-radio">
+                            <input type="radio" name="duracion" value="aficionado" checked>
+                            <span><strong>Aficionado</strong><small>30 segundos</small></span>
+                        </label>
+                        <label class="opcion-radio">
+                            <input type="radio" name="duracion" value="amusia">
+                            <span><strong>Amusia</strong><small>60 segundos</small></span>
+                        </label>
+                        <label class="opcion-radio">
+                            <input type="radio" name="duracion" value="chill">
+                            <span><strong>Chill</strong><small>Canción completa</small></span>
+                        </label>
+                    </div>
+                </fieldset>
+            </div>
+
+            <section id="configuracion-duracion-individual" class="configuracion-duracion-individual oculto" aria-labelledby="etiqueta-cantidad-jugadores">
+                <div class="control-cantidad-jugadores">
+                    <label id="etiqueta-cantidad-jugadores" for="cantidad-jugadores"># de jugadores: <strong id="valor-cantidad-jugadores">2</strong></label>
+                    <input id="cantidad-jugadores" type="range" min="2" max="10" step="1" value="2">
+                </div>
+                <div id="opciones-duracion-jugadores" class="opciones-duracion-jugadores"></div>
+            </section>
 
             <!-- Estas opciones configuran si la canción inicia al instante, con cuenta atrás o por acción del usuario. -->
             <fieldset class="grupo-opciones">
@@ -163,6 +188,7 @@
                     <span class="brand-tube">Tube</span><span class="brand-ster">sTer</span>
                 </span>
             </div>
+            <p id="indicador-jugador" class="indicador-jugador oculto" aria-live="polite"></p>
 
             <!-- Contenedor del Reproductor de Video -->
             <div class="contenedor-video-ciego">
@@ -325,7 +351,7 @@
                 <label for="select-version-registro">Versión / Edición de la carta:</label>
                 <select id="select-version-registro" class="input-select">
                     <option value="original">Original (Juego Base)</option>
-                    <option value="espanol">Edición en Español</option>
+                    <option value="nt-colombianas">NT Colombianas</option>
                     <option value="rock">Expansión Rock</option>
                     <option value="fiesta">Expansión Fiesta</option>
                     <option value="personalizada">Personalizada / Otra</option>
@@ -357,6 +383,9 @@
             <div class="acciones-exportacion">
                 <button id="btn-copiar-pendientes" class="btn-principal btn-destacado" disabled>
                     📋 Copiar en portapapeles
+                </button>
+                <button id="btn-copiar-plantilla-nt" class="btn-secundario" type="button">
+                    📝 Copiar plantilla sin tarjeta (NT)
                 </button>
                 <button id="btn-descargar-pendientes" class="btn-secundario" disabled>
                     ⬇️ Descargar .txt

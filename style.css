@@ -225,6 +225,63 @@ header p {
     white-space: nowrap;
 }
 
+.configuracion-duracion-individual {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.control-cantidad-jugadores {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.control-cantidad-jugadores label {
+    color: var(--text-secondary);
+    font-size: 13px;
+}
+
+.control-cantidad-jugadores strong {
+    color: var(--accent-color);
+}
+
+.control-cantidad-jugadores input[type="range"] {
+    width: 100%;
+    accent-color: var(--accent-color);
+}
+
+.opciones-duracion-jugadores {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.fila-dificultad-jugador {
+    display: grid;
+    grid-template-columns: 72px minmax(0, 1fr);
+    align-items: center;
+    gap: 7px;
+}
+
+.nombre-jugador-dificultad {
+    color: var(--text-secondary);
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.opciones-segmentadas.opciones-duracion-jugador {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 4px;
+}
+
+.opcion-duracion-jugador > span {
+    min-height: 38px;
+    padding: 2px;
+    font-size: 10px;
+    white-space: nowrap;
+}
+
 /* Panel de configuración y selectores de partida */
 .card-configuracion {
     padding: 22px;
@@ -515,6 +572,18 @@ header p {
 }
 
 .indicador-ronda-tubester {
+    width: 100%;
+    margin: 0;
+    padding: 8px 12px;
+    border: 1px solid rgba(29, 185, 84, 0.35);
+    border-radius: 10px;
+    background-color: rgba(29, 185, 84, 0.1);
+    color: var(--accent-color);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.indicador-jugador {
     width: 100%;
     margin: 0;
     padding: 8px 12px;
