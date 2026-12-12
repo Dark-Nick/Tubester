@@ -162,6 +162,199 @@ header p {
     font: inherit;
 }
 
+.estadisticas-catalogo {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.estadistica-catalogo {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+    padding: 11px 6px;
+    background: #181818;
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+    text-align: center;
+}
+
+.estadistica-catalogo span {
+    color: var(--text-secondary);
+    font-size: 11px;
+    line-height: 1.25;
+}
+
+.estadistica-paises-encabezado {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+}
+
+.btn-ayuda-mapa {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 17px;
+    height: 17px;
+    padding: 0;
+    border: 1px solid var(--text-secondary);
+    border-radius: 50%;
+    background: transparent;
+    color: var(--text-secondary);
+    font-size: 11px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.btn-ayuda-mapa:hover,
+.btn-ayuda-mapa:focus-visible {
+    border-color: var(--accent-color);
+    color: var(--accent-color);
+}
+
+.estadistica-catalogo strong {
+    color: var(--accent-color);
+    font-size: 20px;
+    font-variant-numeric: tabular-nums;
+}
+
+.grafico-decadas {
+    min-width: 0;
+    padding: 13px;
+    background: #181818;
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+}
+
+.grafico-decadas h3 {
+    margin: 0;
+    font-size: 15px;
+}
+
+.ayuda-grafico-decadas {
+    margin: 4px 0 10px;
+    color: var(--text-secondary);
+    font-size: 11px;
+}
+
+.barras-decadas {
+    display: flex;
+    align-items: stretch;
+    gap: 6px;
+    min-height: 142px;
+    overflow-x: auto;
+    padding: 3px 1px 5px;
+    scrollbar-color: #555 #181818;
+}
+
+.barra-decada {
+    display: flex;
+    flex: 0 0 43px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 4px;
+    min-width: 0;
+    padding: 3px 1px;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    color: var(--text-secondary);
+}
+
+.barra-decada:hover,
+.barra-decada[aria-pressed="true"] {
+    background: rgba(29, 185, 84, 0.1);
+    border-color: var(--accent-color);
+    color: var(--text-primary);
+}
+
+.barra-decada:focus-visible {
+    outline: 2px solid var(--accent-color);
+    outline-offset: 2px;
+}
+
+.valor-barra-decada {
+    min-height: 14px;
+    font-size: 10px;
+    font-variant-numeric: tabular-nums;
+}
+
+.pista-barra-decada {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    width: 18px;
+    height: 82px;
+    overflow: hidden;
+    background: #282828;
+    border-radius: 5px 5px 2px 2px;
+}
+
+.relleno-barra-decada {
+    width: 100%;
+    background: var(--accent-color);
+    border-radius: 5px 5px 2px 2px;
+    transition: height 0.2s ease;
+}
+
+.etiqueta-barra-decada {
+    max-width: 100%;
+    font-size: 9px;
+    line-height: 1.15;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+.filtro-decadas {
+    padding: 11px 12px;
+    background: #181818;
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+}
+
+.filtro-decadas summary {
+    color: var(--text-primary);
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.opciones-filtro-decadas {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding-top: 12px;
+}
+
+.lista-opciones-decadas {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.opcion-decada {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    min-width: 0;
+    color: var(--text-secondary);
+    font-size: 12px;
+}
+
+.opcion-decada input {
+    accent-color: var(--accent-color);
+}
+
+.opciones-filtro-decadas .btn-enlace {
+    align-self: flex-start;
+    width: auto;
+    padding: 6px 0;
+}
+
 .contador-lista-canciones {
     margin: 0;
     color: var(--accent-color);
@@ -189,6 +382,28 @@ header p {
     font-size: 14px;
     line-height: 1.4;
     overflow-wrap: anywhere;
+}
+
+.btn-reproducir-cancion {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-weight: 700;
+    text-align: left;
+    overflow-wrap: anywhere;
+    cursor: pointer;
+}
+
+.btn-reproducir-cancion:hover {
+    color: var(--accent-color);
+}
+
+.btn-reproducir-cancion:focus-visible {
+    outline: 2px solid var(--accent-color);
+    outline-offset: 3px;
+    border-radius: 2px;
 }
 
 .detalles-cancion {
@@ -1428,6 +1643,143 @@ button:disabled {
     gap: 16px;
     box-sizing: border-box;
     /* Sin overflow:hidden para que el scroll del registro funcione */
+}
+
+.modal-reproductor-catalogo {
+    max-width: 760px;
+}
+
+.reproductor-catalogo-video {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-radius: 12px;
+    background: #000;
+}
+
+.reproductor-catalogo-video iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+.estado-reproductor-catalogo {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 13px;
+    line-height: 1.4;
+}
+
+.modal-mapa-mundial {
+    max-width: 900px;
+    max-height: 92vh;
+    overflow-y: auto;
+}
+
+.ayuda-mapa-mundial {
+    margin: -5px 0 0;
+    color: var(--text-secondary);
+    font-size: 13px;
+    line-height: 1.4;
+}
+
+.leyenda-mapa-mundial {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    color: var(--text-secondary);
+    font-size: 12px;
+}
+
+.leyenda-mapa-mundial span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.muestra-mapa {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    border-radius: 3px;
+}
+
+.muestra-mapa.con-canciones {
+    background: var(--accent-color);
+}
+
+.muestra-mapa.sin-canciones {
+    background: #454545;
+}
+
+.contenedor-mapa-mundial {
+    width: 100%;
+    overflow: hidden;
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+    background: #111820;
+}
+
+.mapa-mundial-svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.pais-mapa {
+    fill: #454545;
+    stroke: #202830;
+    stroke-width: 0.65;
+    stroke-linejoin: round;
+    transition: fill 0.15s ease;
+}
+
+.pais-mapa-con-canciones {
+    fill: var(--accent-color);
+}
+
+.pais-mapa[data-pais-codigo] {
+    cursor: pointer;
+}
+
+.pais-mapa:focus-visible,
+.marcador-pais-mapa:focus-visible {
+    outline: none;
+    stroke: #fff;
+    stroke-width: 2;
+}
+
+.pais-mapa-con-canciones:hover {
+    fill: #74df9a;
+}
+
+.marcador-pais-mapa {
+    fill: #454545;
+    stroke: #202830;
+    stroke-width: 1;
+    cursor: pointer;
+}
+
+.marcador-pais-mapa.pais-mapa-con-canciones {
+    fill: var(--accent-color);
+}
+
+.selector-pais-mapa-etiqueta {
+    color: var(--text-secondary);
+    font-size: 12px;
+}
+
+.detalle-pais-mapa,
+.aviso-paises-sin-mapa {
+    margin: -8px 0 0;
+    color: var(--text-secondary);
+    font-size: 13px;
+    line-height: 1.4;
+}
+
+.aviso-paises-sin-mapa {
+    color: #ffbf69;
 }
 
 .modal-header {

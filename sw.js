@@ -1,11 +1,12 @@
 // Service Worker para TubesTer (PWA)
-const CACHE_NAME = 'tubester-v33';
+const CACHE_NAME = 'tubester-v42';
 
 const ARCHIVOS_CACHE = [
   './',
   './index.html',
   './style.css',
   './app.js',
+  './mapa-mundial.js',
   './canciones.js',
   './canciones.json',
   './manifest.json',

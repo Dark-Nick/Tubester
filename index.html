@@ -19,20 +19,45 @@
     <div class="contenedor-principal">
         <!-- Pantalla de Inicio / Menú Principal -->
         <header>
-            <h1><span class="brand-tube">Tube</span><span class="brand-ster">sTer</span><span class="brand-version"><span>ver.</span>1.2.0</span></h1>
+            <h1><span class="brand-tube">Tube</span><span class="brand-ster">sTer</span><span class="brand-version"><span>ver.</span>1.2.1</span></h1>
             <p>La fiesta sin límites</p>
         </header>
 
         <main id="seccion-menu" class="card-menu">
             <img class="logo-inicio" src="logo-tubester.png" alt="Logo de TubesTer">
             <button id="btn-nueva-partida" class="btn-principal">🎮 Nueva partida</button>
-            <button id="btn-abrir-lista-canciones" class="btn-secundario">🎼 Lista de canciones</button>
-            <button id="btn-abrir-registro" class="btn-secundario btn-registro">➕ Registrar Nuevas Cartas</button>
+            <button id="btn-abrir-lista-canciones" class="btn-secundario">🎼 Explorar catálogo</button>
+            <button id="btn-abrir-registro" class="btn-secundario btn-registro">➕ Registrar Nuevas Canciones</button>
         </main>
 
         <section id="seccion-lista-canciones" class="card-lista-canciones oculto" aria-labelledby="titulo-lista-canciones">
             <button id="btn-volver-lista-menu" class="btn-enlace">← Volver al menú</button>
-            <h2 id="titulo-lista-canciones">Lista de canciones</h2>
+            <h2 id="titulo-lista-canciones">Explorar catálogo</h2>
+
+            <section class="estadisticas-catalogo" aria-label="Estadísticas del catálogo">
+                <div class="estadistica-catalogo">
+                    <span>Canciones</span>
+                    <strong id="estadistica-canciones">0</strong>
+                </div>
+                <div class="estadistica-catalogo">
+                    <span>Artistas diferentes</span>
+                    <strong id="estadistica-artistas">0</strong>
+                </div>
+                <div class="estadistica-catalogo">
+                    <div class="estadistica-paises-encabezado">
+                        <span>Países</span>
+                        <button id="btn-abrir-mapa-mundial" class="btn-ayuda-mapa" type="button"
+                            aria-label="Ver los países del catálogo en el mapamundi" title="Ver mapamundi">?</button>
+                    </div>
+                    <strong id="estadistica-paises">0</strong>
+                </div>
+            </section>
+
+            <section class="grafico-decadas" aria-labelledby="titulo-grafico-decadas">
+                <h3 id="titulo-grafico-decadas">Canciones por década</h3>
+                <p class="ayuda-grafico-decadas">Selecciona una barra para filtrar por esa década.</p>
+                <div id="grafico-decadas" class="barras-decadas" role="group" aria-label="Filtrar canciones por década"></div>
+            </section>
 
             <div class="filtros-lista-canciones">
                 <div class="filtro-lista-canciones">
@@ -49,6 +74,14 @@
                 </div>
             </div>
 
+            <details id="filtro-decadas" class="filtro-decadas">
+                <summary>Filtrar por décadas</summary>
+                <div class="opciones-filtro-decadas">
+                    <div id="opciones-decadas" class="lista-opciones-decadas"></div>
+                    <button id="btn-limpiar-decadas" class="btn-enlace" type="button">Limpiar décadas</button>
+                </div>
+            </details>
+
             <button id="btn-buscar-duplicados" class="btn-secundario" type="button" aria-pressed="false">🔎 Buscar duplicados</button>
             <p id="contador-lista-canciones" class="contador-lista-canciones" aria-live="polite">Cargando canciones...</p>
             <div id="elementos-lista-canciones" class="elementos-lista-canciones"></div>
@@ -58,6 +91,53 @@
                 <button id="btn-pagina-siguiente" class="btn-secundario" type="button" disabled>Siguiente →</button>
             </nav>
         </section>
+
+        <div id="modal-reproductor-catalogo" class="modal oculto" role="dialog" aria-modal="true" aria-labelledby="titulo-reproductor-catalogo">
+            <div class="modal-contenido modal-reproductor-catalogo">
+                <div class="modal-header">
+                    <h2 id="titulo-reproductor-catalogo">Reproducir canción</h2>
+                    <button id="btn-cerrar-reproductor-catalogo" class="btn-icono" type="button" aria-label="Cerrar">&times;</button>
+                </div>
+                <div class="reproductor-catalogo-video">
+                    <iframe id="iframe-reproductor-catalogo" title="Reproductor de YouTube"
+                        allow="autoplay; encrypted-media; picture-in-picture"
+                        referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                </div>
+                <p id="estado-reproductor-catalogo" class="estado-reproductor-catalogo" aria-live="polite"></p>
+                <button id="btn-siguiente-enlace-catalogo" class="btn-secundario oculto" type="button">
+                    Probar siguiente enlace
+                </button>
+            </div>
+        </div>
+
+        <div id="modal-mapa-mundial" class="modal oculto" role="dialog" aria-modal="true" aria-labelledby="titulo-mapa-mundial">
+            <div class="modal-contenido modal-mapa-mundial">
+                <div class="modal-header">
+                    <h2 id="titulo-mapa-mundial">Mapamundi del catálogo</h2>
+                    <button id="btn-cerrar-mapa-mundial" class="btn-icono" type="button" aria-label="Cerrar">&times;</button>
+                </div>
+                <p class="ayuda-mapa-mundial">Los países resaltados tienen canciones según los filtros actuales. Toca un país para ver su cantidad.</p>
+                <div class="leyenda-mapa-mundial" aria-label="Leyenda del mapa">
+                    <span><i class="muestra-mapa con-canciones" aria-hidden="true"></i> Con canciones</span>
+                    <span><i class="muestra-mapa sin-canciones" aria-hidden="true"></i> Sin canciones</span>
+                </div>
+                <div class="contenedor-mapa-mundial">
+                    <svg id="mapa-mundial-catalogo" class="mapa-mundial-svg" viewBox="0 0 960 480" role="group"
+                        aria-labelledby="titulo-svg-mapa-mundial descripcion-svg-mapa-mundial">
+                        <title id="titulo-svg-mapa-mundial">Países con canciones en el catálogo</title>
+                        <desc id="descripcion-svg-mapa-mundial">Mapa mundial interactivo. Los países con canciones están resaltados.</desc>
+                        <g id="formas-paises-mapa"></g>
+                        <g id="marcadores-paises-mapa"></g>
+                    </svg>
+                </div>
+                <label class="selector-pais-mapa-etiqueta" for="selector-pais-mapa">Consultar un país con canciones</label>
+                <select id="selector-pais-mapa" class="input-select">
+                    <option value="">Selecciona un país</option>
+                </select>
+                <p id="detalle-pais-mapa" class="detalle-pais-mapa" aria-live="polite">Selecciona un país resaltado para ver cuántas canciones tiene con los filtros actuales.</p>
+                <p id="aviso-paises-sin-mapa" class="aviso-paises-sin-mapa oculto" aria-live="polite"></p>
+            </div>
+        </div>
 
         <section id="seccion-configuracion" class="card-configuracion oculto" aria-labelledby="titulo-configuracion">
             <button id="btn-volver-menu" class="btn-enlace">← Volver al menú</button>
@@ -327,14 +407,14 @@
     </div>
 
     <!-- ====================================================================
-         Modal de Registro de Nuevas Cartas Físicas (Herramienta de Digitalización)
+         Modal de Registro de Nuevas Canciones mediante código QR
          ==================================================================== -->
     <div id="modal-registro" class="modal oculto" role="dialog" aria-modal="true" aria-labelledby="titulo-registro">
         <div class="modal-contenido modal-registro-contenido">
 
             <!-- Cabecera fija -->
             <div class="modal-header">
-                <h2 id="titulo-registro">➕ Registrar Cartas</h2>
+                <h2 id="titulo-registro">➕ Registrar Nuevas Canciones</h2>
                 <button id="btn-cerrar-registro" class="btn-icono" aria-label="Cerrar">&times;</button>
             </div>
 
@@ -348,30 +428,35 @@
 
             <!-- Selector de Edición / Versión -->
             <div class="campo-registro">
-                <label for="select-version-registro">Versión / Edición de la carta:</label>
+                <label for="select-version-registro">Versión / Edición de la carta o canción:</label>
                 <select id="select-version-registro" class="input-select">
                     <option value="original">Original (Juego Base)</option>
                     <option value="nt-colombianas">NT Colombianas</option>
-                    <option value="rock">Expansión Rock</option>
+                    <option value="nt-rock en español">NT Rock Colombiano</option>
                     <option value="fiesta">Expansión Fiesta</option>
                     <option value="personalizada">Personalizada / Otra</option>
                 </select>
             </div>
 
             <div class="campo-registro">
-                <label for="input-referencia-carta">Nombre de la canción o referencia:</label>
-                <input type="text" id="input-referencia-carta" class="input-select"
-                    placeholder="Escribe el nombre o una referencia" disabled>
+                <label for="input-artista-carta">Nombre del artista:</label>
+                <input type="text" id="input-artista-carta" class="input-select"
+                    placeholder="Escribe el nombre del artista" disabled>
+            </div>
+            <div class="campo-registro">
+                <label for="input-cancion-carta">Nombre de la canción:</label>
+                <input type="text" id="input-cancion-carta" class="input-select"
+                    placeholder="Escribe el nombre de la canción" disabled>
             </div>
             <div class="acciones-carta-registro">
                 <button type="button" id="btn-cancelar-carta" class="btn-secundario" disabled>Cancelar</button>
-                <button type="button" id="btn-agregar-carta" class="btn-principal btn-destacado" disabled>Agregar carta</button>
+                <button type="button" id="btn-agregar-carta" class="btn-principal btn-destacado" disabled>Agregar canción</button>
             </div>
 
             <!-- Resumen de cartas acumuladas -->
             <div class="resumen-pendientes">
                 <div class="resumen-cabecera">
-                    <span>Cartas listas para exportar:</span>
+                    <span>Canciones listas para exportar:</span>
                     <strong id="contador-pendientes" class="contador-badge">0</strong>
                 </div>
                 <div id="lista-pendientes" class="lista-pendientes">
@@ -383,9 +468,6 @@
             <div class="acciones-exportacion">
                 <button id="btn-copiar-pendientes" class="btn-principal btn-destacado" disabled>
                     📋 Copiar en portapapeles
-                </button>
-                <button id="btn-copiar-plantilla-nt" class="btn-secundario" type="button">
-                    📝 Copiar plantilla sin tarjeta (NT)
                 </button>
                 <button id="btn-descargar-pendientes" class="btn-secundario" disabled>
                     ⬇️ Descargar .txt
@@ -400,6 +482,7 @@
 
     <!-- Scripts de la aplicación -->
     <script src="canciones.js"></script>
+    <script src="mapa-mundial.js"></script>
     <script src="app.js"></script>
 </body>
 </html>

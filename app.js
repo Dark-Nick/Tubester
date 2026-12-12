@@ -3,15 +3,15 @@
  * TubesTer - Script Principal (app.js)
  * ============================================================================
  * 
- * VERSIÓN 1.2.0
+ * VERSIÓN 1.2.1
  * - Modo Ciego (Fase 3): Reproducción anti-spoilers con inicio aleatorio 15%-80%.
  * - Pantalla de Revelación (Fase 4): Video visible, Gran Año y Controles Duales.
  * - Despliegue PWA (Fase 5): Service Worker con Network-First y aceleración móvil.
  * - Temporizador de inicio de partida: inicio inmediato, cuenta regresiva o por clic.
  * - Catálogo con varias etiquetas de versión, lista con búsqueda de duplicados y dificultad individual.
- * - Lista de canciones: filtros por versión y género con paginación de diez canciones.
- * - Herramienta de Registro: Captura guiada de cartas físicas con
- *   referencia, filtro de duplicados, persistencia y exportación.
+ * - Explorar catálogo: estadísticas, gráfico por décadas, filtros y paginación.
+ * - Herramienta de Registro: Captura canciones asociadas a códigos QR, con artista y
+ *   título por separado, filtro de duplicados, persistencia y exportación.
  */
 
 // ============================================================================
@@ -94,6 +94,22 @@ document.addEventListener("DOMContentLoaded", () => {
     const btnAbrirRegistro = document.getElementById("btn-abrir-registro");
     const filtroVersionCanciones = document.getElementById("filtro-version-canciones");
     const filtroGeneroCanciones = document.getElementById("filtro-genero-canciones");
+    const filtroDecadas = document.getElementById("filtro-decadas");
+    const opcionesDecadas = document.getElementById("opciones-decadas");
+    const graficoDecadas = document.getElementById("grafico-decadas");
+    const btnLimpiarDecadas = document.getElementById("btn-limpiar-decadas");
+    const estadisticaCanciones = document.getElementById("estadistica-canciones");
+    const estadisticaArtistas = document.getElementById("estadistica-artistas");
+    const estadisticaPaises = document.getElementById("estadistica-paises");
+    const btnAbrirMapaMundial = document.getElementById("btn-abrir-mapa-mundial");
+    const modalMapaMundial = document.getElementById("modal-mapa-mundial");
+    const btnCerrarMapaMundial = document.getElementById("btn-cerrar-mapa-mundial");
+    const mapaMundialCatalogo = document.getElementById("mapa-mundial-catalogo");
+    const formasPaisesMapa = document.getElementById("formas-paises-mapa");
+    const marcadoresPaisesMapa = document.getElementById("marcadores-paises-mapa");
+    const selectorPaisMapa = document.getElementById("selector-pais-mapa");
+    const detallePaisMapa = document.getElementById("detalle-pais-mapa");
+    const avisoPaisesSinMapa = document.getElementById("aviso-paises-sin-mapa");
     const btnBuscarDuplicados = document.getElementById("btn-buscar-duplicados");
     const contadorListaCanciones = document.getElementById("contador-lista-canciones");
     const elementosListaCanciones = document.getElementById("elementos-lista-canciones");
@@ -153,12 +169,18 @@ document.addEventListener("DOMContentLoaded", () => {
     const btnCerrarScanner = document.getElementById("btn-cerrar-scanner");
     const btnCancelarScanner = document.getElementById("btn-cancelar-scanner");
     const scannerError = document.getElementById("scanner-error");
+    const modalReproductorCatalogo = document.getElementById("modal-reproductor-catalogo");
+    const btnCerrarReproductorCatalogo = document.getElementById("btn-cerrar-reproductor-catalogo");
+    const iframeReproductorCatalogo = document.getElementById("iframe-reproductor-catalogo");
+    const estadoReproductorCatalogo = document.getElementById("estado-reproductor-catalogo");
+    const btnSiguienteEnlaceCatalogo = document.getElementById("btn-siguiente-enlace-catalogo");
 
-    // --- Referencias: Modal de Registro de Nuevas Cartas (V1.0) ---
+    // --- Referencias: Modal de Registro de Nuevas Canciones (V1.2.1) ---
     const modalRegistro = document.getElementById("modal-registro");
     const btnCerrarRegistro = document.getElementById("btn-cerrar-registro");
     const selectVersionRegistro = document.getElementById("select-version-registro");
-    const inputReferenciaCarta = document.getElementById("input-referencia-carta");
+    const inputArtistaCarta = document.getElementById("input-artista-carta");
+    const inputCancionCarta = document.getElementById("input-cancion-carta");
     const btnCancelarCarta = document.getElementById("btn-cancelar-carta");
     const btnAgregarCarta = document.getElementById("btn-agregar-carta");
     const contenedorScannerRegistro = document.getElementById("contenedor-scanner-registro");
@@ -166,11 +188,16 @@ document.addEventListener("DOMContentLoaded", () => {
     const contadorPendientes = document.getElementById("contador-pendientes");
     const listaPendientes = document.getElementById("lista-pendientes");
     const btnCopiarPendientes = document.getElementById("btn-copiar-pendientes");
-    const btnCopiarPlantillaNt = document.getElementById("btn-copiar-plantilla-nt");
     const btnDescargarPendientes = document.getElementById("btn-descargar-pendientes");
     const btnLimpiarPendientes = document.getElementById("btn-limpiar-pendientes");
 
     // Variables internas
+    let videosCatalogoActuales = [];
+    let indiceVideoCatalogoActual = 0;
+    let elementoEnfoqueReproductor = null;
+    let elementoEnfoqueMapa = null;
+    let distribucionPaisesMapa = new Map();
+    let paisesNoMapeadosActuales = [];
     let cancionesDB = [];
     const versionesTubester = new Set();
     const generosTubester = new Set();
@@ -185,6 +212,68 @@ document.addEventListener("DOMContentLoaded", () => {
     const cancionesPorPagina = 10;
     let paginaListaCanciones = 1;
     let mostrarDuplicadosLista = false;
+    const decadasCatalogo = [
+        { clave: "antes-1920", etiqueta: "Antes de 1920", desde: -Infinity, hasta: 1919 },
+        ...Array.from({ length: 10 }, (_, indice) => {
+            const desde = 1920 + indice * 10;
+            return { clave: `decada-${desde}`, etiqueta: `${desde}-${desde + 9}`, desde, hasta: desde + 9 };
+        }),
+        { clave: "2020-2026", etiqueta: "2020-2026", desde: 2020, hasta: 2026 },
+        { clave: "despues-2026", etiqueta: "Después de 2026", desde: 2027, hasta: Infinity },
+        { clave: "sin-fecha", etiqueta: "Sin fecha", desde: null, hasta: null }
+    ];
+    const decadasSeleccionadas = new Set();
+    const codigosPaisCatalogo = {
+        alemania: "DEU",
+        argentina: "ARG",
+        australia: "AUS",
+        barbados: "BRB",
+        brasil: "BRA",
+        brazil: "BRA",
+        canada: "CAN",
+        chile: "CHL",
+        colombia: "COL",
+        cuba: "CUB",
+        dinamarca: "DNK",
+        ecuador: "ECU",
+        espana: "ESP",
+        "estados unidos": "USA",
+        "estados unidos de america": "USA",
+        "united states": "USA",
+        "united states of america": "USA",
+        francia: "FRA",
+        haiti: "HTI",
+        irlanda: "IRL",
+        "islas virgenes britanicas": "VGB",
+        "british virgin islands": "VGB",
+        jamaica: "JAM",
+        mexico: "MEX",
+        noruega: "NOR",
+        "nueva zelanda": "NZL",
+        "new zealand": "NZL",
+        "paises bajos": "NLD",
+        netherlands: "NLD",
+        peru: "PER",
+        "puerto rico": "PRI",
+        "reino unido": "GBR",
+        "united kingdom": "GBR",
+        "gran bretana": "GBR",
+        "sudafrica": "ZAF",
+        "south africa": "ZAF",
+        suecia: "SWE",
+        "trinidad y tobago": "TTO",
+        uruguay: "URY",
+        venezuela: "VEN"
+    };
+    const etiquetasPaisCatalogo = {
+        DEU: "Alemania", ARG: "Argentina", AUS: "Australia", BRB: "Barbados", BRA: "Brasil",
+        CAN: "Canadá", CHL: "Chile", COL: "Colombia", CUB: "Cuba", DNK: "Dinamarca",
+        ECU: "Ecuador", ESP: "España", USA: "Estados Unidos", FRA: "Francia", HTI: "Haití",
+        IRL: "Irlanda", VGB: "Islas Vírgenes Británicas", JAM: "Jamaica", MEX: "México",
+        NOR: "Noruega", NZL: "Nueva Zelanda", NLD: "Países Bajos", PER: "Perú",
+        PRI: "Puerto Rico", GBR: "Reino Unido", ZAF: "Sudáfrica", SWE: "Suecia",
+        TTO: "Trinidad y Tobago", URY: "Uruguay", VEN: "Venezuela"
+    };
     let dificultadPartida = "compartida";
     let jugadorActual = 0;
     const duracionesJugadores = Array(10).fill("aficionado");
@@ -198,7 +287,7 @@ document.addEventListener("DOMContentLoaded", () => {
     let bloqueoEscaneoRegistro = false;
     let codigoCartaEscaneada = null;
 
-    // Cartas pendientes acumuladas (persisten en localStorage)
+    // Canciones pendientes acumuladas (persisten en localStorage)
     const claveCartasPendientes = "tubester_cartas_pendientes";
     const cartasPendientesGuardadas = localStorage.getItem(claveCartasPendientes)
         || localStorage.getItem("hitster_cartas_pendientes")
@@ -1275,7 +1364,7 @@ document.addEventListener("DOMContentLoaded", () => {
     // =========================================================================
 
     /**
-     * Renderiza la lista visual de cartas pendientes acumuladas
+     * Renderiza la lista visual de canciones pendientes acumuladas.
      */
     function renderizarListaPendientes() {
         contadorPendientes.textContent = cartasPendientes.length;
@@ -1286,7 +1375,7 @@ document.addEventListener("DOMContentLoaded", () => {
         btnDescargarPendientes.disabled = !hayCartas;
 
         if (!hayCartas) {
-            listaPendientes.innerHTML = `<p class="texto-vacio">Aún no has escaneado cartas en esta sesión.</p>`;
+            listaPendientes.innerHTML = `<p class="texto-vacio">Aún no has registrado canciones en esta sesión.</p>`;
             return;
         }
 
@@ -1298,16 +1387,19 @@ document.addEventListener("DOMContentLoaded", () => {
             const id = document.createElement("span");
             id.className = "item-id";
             id.textContent = carta.id;
-            const referencia = document.createElement("span");
-            referencia.className = "item-referencia";
-            referencia.textContent = carta.referencia || "Sin referencia";
-            detalles.append(id, referencia);
+            const artista = document.createElement("span");
+            artista.className = "item-referencia";
+            artista.textContent = carta.artista || carta.referencia || "Sin artista";
+            const titulo = document.createElement("span");
+            titulo.className = "item-referencia";
+            titulo.textContent = carta.titulo || "Sin canción";
+            detalles.append(id, artista, titulo);
 
             const eliminar = document.createElement("button");
             eliminar.className = "btn-eliminar-item";
             eliminar.dataset.index = String(index);
             eliminar.title = "Eliminar";
-            eliminar.setAttribute("aria-label", `Eliminar carta ${carta.id}`);
+            eliminar.setAttribute("aria-label", `Eliminar canción ${carta.id}`);
             eliminar.textContent = "×";
             item.append(detalles, eliminar);
             listaPendientes.appendChild(item);
@@ -1465,16 +1557,165 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     /**
-     * Devuelve las canciones que coinciden con los filtros seleccionados.
-     * @returns {Array<Object>} Canciones filtradas por versión y género.
+     * Devuelve las canciones que coinciden con los filtros de versión y género.
+     * @returns {Object[]} Canciones filtradas por versión y género.
      */
-    function obtenerCancionesFiltradas() {
+    function obtenerCancionesFiltradasPorVersionGenero() {
         const versionSeleccionada = filtroVersionCanciones.value;
         const generoSeleccionado = filtroGeneroCanciones.value;
         return cancionesDB.filter(cancion =>
             (!versionSeleccionada || obtenerVersionesCancion(cancion).includes(versionSeleccionada)) &&
             (!generoSeleccionado || cancion.genero === generoSeleccionado)
         );
+    }
+
+    /**
+     * Determina el periodo de década correspondiente a la fecha de lanzamiento.
+     * @param {Object} cancion - Canción del catálogo.
+     * @returns {string} Clave de década o "sin-fecha".
+     */
+    function obtenerClaveDecada(cancion) {
+        const coincidencia = String(cancion.lanzamiento || "").match(/^(\d{4})/);
+        if (!coincidencia) return "sin-fecha";
+
+        const anio = Number(coincidencia[1]);
+        const decada = decadasCatalogo.find(periodo =>
+            periodo.desde !== null && anio >= periodo.desde && anio <= periodo.hasta
+        );
+        return decada ? decada.clave : "sin-fecha";
+    }
+
+    /**
+     * Devuelve canciones que coinciden con todos los filtros activos.
+     * @returns {Object[]} Canciones filtradas por versión, género y década.
+     */
+    function obtenerCancionesFiltradas() {
+        const cancionesBase = obtenerCancionesFiltradasPorVersionGenero();
+        if (!decadasSeleccionadas.size) return cancionesBase;
+        return cancionesBase.filter(cancion => decadasSeleccionadas.has(obtenerClaveDecada(cancion)));
+    }
+
+    /**
+     * Renderiza las casillas de década disponibles y conserva la selección actual.
+     */
+    function renderizarOpcionesDecadas() {
+        const decadaEnfocada = opcionesDecadas.contains(document.activeElement)
+            ? document.activeElement.dataset.decada
+            : null;
+        opcionesDecadas.replaceChildren();
+        decadasCatalogo.forEach(periodo => {
+            const etiqueta = document.createElement("label");
+            etiqueta.className = "opcion-decada";
+
+            const casilla = document.createElement("input");
+            casilla.type = "checkbox";
+            casilla.value = periodo.clave;
+            casilla.dataset.decada = periodo.clave;
+            casilla.checked = decadasSeleccionadas.has(periodo.clave);
+
+            const texto = document.createElement("span");
+            texto.textContent = periodo.etiqueta;
+            etiqueta.append(casilla, texto);
+            opcionesDecadas.appendChild(etiqueta);
+        });
+        if (decadaEnfocada) {
+            opcionesDecadas.querySelector(`[data-decada="${decadaEnfocada}"]`)?.focus();
+        }
+    }
+
+    /**
+     * Renderiza el gráfico de barras con la distribución por década.
+     * La distribución respeta los filtros de versión y género, y permite activar décadas.
+     */
+    function renderizarGraficoDecadas() {
+        const desplazamientoHorizontal = graficoDecadas.scrollLeft;
+        const decadaEnfocada = graficoDecadas.contains(document.activeElement)
+            ? document.activeElement.dataset.decada
+            : null;
+        const cancionesGrafico = obtenerCancionesFiltradasPorVersionGenero();
+        const conteos = new Map(decadasCatalogo.map(periodo => [periodo.clave, 0]));
+        cancionesGrafico.forEach(cancion => {
+            const clave = obtenerClaveDecada(cancion);
+            conteos.set(clave, (conteos.get(clave) || 0) + 1);
+        });
+        const maximo = Math.max(1, ...conteos.values());
+
+        graficoDecadas.replaceChildren();
+        decadasCatalogo.forEach(periodo => {
+            const cantidad = conteos.get(periodo.clave) || 0;
+            const barra = document.createElement("button");
+            barra.type = "button";
+            barra.className = "barra-decada";
+            barra.dataset.decada = periodo.clave;
+            barra.setAttribute("aria-pressed", String(decadasSeleccionadas.has(periodo.clave)));
+            barra.setAttribute("aria-label", `${periodo.etiqueta}: ${cantidad} ${cantidad === 1 ? "canción" : "canciones"}. Activar o quitar filtro.`);
+            barra.title = `${periodo.etiqueta}: ${cantidad} ${cantidad === 1 ? "canción" : "canciones"}`;
+
+            const valor = document.createElement("span");
+            valor.className = "valor-barra-decada";
+            valor.textContent = String(cantidad);
+            const pista = document.createElement("span");
+            pista.className = "pista-barra-decada";
+            const relleno = document.createElement("span");
+            relleno.className = "relleno-barra-decada";
+            relleno.style.height = `${cantidad ? Math.max(6, cantidad / maximo * 100) : 0}%`;
+            pista.appendChild(relleno);
+            const etiqueta = document.createElement("span");
+            etiqueta.className = "etiqueta-barra-decada";
+            etiqueta.textContent = periodo.etiqueta;
+            barra.append(valor, pista, etiqueta);
+            graficoDecadas.appendChild(barra);
+        });
+        graficoDecadas.scrollLeft = desplazamientoHorizontal;
+        if (decadaEnfocada) {
+            graficoDecadas.querySelector(`[data-decada="${decadaEnfocada}"]`)?.focus();
+        }
+
+        const cantidadSeleccionada = decadasSeleccionadas.size;
+        filtroDecadas.querySelector("summary").textContent = cantidadSeleccionada
+            ? `Filtrar por décadas (${cantidadSeleccionada} ${cantidadSeleccionada === 1 ? "década seleccionada" : "décadas seleccionadas"})`
+            : "Filtrar por décadas";
+    }
+
+    /**
+     * Actualiza los contadores de canciones, artistas y países para las canciones filtradas.
+     * @param {Object[]} canciones - Canciones visibles con los filtros activos.
+     */
+    function actualizarEstadisticasCatalogo(canciones) {
+        const artistas = new Set();
+        const paises = new Set();
+        const cancionesPorPais = new Map();
+        const paisesSinMapear = new Set();
+        canciones.forEach(cancion => {
+            const artista = normalizarTextoDuplicado(cancion.artista);
+            if (artista) artistas.add(artista);
+
+            const paisesCancion = Array.isArray(cancion.pais) ? cancion.pais : [cancion.pais];
+            const codigosCancion = new Set();
+            paisesCancion.forEach(pais => {
+                const paisNormalizado = normalizarTextoDuplicado(pais);
+                if (!paisNormalizado) return;
+
+                const codigo = codigosPaisCatalogo[paisNormalizado];
+                if (codigo) {
+                    paises.add(codigo);
+                    codigosCancion.add(codigo);
+                } else {
+                    paises.add(paisNormalizado);
+                    paisesSinMapear.add(String(pais).trim());
+                }
+            });
+            codigosCancion.forEach(codigo => {
+                cancionesPorPais.set(codigo, (cancionesPorPais.get(codigo) || 0) + 1);
+            });
+        });
+
+        estadisticaCanciones.textContent = String(canciones.length);
+        estadisticaArtistas.textContent = String(artistas.size);
+        estadisticaPaises.textContent = String(paises.size);
+        distribucionPaisesMapa = cancionesPorPais;
+        paisesNoMapeadosActuales = [...paisesSinMapear];
+        if (!modalMapaMundial.classList.contains("oculto")) renderizarMapaMundial();
     }
 
     /**
@@ -1490,6 +1731,161 @@ document.addEventListener("DOMContentLoaded", () => {
             .replace(/[^a-z0-9]+/g, " ")
             .trim()
             .replace(/\s+/g, " ");
+    }
+
+    /**
+     * Dibuja el mapa local y resalta los países presentes en los resultados filtrados.
+     */
+    function renderizarMapaMundial() {
+        const paisesMapa = window.TUBESTER_MAPA_MUNDIAL;
+        if (!Array.isArray(paisesMapa)) {
+            console.error("[Explorar catálogo] No se cargaron los datos locales del mapamundi.");
+            detallePaisMapa.textContent = "No se pudo cargar el mapa. Vuelve a cargar la aplicación.";
+            return;
+        }
+
+        const namespaceSvg = "http://www.w3.org/2000/svg";
+        const paisesPorCodigo = new Map(paisesMapa.map(pais => [pais.code, pais]));
+        const paisSeleccionado = selectorPaisMapa.value;
+        formasPaisesMapa.replaceChildren();
+        marcadoresPaisesMapa.replaceChildren();
+
+        paisesMapa.forEach(pais => {
+            const cantidad = distribucionPaisesMapa.get(pais.code) || 0;
+            const nombre = etiquetasPaisCatalogo[pais.code] || pais.name;
+            const forma = document.createElementNS(namespaceSvg, "path");
+            forma.setAttribute("d", pais.path);
+            forma.setAttribute("class", `pais-mapa${cantidad ? " pais-mapa-con-canciones" : ""}`);
+            forma.setAttribute("data-pais-codigo", pais.code);
+            forma.setAttribute("tabindex", cantidad ? "0" : "-1");
+            if (cantidad) {
+                forma.setAttribute("role", "button");
+                forma.setAttribute("aria-label", `${nombre}: ${cantidad} ${cantidad === 1 ? "canción" : "canciones"}`);
+            } else {
+                forma.setAttribute("aria-hidden", "true");
+            }
+
+            const titulo = document.createElementNS(namespaceSvg, "title");
+            titulo.textContent = `${nombre}: ${cantidad} ${cantidad === 1 ? "canción" : "canciones"}`;
+            forma.appendChild(titulo);
+            formasPaisesMapa.appendChild(forma);
+        });
+
+        const marcadores = Array.isArray(window.TUBESTER_MAPA_MARCADORES)
+            ? window.TUBESTER_MAPA_MARCADORES
+            : [];
+        marcadores.forEach(pais => {
+            const cantidad = distribucionPaisesMapa.get(pais.code) || 0;
+            const nombre = etiquetasPaisCatalogo[pais.code] || pais.name;
+            const marcador = document.createElementNS(namespaceSvg, "circle");
+            marcador.setAttribute("cx", String(pais.x));
+            marcador.setAttribute("cy", String(pais.y));
+            marcador.setAttribute("r", cantidad ? "4" : "2.5");
+            marcador.setAttribute("class", `marcador-pais-mapa${cantidad ? " pais-mapa-con-canciones" : ""}`);
+            marcador.setAttribute("data-pais-codigo", pais.code);
+            marcador.setAttribute("tabindex", cantidad ? "0" : "-1");
+            if (cantidad) {
+                marcador.setAttribute("role", "button");
+                marcador.setAttribute("aria-label", `${nombre}: ${cantidad} ${cantidad === 1 ? "canción" : "canciones"}`);
+            } else {
+                marcador.setAttribute("aria-hidden", "true");
+            }
+
+            const titulo = document.createElementNS(namespaceSvg, "title");
+            titulo.textContent = `${nombre}: ${cantidad} ${cantidad === 1 ? "canción" : "canciones"}`;
+            marcador.appendChild(titulo);
+            marcadoresPaisesMapa.appendChild(marcador);
+        });
+
+        const opcionesPais = [...distribucionPaisesMapa.entries()]
+            .filter(([codigo]) => paisesPorCodigo.has(codigo) || marcadores.some(pais => pais.code === codigo))
+            .sort((a, b) => (etiquetasPaisCatalogo[a[0]] || a[0]).localeCompare(etiquetasPaisCatalogo[b[0]] || b[0], "es"));
+        selectorPaisMapa.replaceChildren(new Option("Selecciona un país", ""));
+        opcionesPais.forEach(([codigo, cantidad]) => {
+            const nombre = etiquetasPaisCatalogo[codigo] || paisesPorCodigo.get(codigo)?.name ||
+                marcadores.find(pais => pais.code === codigo)?.name || codigo;
+            selectorPaisMapa.appendChild(new Option(`${nombre} (${cantidad})`, codigo));
+        });
+        if (opcionesPais.some(([codigo]) => codigo === paisSeleccionado)) {
+            selectorPaisMapa.value = paisSeleccionado;
+            mostrarDetallePaisMapa(paisSeleccionado);
+        }
+
+        avisoPaisesSinMapa.textContent = paisesNoMapeadosActuales.length
+            ? `No se pudieron ubicar en el mapa: ${paisesNoMapeadosActuales.join(", ")}.`
+            : "";
+        avisoPaisesSinMapa.classList.toggle("oculto", paisesNoMapeadosActuales.length === 0);
+    }
+
+    /**
+     * Muestra el conteo del país seleccionado bajo los filtros activos.
+     * @param {string} codigo - Código ISO del país en el mapa.
+     */
+    function mostrarDetallePaisMapa(codigo) {
+        const pais = window.TUBESTER_MAPA_MUNDIAL?.find(item => item.code === codigo);
+        const marcador = window.TUBESTER_MAPA_MARCADORES?.find(item => item.code === codigo);
+        const nombre = etiquetasPaisCatalogo[codigo] || pais?.name || marcador?.name || codigo;
+        const cantidad = distribucionPaisesMapa.get(codigo) || 0;
+        detallePaisMapa.textContent = `${nombre}: ${cantidad} ${cantidad === 1 ? "canción" : "canciones"} con los filtros actuales.`;
+        selectorPaisMapa.value = codigo;
+    }
+
+    function cerrarMapaMundial() {
+        modalMapaMundial.classList.add("oculto");
+        if (elementoEnfoqueMapa && elementoEnfoqueMapa.isConnected) elementoEnfoqueMapa.focus();
+        elementoEnfoqueMapa = null;
+    }
+
+    /**
+     * Abre el reproductor de catálogo con los enlaces válidos de una canción.
+     * @param {Object} cancion - Canción del catálogo.
+     * @param {HTMLElement} elementoOrigen - Control que abrió el reproductor.
+     */
+    function abrirReproductorCatalogo(cancion, elementoOrigen) {
+        elementoEnfoqueReproductor = elementoOrigen;
+        videosCatalogoActuales = (Array.isArray(cancion.youtube_urls) ? cancion.youtube_urls : [])
+            .map(url => typeof url === "string" ? extraerVideoId(url) : null)
+            .filter(Boolean);
+        indiceVideoCatalogoActual = 0;
+        document.getElementById("titulo-reproductor-catalogo").textContent =
+            `${cancion.artista || "Artista desconocido"} - ${cancion.titulo || "Canción sin título"}`;
+        modalReproductorCatalogo.classList.remove("oculto");
+        btnCerrarReproductorCatalogo.focus();
+        actualizarVideoReproductorCatalogo();
+    }
+
+    /**
+     * Carga el enlace seleccionado desde el inicio y presenta los enlaces alternativos.
+     */
+    function actualizarVideoReproductorCatalogo() {
+        if (!videosCatalogoActuales.length) {
+            iframeReproductorCatalogo.removeAttribute("src");
+            estadoReproductorCatalogo.textContent = "Esta canción no tiene enlaces de YouTube válidos.";
+            btnSiguienteEnlaceCatalogo.classList.add("oculto");
+            return;
+        }
+
+        const videoId = videosCatalogoActuales[indiceVideoCatalogoActual];
+        iframeReproductorCatalogo.src =
+            `https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&start=0&playsinline=1&rel=0`;
+        estadoReproductorCatalogo.textContent = videosCatalogoActuales.length > 1
+            ? `Enlace ${indiceVideoCatalogoActual + 1} de ${videosCatalogoActuales.length}. Si no se reproduce, prueba el siguiente enlace.`
+            : "Si el video no está disponible, puede que YouTube no permita su reproducción integrada.";
+        btnSiguienteEnlaceCatalogo.classList.toggle("oculto", videosCatalogoActuales.length < 2);
+    }
+
+    /**
+     * Cierra el reproductor, detiene el video y devuelve el foco al control de origen.
+     */
+    function cerrarReproductorCatalogo() {
+        iframeReproductorCatalogo.removeAttribute("src");
+        modalReproductorCatalogo.classList.add("oculto");
+        videosCatalogoActuales = [];
+        indiceVideoCatalogoActual = 0;
+        if (elementoEnfoqueReproductor && elementoEnfoqueReproductor.isConnected) {
+            elementoEnfoqueReproductor.focus();
+        }
+        elementoEnfoqueReproductor = null;
     }
 
     /**
@@ -1521,7 +1917,13 @@ document.addEventListener("DOMContentLoaded", () => {
         elemento.className = "elemento-cancion";
 
         const titulo = document.createElement("h3");
-        titulo.textContent = `${cancion.artista || "Artista desconocido"} - ${cancion.titulo || "Canción sin título"}`;
+        const botonReproducir = document.createElement("button");
+        botonReproducir.type = "button";
+        botonReproducir.className = "btn-reproducir-cancion";
+        botonReproducir.textContent = `${cancion.artista || "Artista desconocido"} - ${cancion.titulo || "Canción sin título"}`;
+        botonReproducir.setAttribute("aria-label", `Reproducir ${botonReproducir.textContent}`);
+        botonReproducir.addEventListener("click", () => abrirReproductorCatalogo(cancion, botonReproducir));
+        titulo.appendChild(botonReproducir);
 
         const detalles = document.createElement("p");
         detalles.className = "detalles-cancion";
@@ -1536,6 +1938,9 @@ document.addEventListener("DOMContentLoaded", () => {
      */
     function renderizarListaCanciones() {
         const cancionesFiltradas = obtenerCancionesFiltradas();
+        actualizarEstadisticasCatalogo(cancionesFiltradas);
+        renderizarOpcionesDecadas();
+        renderizarGraficoDecadas();
         const gruposDuplicados = mostrarDuplicadosLista ? buscarDuplicados(cancionesFiltradas) : [];
         const cancionesMostradas = mostrarDuplicadosLista
             ? gruposDuplicados.flat()
@@ -1570,7 +1975,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     /**
-     * Guarda la lista de cartas pendientes en localStorage
+     * Guarda la lista de canciones pendientes en localStorage.
      */
     function guardarCartasPendientes() {
         localStorage.setItem(claveCartasPendientes, JSON.stringify(cartasPendientes));
@@ -1687,15 +2092,17 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     /**
-     * Habilita o limpia los controles de referencia para una lectura pendiente.
+     * Habilita o limpia los campos de artista y canción para una lectura pendiente.
      * @param {boolean} habilitado - Indica si hay una carta esperando confirmación.
      */
     function actualizarFormularioCartaEscaneada(habilitado) {
-        inputReferenciaCarta.disabled = !habilitado;
+        inputArtistaCarta.disabled = !habilitado;
+        inputCancionCarta.disabled = !habilitado;
         btnCancelarCarta.disabled = !habilitado;
         btnAgregarCarta.disabled = !habilitado;
         if (!habilitado) {
-            inputReferenciaCarta.value = "";
+            inputArtistaCarta.value = "";
+            inputCancionCarta.value = "";
         }
     }
 
@@ -1737,8 +2144,8 @@ document.addEventListener("DOMContentLoaded", () => {
         codigoCartaEscaneada = idLeido;
         if (navigator.vibrate) navigator.vibrate([80, 50, 80]);
         actualizarFormularioCartaEscaneada(true);
-        inputReferenciaCarta.focus();
-        mostrarAlertaRegistro(`📝 Carta ${idLeido} escaneada. Escribe su nombre o referencia.`, "aviso");
+        inputArtistaCarta.focus();
+        mostrarAlertaRegistro(`📝 Carta ${idLeido} escaneada. Escribe el artista y el nombre de la canción.`, "aviso");
     }
 
     /**
@@ -1757,89 +2164,38 @@ document.addEventListener("DOMContentLoaded", () => {
      */
     async function agregarCartaEscaneada() {
         if (!codigoCartaEscaneada) return;
-        const referencia = inputReferenciaCarta.value.trim();
-        if (!referencia) {
-            mostrarAlertaRegistro("Escribe el nombre de la canción o una referencia antes de agregar.", "error");
-            inputReferenciaCarta.focus();
+        const artista = inputArtistaCarta.value.trim();
+        const titulo = inputCancionCarta.value.trim();
+        if (!artista || !titulo) {
+            mostrarAlertaRegistro("Escribe el nombre del artista y el nombre de la canción antes de agregar.", "error");
+            (artista ? inputCancionCarta : inputArtistaCarta).focus();
             return;
         }
 
         const idLeido = codigoCartaEscaneada;
         cartasPendientes.push({
             id: idLeido,
-            referencia,
+            artista,
+            titulo,
             fecha: new Date().toLocaleDateString()
         });
 
         guardarCartasPendientes();
         codigoCartaEscaneada = null;
         actualizarFormularioCartaEscaneada(false);
-        mostrarAlertaRegistro(`✅ Carta ${idLeido} agregada a la lista. Escaneando la siguiente...`, "exito");
+        mostrarAlertaRegistro(`✅ Canción asociada al ID ${idLeido} agregada. Escaneando la siguiente...`, "exito");
         await iniciarScannerRegistro();
     }
 
     /**
-     * Genera la lista de IDs y referencias, aplicando la edición seleccionada a todos los registros.
+     * Genera la lista de exportación con una fila por canción y la versión seleccionada.
      */
-    function generarTextoPendientes(cartas = cartasPendientes, titulo = "NUEVAS CARTAS PARA AGREGAR", { idFijo = null } = {}) {
+    function generarTextoPendientes(cartas = cartasPendientes) {
         const version = selectVersionRegistro.value;
-        let texto = `=== TUBESTER - ${titulo} ===\n`;
-        texto += `Total de cartas: ${cartas.length}\n\n`;
-
-        cartas.forEach((c, i) => {
-            texto += idFijo
-                ? `${i + 1}. Nombre / referencia: "${c.referencia || ""}"\n`
-                : `${i + 1}. ID: "${c.id}" | Nombre / referencia: "${c.referencia || ""}"\n`;
-        });
-
-        texto += `
-Versión seleccionada para toda la lista: "${version}"
-${idFijo ? `IDs para todas las canciones: ["${idFijo}"]` : ""}
-
-INSTRUCCIONES CRÍTICAS PARA COMPLETAR EL CATÁLOGO Y LOS ENLACES:
-Investiga cada canción de la lista usando su nombre o referencia como pista. Verifica los datos con fuentes confiables y NO INVENTES información bajo ninguna circunstancia. 
-
-Para cada canción, busca obligatoriamente:
-- El artista original.
-- El título original, con su ortografía oficial.
-- El álbum al que pertenece.
-- La fecha de lanzamiento en formato AAAA-MM-DD.
-- El género musical.
-- **Enlaces de YouTube (REGLA ESTRICTA DE VERIFICACIÓN):**
-  1. DEBES buscar en la web el video oficial de la canción en YouTube antes de escribir el enlace.
-  2. Prioriza siempre el canal oficial del artista (ej. VEVO, canal verificado de la banda) o un lyric/audio oficial verificado.
-  3. ESTRICTAMENTE PROHIBIDO ADIVINAR O INVENTAR IDs DE YOUTUBE. Si no estás 100% seguro de que el enlace existe y pertenece a esa canción, búscalo de nuevo. Los enlaces deben ser reales y funcionales (formato: "https://www.youtube.com/watch?v=...").
-  4. Colócalos en el array "youtube_urls".
-
-Genera un archivo .txt con todas las canciones. El archivo debe contener por cada canción un bloque como el especificado, sin comentarios ni texto adicional, con exactamente la estructura y el orden de propiedades usados:
-{
-  "ids": ["${idFijo || "ID leído del QR de esta entrada"}"],
-  "version": ["${version}"],
-  "artista": "artista original",
-  "titulo": "título original de la canción",
-  "album": "álbum",
-  "lanzamiento": "AAAA-MM-DD",
-  "genero": "género musical",
-  "youtube_urls": ["https://www.youtube.com/watch?v=..."]
-}
-
-Para cada objeto, coloca ${idFijo ? `"${idFijo}" como único elemento del array ids en todas las canciones` : "el ID indicado en la lista como primer dato dentro del array ids"} y usa "${version}" como único elemento del array de version para todas las canciones. Usa el nombre o referencia únicamente para identificar e investigar la canción; el título final debe ser el título original verificado. Mantén los nombres y el orden de las propiedades tal como aparecen en el ejemplo. Entrega únicamente el archivo .txt resultante.
-
-        `;
-        return texto;
-    }
-
-    /**
-     * Genera el mismo formato de exportación que las cartas pendientes, con una entrada NT vacía.
-     * No requiere cartas escaneadas y usa la edición elegida en el selector de registro.
-     * @returns {string} Plantilla lista para copiar y completar.
-     */
-    function generarPlantillaCancionesSinTarjeta() {
-        return generarTextoPendientes(
-            [{ id: "NT", referencia: "[ESCRIBE AQUÍ LA CANCIÓN O REFERENCIA]" }],
-            "NUEVAS CANCIONES SIN TARJETA",
-            { idFijo: "NT" }
+        const lineasCanciones = cartas.map(carta =>
+            `${carta.id}|${carta.artista || carta.referencia || ""}|${carta.titulo || ""}`
         );
+        return [`version|${version}`, ...lineasCanciones, "", `Total de canciones agregadas: ${cartas.length}`].join("\n");
     }
 
     /**
@@ -1876,7 +2232,7 @@ Para cada objeto, coloca ${idFijo ? `"${idFijo}" como único elemento del array 
     }
 
     /**
-     * Copia la lista de cartas al portapapeles del dispositivo
+     * Copia la lista de canciones al portapapeles del dispositivo.
      */
     async function copiarPendientesAlPortapapeles() {
         if (cartasPendientes.length === 0) return;
@@ -1888,17 +2244,7 @@ Para cada objeto, coloca ${idFijo ? `"${idFijo}" como único elemento del array 
     }
 
     /**
-     * Copia la plantilla NT con la edición actualmente seleccionada.
-     */
-    async function copiarPlantillaCancionesSinTarjeta() {
-        await copiarTextoRegistro(
-            generarPlantillaCancionesSinTarjeta(),
-            "📝 ¡Plantilla NT copiada! Agrega la lista de canciones antes de usarla."
-        );
-    }
-
-    /**
-     * Descarga la lista de cartas como archivo cartas_pendientes.txt
+     * Descarga la lista de canciones como archivo de texto.
      */
     function descargarPendientesTxt() {
         if (cartasPendientes.length === 0) return;
@@ -1907,7 +2253,7 @@ Para cada objeto, coloca ${idFijo ? `"${idFijo}" como único elemento del array 
         const blob = new Blob([texto], { type: "text/plain;charset=utf-8" });
         const enlace = document.createElement("a");
         enlace.href = URL.createObjectURL(blob);
-        enlace.download = `tubester_cartas_pendientes_${Date.now()}.txt`;
+        enlace.download = `tubester_canciones_${Date.now()}.txt`;
         enlace.click();
         URL.revokeObjectURL(enlace.href);
         mostrarAlertaRegistro("⬇️ Archivo .txt descargado con éxito.", "exito");
@@ -1918,7 +2264,7 @@ Para cada objeto, coloca ${idFijo ? `"${idFijo}" como único elemento del array 
      */
     function limpiarPendientes() {
         if (cartasPendientes.length === 0) return;
-        if (confirm("¿Estás seguro de vaciar toda la lista de cartas pendientes acumuladas?")) {
+        if (confirm("¿Estás seguro de vaciar toda la lista de canciones pendientes?")) {
             cartasPendientes = [];
             guardarCartasPendientes();
             mostrarAlertaRegistro("Lista de cartas vaciada.", "aviso");
@@ -1980,6 +2326,8 @@ Para cada objeto, coloca ${idFijo ? `"${idFijo}" como único elemento del array 
         seccionJuego.classList.add("oculto");
         seccionListaCanciones.classList.remove("oculto");
         paginaListaCanciones = 1;
+        decadasSeleccionadas.clear();
+        filtroDecadas.open = false;
         mostrarDuplicadosLista = false;
         btnBuscarDuplicados.setAttribute("aria-pressed", "false");
         btnBuscarDuplicados.textContent = "🔎 Buscar duplicados";
@@ -1990,11 +2338,69 @@ Para cada objeto, coloca ${idFijo ? `"${idFijo}" como único elemento del array 
         seccionListaCanciones.classList.add("oculto");
         seccionMenu.classList.remove("oculto");
     });
+    btnCerrarReproductorCatalogo.addEventListener("click", cerrarReproductorCatalogo);
+    btnSiguienteEnlaceCatalogo.addEventListener("click", () => {
+        if (!videosCatalogoActuales.length) return;
+        indiceVideoCatalogoActual = (indiceVideoCatalogoActual + 1) % videosCatalogoActuales.length;
+        actualizarVideoReproductorCatalogo();
+    });
+    modalReproductorCatalogo.addEventListener("click", evento => {
+        if (evento.target === modalReproductorCatalogo) cerrarReproductorCatalogo();
+    });
+    btnAbrirMapaMundial.addEventListener("click", () => {
+        elementoEnfoqueMapa = btnAbrirMapaMundial;
+        modalMapaMundial.classList.remove("oculto");
+        renderizarMapaMundial();
+        btnCerrarMapaMundial.focus();
+    });
+    btnCerrarMapaMundial.addEventListener("click", cerrarMapaMundial);
+    modalMapaMundial.addEventListener("click", evento => {
+        if (evento.target === modalMapaMundial) cerrarMapaMundial();
+    });
+    mapaMundialCatalogo.addEventListener("click", evento => {
+        const pais = evento.target.closest("[data-pais-codigo]");
+        if (pais) mostrarDetallePaisMapa(pais.dataset.paisCodigo);
+    });
+    mapaMundialCatalogo.addEventListener("keydown", evento => {
+        if (evento.key !== "Enter" && evento.key !== " ") return;
+        const pais = evento.target.closest("[data-pais-codigo]");
+        if (!pais) return;
+        evento.preventDefault();
+        mostrarDetallePaisMapa(pais.dataset.paisCodigo);
+    });
+    selectorPaisMapa.addEventListener("change", () => {
+        if (selectorPaisMapa.value) mostrarDetallePaisMapa(selectorPaisMapa.value);
+    });
     filtroVersionCanciones.addEventListener("change", () => {
         paginaListaCanciones = 1;
         renderizarListaCanciones();
     });
     filtroGeneroCanciones.addEventListener("change", () => {
+        paginaListaCanciones = 1;
+        renderizarListaCanciones();
+    });
+    opcionesDecadas.addEventListener("change", evento => {
+        const casilla = evento.target.closest("input[data-decada]");
+        if (!casilla) return;
+        const decada = casilla.dataset.decada;
+        if (casilla.checked) decadasSeleccionadas.add(decada);
+        else decadasSeleccionadas.delete(decada);
+        paginaListaCanciones = 1;
+        renderizarListaCanciones();
+        opcionesDecadas.querySelector(`[data-decada="${decada}"]`)?.focus();
+    });
+    graficoDecadas.addEventListener("click", evento => {
+        const barra = evento.target.closest("button[data-decada]");
+        if (!barra) return;
+        const decada = barra.dataset.decada;
+        if (decadasSeleccionadas.has(decada)) decadasSeleccionadas.delete(decada);
+        else decadasSeleccionadas.add(decada);
+        paginaListaCanciones = 1;
+        renderizarListaCanciones();
+        graficoDecadas.querySelector(`[data-decada="${decada}"]`)?.focus();
+    });
+    btnLimpiarDecadas.addEventListener("click", () => {
+        decadasSeleccionadas.clear();
         paginaListaCanciones = 1;
         renderizarListaCanciones();
     });
@@ -2116,7 +2522,6 @@ Para cada objeto, coloca ${idFijo ? `"${idFijo}" como único elemento del array 
     btnAgregarCarta.addEventListener("click", agregarCartaEscaneada);
 
     btnCopiarPendientes.addEventListener("click", copiarPendientesAlPortapapeles);
-    btnCopiarPlantillaNt.addEventListener("click", copiarPlantillaCancionesSinTarjeta);
     btnDescargarPendientes.addEventListener("click", descargarPendientesTxt);
     btnLimpiarPendientes.addEventListener("click", limpiarPendientes);
 
@@ -2125,6 +2530,8 @@ Para cada objeto, coloca ${idFijo ? `"${idFijo}" como único elemento del array 
         if (e.key === "Escape") {
             if (!modalScanner.classList.contains("oculto")) detenerScanner();
             if (!modalRegistro.classList.contains("oculto")) cerrarModalRegistro();
+            if (!modalReproductorCatalogo.classList.contains("oculto")) cerrarReproductorCatalogo();
+            if (!modalMapaMundial.classList.contains("oculto")) cerrarMapaMundial();
         }
     });
 
