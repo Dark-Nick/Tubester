@@ -1,4 +1,4 @@
-# 🎵 TubesTer v1.2.1
+# 🎵 TubesTer v1.2.2
 
 > **Nota importante:** Este proyecto es una versión pensada para utilizarse como plataforma de música basada en YouTube, **sin ánimo de lucro**, con el objetivo principal de ayudar y servir de alternativa a aquellas personas que no dispongan de Spotify.
 
@@ -9,7 +9,7 @@
 
 Al iniciar una partida clásica puedes elegir entre fragmentos de **15, 30 o 60 segundos**, o escuchar la canción completa en modo **Chill**. También puedes elegir si la canción comienza inmediatamente, tras una cuenta regresiva o al pulsar un botón. Al terminar el fragmento, la canción se revela después de una breve pausa y vuelve a reproducirse desde el inicio.
 
-La configuración permite compartir una sola dificultad o elegir una dificultad individual para cada jugador. En el modo individual, los turnos rotan entre los jugadores y cada uno escucha la duración que seleccionó.
+La configuración permite seleccionar de 1 a 10 jugadores, editar sus nombres y personalizar el color fijo o degradado de cada uno. Los perfiles se guardan en el navegador. En partidas con varios jugadores se puede elegir quién empieza y jugar en orden secuencial o aleatorio, sin repetir jugador hasta completar la ronda. La dificultad puede ser compartida o individual, con una duración propia para cada jugador.
 
 El visualizador de audio es una animación decorativa; no analiza directamente el sonido del reproductor de YouTube.
 
@@ -42,21 +42,17 @@ Las canciones con el mismo artista y título se pueden revisar desde **Buscar du
 * **HTML (~15.9%):** Estructura base de la aplicación[cite: 1].
 * **PWA:** Configuración mediante Service Worker (`sw.js`) y `manifest.json`[cite: 1].
 
-## Cambios de la versión 1.2.1
-- Se agregó un paquete de 202 canciones colombianas.
-- `version` ahora es un array para asociar varias ediciones o etiquetas a una canción.
-- Los filtros de versiones de la lista y de Partida Tubester aceptan todas las etiquetas asociadas a cada canción.
-- **Buscar duplicados** muestra registros con el mismo artista y título según los filtros actuales, sin distinguir tildes, mayúsculas o puntuación.
-- La configuración de partida permite elegir dificultad **Compartida** o **Individual**. En Individual se configuran de 2 a 10 jugadores, cada uno con su duración, y los turnos avanzan cíclicamente durante la partida.
-- Se eliminó el botón **Copiar plantilla sin tarjeta (NT)**. El registro y la exportación se realizan con canciones asociadas a un QR escaneado.
-- La herramienta ahora se llama **Registrar Nuevas Canciones** y el selector permite elegir la edición asociada al registro.
-- El selector indica **Versión / Edición de la carta o canción** e incluye **NT Rock Colombiano**, cuyo valor interno es `nt-rock en español`.
-- Después de escanear un QR, se habilitan campos separados para artista y canción. **Copiar en portapapeles** y **Descargar .txt** generan `version|<versión>`, una línea `ID|artista|canción` por entrada, una línea en blanco y el total de canciones agregadas.
-- Ambos campos de canción son obligatorios para agregar el registro; se habilitan al escanear y se limpian al cancelar o agregar.
-- El esquema del catálogo incluye `pais`, un array con el país de origen del solista o de la agrupación; en colaboraciones se consideran los artistas acreditados, con prioridad al primero y según la mayoría.
-- **Explorar catálogo** muestra estadísticas según los filtros activos: canciones, artistas diferentes y países. Incluye barras por década, seleccionables para filtrar, y un panel plegable con décadas desde antes de 1920 hasta después de 2026, cerrado por defecto. Al seleccionar una canción se abre un reproductor integrado que inicia desde el comienzo y permite probar los enlaces alternativos disponibles. El botón `?` junto al total de países abre un mapamundi local que resalta los países presentes en los resultados y muestra su conteo al seleccionarlos.
-- El mapa utiliza fronteras simplificadas de Natural Earth a escala 1:110m, distribuidas como datos locales de dominio público para funcionar sin un servicio externo ([fuente](https://www.naturalearthdata.com/downloads/110m-cultural-vectors/110m-admin-0-countries/)). Barbados y las Islas Vírgenes Británicas se indican con marcadores porque sus territorios son demasiado pequeños para apreciarse en esta escala.
-- Para probar el reproductor integrado, abre la aplicación desde `localhost` o HTTPS; YouTube puede bloquear la reproducción al abrir la página directamente como `file://` porque no recibe un encabezado `Referer`.
+## Cambios de la versión 1.2.2
+- Se agregó la selección de **1 a 10 jugadores**, con un jugador seleccionado por defecto. Con un solo jugador, las opciones de duración se comportan como dificultad compartida.
+- Se pueden editar los nombres de los jugadores y elegir un color fijo o un degradado de dos colores, incluso al configurar una partida con un solo jugador. El botón **Colores aleatorios** elige uno o dos colores según el estilo seleccionado.
+- Los perfiles de los diez jugadores se guardan localmente en ese navegador/dispositivo y se conservan aunque se reduzca temporalmente la cantidad de jugadores. Si se borran los datos del sitio o del navegador, también se borran estos perfiles.
+- Para partidas con varios jugadores, se puede elegir el jugador inicial desde una lista o sortearlo, y seleccionar orden **Secuencial** o **Aleatorio**. La ayuda explica el orden seleccionado: en el orden secuencial se continúa desde el jugador inicial y se vuelve al primero al completar la ronda; en el aleatorio no se repiten jugadores hasta que todos hayan tenido su turno.
+- El botón para sortear al jugador inicial queda resaltado después del sorteo y se desactiva al elegir un jugador manualmente.
+- La configuración de Partida Tubester incluye un filtro plegable por décadas, desde antes de 1920 hasta después de 2026, además de canciones sin fecha. **Todas las décadas** está seleccionada por defecto y Limpiar décadas restaura esa opción. Al seleccionar décadas específicas, cada una muestra un porcentaje independiente (0–100%, por defecto 100%), con redondeo hacia arriba y su propio botón para volver a sortear.
+- En Partida Tubester, las versiones se identifican como **Versión de catálogo de canciones**; seleccionar una versión o un género lo agrega al instante. Al seleccionar **Todas las versiones** o **Todos los géneros**, se restablece el filtro correspondiente. El filtro por décadas aparece entre esos dos filtros.
+- Cada versión seleccionada en Partida Tubester tiene un porcentaje independiente de canciones (0–100%, por defecto 100%) con una barra en degradado rojo, amarillo y verde. Se aplica después de los filtros de género y las muestras por década, redondeando hacia arriba; el botón de sorteo confirma cuando genera un nuevo pack.
+- Si no se activan rondas, el contador recomienda 15 canciones por jugador: rojo si no se alcanza, amarillo al alcanzar el mínimo, transición gradual hacia verde entre dos y tres veces el mínimo y verde desde tres veces el mínimo. Si se activan rondas, exige una canción por jugador en cada ronda (jugadores × rondas); el número se muestra rojo si no alcanza ese total, verde si lo alcanza, y se bloquea el inicio mientras falten canciones. El indicador de ronda avanza cuando todos los jugadores completan su turno.
+- La selección de jugadores, los perfiles y el orden de turnos se aplican tanto a la partida clásica como a **Partida Tubester**. En dificultad Individual, cada jugador conserva la selección de duración propia.
 
 ## 📁 Estructura del Repositorio
 * `index.html` - Página principal de la interfaz[cite: 1].

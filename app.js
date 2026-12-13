@@ -3,7 +3,7 @@
  * TubesTer - Script Principal (app.js)
  * ============================================================================
  * 
- * VERSIÓN 1.2.1
+ * VERSIÓN 1.2.2
  * - Modo Ciego (Fase 3): Reproducción anti-spoilers con inicio aleatorio 15%-80%.
  * - Pantalla de Revelación (Fase 4): Video visible, Gran Año y Controles Duales.
  * - Despliegue PWA (Fase 5): Service Worker con Network-First y aceleración móvil.
@@ -37,6 +37,8 @@ const CONFIG_JUEGO = {
     /** Porcentaje de seguridad antes de finalizar la canción (20% antes del final) */
     porcentajeMaxFin: 0.20
 };
+
+const CANCIONES_MINIMAS_POR_JUGADOR_TUBESTER = 15;
 
 /**
  * Estado dinámico de la partida
@@ -77,17 +79,26 @@ document.addEventListener("DOMContentLoaded", () => {
     const btnVolverListaMenu = document.getElementById("btn-volver-lista-menu");
     const btnPartidaClasica = document.getElementById("btn-partida-clasica");
     const btnPartidaTubester = document.getElementById("btn-partida-tubester");
+    const opcionesConfiguracionJugadores = document.getElementById("opciones-configuracion-jugadores");
+    const listaJugadoresConfiguracion = document.getElementById("lista-jugadores-configuracion");
+    const selectorJugadorInicial = document.getElementById("selector-jugador-inicial");
+    const btnJugadorInicialAleatorio = document.getElementById("btn-jugador-inicial-aleatorio");
+    const ayudaNumeroJugadores = document.getElementById("ayuda-numero-jugadores");
+    const ayudaOrdenTurno = document.getElementById("ayuda-orden-turno");
     const btnVolverConfiguracionTubester = document.getElementById("btn-volver-configuracion-tubester");
     const btnRondasTubester = document.getElementById("btn-rondas-tubester");
     const controlCantidadRondas = document.getElementById("control-cantidad-rondas");
     const cantidadRondasTubester = document.getElementById("cantidad-rondas-tubester");
     const valorCantidadRondas = document.getElementById("valor-cantidad-rondas");
+    const opcionesDecadasTubester = document.getElementById("opciones-decadas-tubester");
+    const btnLimpiarDecadasTubester = document.getElementById("btn-limpiar-decadas-tubester");
+    const decadasSeleccionadasTubester = document.getElementById("decadas-seleccionadas-tubester");
+    const mensajeSorteoDecadaTubester = document.getElementById("mensaje-sorteo-decada-tubester");
     const selectorVersionTubester = document.getElementById("selector-version-tubester");
-    const btnAgregarVersionTubester = document.getElementById("btn-agregar-version-tubester");
     const versionesSeleccionadasTubester = document.getElementById("versiones-seleccionadas-tubester");
     const selectorGeneroTubester = document.getElementById("selector-genero-tubester");
-    const btnAgregarGeneroTubester = document.getElementById("btn-agregar-genero-tubester");
     const generosSeleccionadosTubester = document.getElementById("generos-seleccionados-tubester");
+    const mensajeSorteoVersionTubester = document.getElementById("mensaje-sorteo-version-tubester");
     const contadorCancionesTubester = document.getElementById("contador-canciones-tubester");
     const btnIniciarTubester = document.getElementById("btn-iniciar-tubester");
     const indicadorRondaTubester = document.getElementById("indicador-ronda-tubester");
@@ -121,6 +132,18 @@ document.addEventListener("DOMContentLoaded", () => {
     const cantidadJugadores = document.getElementById("cantidad-jugadores");
     const valorCantidadJugadores = document.getElementById("valor-cantidad-jugadores");
     const opcionesDuracionJugadores = document.getElementById("opciones-duracion-jugadores");
+    const modalEditorJugador = document.getElementById("modal-editor-jugador");
+    const formEditorJugador = document.getElementById("form-editor-jugador");
+    const btnCerrarEditorJugador = document.getElementById("btn-cerrar-editor-jugador");
+    const btnCancelarEditorJugador = document.getElementById("btn-cancelar-editor-jugador");
+    const inputNombreJugador = document.getElementById("input-nombre-jugador");
+    const campoColorFijoJugador = document.getElementById("campo-color-fijo-jugador");
+    const camposColoresDegradadoJugador = document.getElementById("campos-colores-degradado-jugador");
+    const colorFijoJugador = document.getElementById("color-fijo-jugador");
+    const colorInicioDegradadoJugador = document.getElementById("color-inicio-degradado-jugador");
+    const colorFinDegradadoJugador = document.getElementById("color-fin-degradado-jugador");
+    const btnColoresAleatoriosJugador = document.getElementById("btn-colores-aleatorios-jugador");
+    const estadoEditorJugador = document.getElementById("estado-editor-jugador");
 
     // --- Referencias: Tarjeta del Juego ---
     const seccionJuego = document.getElementById("seccion-juego");
@@ -199,8 +222,10 @@ document.addEventListener("DOMContentLoaded", () => {
     let distribucionPaisesMapa = new Map();
     let paisesNoMapeadosActuales = [];
     let cancionesDB = [];
-    const versionesTubester = new Set();
+    const versionesTubester = new Map();
+    const muestrasDecadasTubester = new Map();
     const generosTubester = new Set();
+    const decadasTubesterSeleccionadas = new Set();
     const estadoPartidaTubester = {
         activa: false,
         rondasActivadas: false,
@@ -223,6 +248,22 @@ document.addEventListener("DOMContentLoaded", () => {
         { clave: "sin-fecha", etiqueta: "Sin fecha", desde: null, hasta: null }
     ];
     const decadasSeleccionadas = new Set();
+    const coloresInicialesJugadores = [
+        "#4ade80", "#60a5fa", "#facc15", "#f472b6", "#c084fc",
+        "#fb923c", "#2dd4bf", "#f87171", "#a3e635", "#38bdf8"
+    ];
+    const clavePerfilesJugadores = "tubester_perfiles_jugadores";
+    const perfilesJugadores = coloresInicialesJugadores.map((color, indice) => ({
+        nombre: `Jugador ${indice + 1}`,
+        estiloColor: "fijo",
+        color1: color,
+        color2: color
+    }));
+    let indiceJugadorEditado = null;
+    let elementoEnfoqueEditorJugador = null;
+    let ordenTurnosPartida = [];
+    let posicionTurnoActual = 0;
+    let ordenTurnosAleatorio = false;
     const codigosPaisCatalogo = {
         alemania: "DEU",
         argentina: "ARG",
@@ -293,6 +334,7 @@ document.addEventListener("DOMContentLoaded", () => {
         || localStorage.getItem("hitster_cartas_pendientes")
         || "[]";
     let cartasPendientes = JSON.parse(cartasPendientesGuardadas);
+    cargarPerfilesJugadores();
 
     // =========================================================================
     // 3. CARGA DE BASE DE DATOS (canciones.json / canciones.js)
@@ -790,31 +832,206 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     /**
+     * Carga hasta diez perfiles persistidos sin reemplazar los valores predeterminados inválidos.
+     */
+    function cargarPerfilesJugadores() {
+        const guardados = localStorage.getItem(clavePerfilesJugadores);
+        if (!guardados) return;
+
+        let datos;
+        try {
+            datos = JSON.parse(guardados);
+        } catch (error) {
+            console.warn("[TubesTer] No se pudieron leer los perfiles guardados de jugadores.", error);
+            return;
+        }
+        if (!Array.isArray(datos)) {
+            console.warn("[TubesTer] El formato de los perfiles guardados no es válido.");
+            return;
+        }
+
+        datos.slice(0, perfilesJugadores.length).forEach((perfil, indice) => {
+            if (!perfil || typeof perfil !== "object") return;
+            const nombre = typeof perfil.nombre === "string" ? perfil.nombre.trim().slice(0, 24) : "";
+            const color1 = /^#[\da-f]{6}$/i.test(perfil.color1) ? perfil.color1 : null;
+            const color2 = /^#[\da-f]{6}$/i.test(perfil.color2) ? perfil.color2 : null;
+            if (nombre) perfilesJugadores[indice].nombre = nombre;
+            if (perfil.estiloColor === "fijo" || perfil.estiloColor === "degradado") {
+                perfilesJugadores[indice].estiloColor = perfil.estiloColor;
+            }
+            if (color1) perfilesJugadores[indice].color1 = color1;
+            if (color2) perfilesJugadores[indice].color2 = color2;
+        });
+    }
+
+    /**
+     * Aplica al texto de un jugador el color sólido o degradado de su perfil.
+     * @param {HTMLElement} elemento - Elemento que muestra el nombre.
+     * @param {Object} perfil - Perfil visual del jugador.
+     */
+    function aplicarEstiloNombreJugador(elemento, perfil) {
+        elemento.style.backgroundImage = "";
+        elemento.style.backgroundClip = "";
+        elemento.style.webkitBackgroundClip = "";
+        elemento.style.webkitTextFillColor = "";
+        elemento.style.color = perfil.color1;
+        if (perfil.estiloColor === "degradado") {
+            elemento.style.backgroundImage = `linear-gradient(90deg, ${perfil.color1}, ${perfil.color2})`;
+            elemento.style.backgroundClip = "text";
+            elemento.style.webkitBackgroundClip = "text";
+            elemento.style.color = "transparent";
+            elemento.style.webkitTextFillColor = "transparent";
+        }
+    }
+
+    /**
+     * Renderiza la lista de jugadores, el selector inicial y los controles de dificultad.
+     */
+    function actualizarConfiguracionJugadores() {
+        const cantidad = Number(cantidadJugadores.value);
+        valorCantidadJugadores.textContent = String(cantidad);
+        const variosJugadores = cantidad > 1;
+        const ordenTurno = document.querySelector('input[name="orden-turno"]:checked')?.value;
+        opcionesConfiguracionJugadores.classList.toggle("oculto", !variosJugadores);
+        ayudaNumeroJugadores.classList.toggle("oculto", variosJugadores);
+        ayudaOrdenTurno.textContent = ordenTurno === "aleatorio"
+            ? "En modo aleatorio todos juegan una vez antes de repetir turno."
+            : "En modo secuencial se sigue el orden de los jugadores desde quien inicia y se vuelve al primero al completar la ronda.";
+        configuracionDuracionCompartida.classList.toggle(
+            "oculto",
+            dificultadPartida === "individual" && variosJugadores
+        );
+        configuracionDuracionIndividual.classList.toggle(
+            "oculto",
+            dificultadPartida !== "individual" || !variosJugadores
+        );
+
+        const jugadorInicialActual = Number(selectorJugadorInicial.value);
+        selectorJugadorInicial.replaceChildren();
+        for (let indice = 0; indice < cantidad; indice += 1) {
+            selectorJugadorInicial.appendChild(new Option(
+                `${indice + 1} - ${perfilesJugadores[indice].nombre}`,
+                String(indice)
+            ));
+        }
+        selectorJugadorInicial.value = Number.isInteger(jugadorInicialActual) && jugadorInicialActual < cantidad
+            ? String(jugadorInicialActual)
+            : "0";
+
+        if (dificultadPartida === "individual" && variosJugadores) {
+            listaJugadoresConfiguracion.classList.add("oculto");
+            renderizarDificultadesJugadores();
+            return;
+        }
+
+        opcionesDuracionJugadores.replaceChildren();
+        listaJugadoresConfiguracion.classList.remove("oculto");
+        listaJugadoresConfiguracion.replaceChildren();
+
+        for (let indice = 0; indice < cantidad; indice += 1) {
+            const perfil = perfilesJugadores[indice];
+            const boton = document.createElement("button");
+            boton.type = "button";
+            boton.className = "boton-perfil-jugador";
+            boton.dataset.jugadorIndice = String(indice);
+            boton.setAttribute("aria-label", `Editar perfil de ${perfil.nombre}`);
+            boton.title = "Editar nombre y color";
+
+            const nombre = document.createElement("span");
+            nombre.className = "nombre-perfil-jugador";
+            nombre.textContent = perfil.nombre;
+            aplicarEstiloNombreJugador(nombre, perfil);
+
+            const editar = document.createElement("span");
+            editar.className = "ayuda-editar-perfil-jugador";
+            editar.textContent = "Editar";
+            boton.append(nombre, editar);
+            listaJugadoresConfiguracion.appendChild(boton);
+        }
+    }
+
+    /**
      * Sincroniza el jugador activo, su dificultad y el indicador visible en la partida.
      */
     function actualizarDificultadEnPartida() {
-        if (dificultadPartida !== "individual") {
+        const cantidadJugadoresPartida = Number(cantidadJugadores.value);
+        const dificultadIndividualActiva = dificultadPartida === "individual" && cantidadJugadoresPartida > 1;
+        const perfil = perfilesJugadores[jugadorActual] || perfilesJugadores[0];
+        indicadorJugador.style.backgroundImage = "";
+        indicadorJugador.style.backgroundClip = "";
+        indicadorJugador.style.webkitBackgroundClip = "";
+        indicadorJugador.style.color = "";
+
+        if (!dificultadIndividualActiva) {
             const dificultadCompartida = document.querySelector('input[name="duracion"]:checked');
             if (dificultadCompartida) {
                 aplicarDuracionDificultad(dificultadCompartida.value);
             }
-            indicadorJugador.classList.add("oculto");
-            return;
+        } else {
+            const dificultad = duracionesJugadores[jugadorActual] || "aficionado";
+            aplicarDuracionDificultad(dificultad);
         }
 
-        const dificultad = duracionesJugadores[jugadorActual] || "aficionado";
-        aplicarDuracionDificultad(dificultad);
-        indicadorJugador.textContent = `🎮 Jugador ${jugadorActual + 1}`;
-        indicadorJugador.classList.remove("oculto");
+        if (cantidadJugadoresPartida > 1) {
+            const icono = document.createElement("span");
+            icono.textContent = "🎮 ";
+            icono.setAttribute("aria-hidden", "true");
+            const nombre = document.createElement("span");
+            nombre.textContent = perfil.nombre;
+            aplicarEstiloNombreJugador(nombre, perfil);
+            indicadorJugador.replaceChildren(icono, nombre);
+            indicadorJugador.classList.remove("oculto");
+        } else {
+            indicadorJugador.classList.add("oculto");
+        }
     }
 
     /**
-     * Pasa el turno al siguiente jugador en una partida individual.
+     * Crea el orden de una ronda comenzando siempre por el jugador inicial seleccionado.
+     * @param {number} inicial - Índice del jugador inicial.
+     * @param {number} cantidad - Número de jugadores de la partida.
+     * @returns {number[]} Índices de jugadores en el orden de la ronda.
+     */
+    function crearOrdenTurnos(inicial, cantidad) {
+        const restantes = Array.from(
+            { length: cantidad - 1 },
+            (_, indice) => (inicial + indice + 1) % cantidad
+        );
+        if (ordenTurnosAleatorio) {
+            for (let indice = restantes.length - 1; indice > 0; indice -= 1) {
+                const aleatorio = Math.floor(Math.random() * (indice + 1));
+                [restantes[indice], restantes[aleatorio]] = [restantes[aleatorio], restantes[indice]];
+            }
+        }
+        return [inicial, ...restantes];
+    }
+
+    /**
+     * Inicia el orden de turnos para una partida clásica o Tubester.
+     */
+    function iniciarTurnosPartida() {
+        const cantidad = Number(cantidadJugadores.value);
+        const inicialSeleccionado = Number(selectorJugadorInicial.value);
+        const inicial = Number.isInteger(inicialSeleccionado) && inicialSeleccionado >= 0 && inicialSeleccionado < cantidad
+            ? inicialSeleccionado
+            : 0;
+        ordenTurnosAleatorio = document.querySelector('input[name="orden-turno"]:checked')?.value === "aleatorio";
+        ordenTurnosPartida = crearOrdenTurnos(inicial, cantidad);
+        posicionTurnoActual = 0;
+        jugadorActual = ordenTurnosPartida[0];
+    }
+
+    /**
+     * Pasa al siguiente jugador; en modo aleatorio vuelve a sortear al completar cada ciclo.
      */
     function avanzarJugadorActual() {
-        if (dificultadPartida === "individual") {
-            jugadorActual = (jugadorActual + 1) % Number(cantidadJugadores.value);
+        if (ordenTurnosPartida.length <= 1) return;
+        posicionTurnoActual += 1;
+        if (posicionTurnoActual >= ordenTurnosPartida.length) {
+            ordenTurnosPartida = crearOrdenTurnos(ordenTurnosPartida[0], ordenTurnosPartida.length);
+            posicionTurnoActual = 0;
         }
+        jugadorActual = ordenTurnosPartida[posicionTurnoActual];
     }
 
     /**
@@ -834,9 +1051,15 @@ document.addEventListener("DOMContentLoaded", () => {
             const fila = document.createElement("div");
             fila.className = "fila-dificultad-jugador";
 
-            const nombre = document.createElement("strong");
+            const perfil = perfilesJugadores[indice];
+            const nombre = document.createElement("button");
+            nombre.type = "button";
             nombre.className = "nombre-jugador-dificultad";
-            nombre.textContent = `Jugador ${indice + 1}`;
+            nombre.dataset.jugadorIndice = String(indice);
+            nombre.setAttribute("aria-label", `Editar perfil de ${perfil.nombre}`);
+            nombre.title = "Editar nombre y color";
+            nombre.textContent = perfil.nombre;
+            aplicarEstiloNombreJugador(nombre, perfil);
             fila.appendChild(nombre);
 
             const controles = document.createElement("div");
@@ -850,7 +1073,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 radio.name = `duracion-jugador-${indice}`;
                 radio.value = opcion.valor;
                 radio.checked = duracionesJugadores[indice] === opcion.valor;
-                radio.setAttribute("aria-label", `Jugador ${indice + 1}: ${opcion.etiqueta}`);
+                radio.setAttribute("aria-label", `${perfil.nombre}: ${opcion.etiqueta}`);
                 radio.addEventListener("change", () => {
                     duracionesJugadores[indice] = opcion.valor;
                 });
@@ -865,6 +1088,116 @@ document.addEventListener("DOMContentLoaded", () => {
             fila.appendChild(controles);
             opcionesDuracionJugadores.appendChild(fila);
         }
+    }
+
+    /**
+     * Abre el editor del perfil asociado a un jugador.
+     * @param {number} indice - Índice del jugador.
+     * @param {HTMLElement} elementoOrigen - Botón que abrió el editor.
+     */
+    function abrirEditorJugador(indice, elementoOrigen) {
+        const perfil = perfilesJugadores[indice];
+        if (!perfil) return;
+
+        indiceJugadorEditado = indice;
+        elementoEnfoqueEditorJugador = elementoOrigen;
+        document.getElementById("titulo-editor-jugador").textContent = `Editar ${perfil.nombre}`;
+        inputNombreJugador.value = perfil.nombre;
+        colorFijoJugador.value = perfil.color1;
+        colorInicioDegradadoJugador.value = perfil.color1;
+        colorFinDegradadoJugador.value = perfil.color2;
+        document.querySelector(`input[name="estilo-color-jugador"][value="${perfil.estiloColor}"]`).checked = true;
+        actualizarCamposColorJugador();
+        estadoEditorJugador.textContent = "";
+        estadoEditorJugador.classList.remove("error");
+        modalEditorJugador.classList.remove("oculto");
+        inputNombreJugador.focus();
+        inputNombreJugador.select();
+    }
+
+    /**
+     * Muestra solo el control de color correspondiente al estilo elegido.
+     */
+    function actualizarCamposColorJugador() {
+        const estilo = document.querySelector('input[name="estilo-color-jugador"]:checked').value;
+        const degradado = estilo === "degradado";
+        campoColorFijoJugador.classList.toggle("oculto", degradado);
+        camposColoresDegradadoJugador.classList.toggle("oculto", !degradado);
+    }
+
+    /**
+     * Elige un color legible de la paleta para un nombre fijo o un degradado.
+     */
+    function elegirColoresAleatoriosJugador() {
+        const paleta = coloresInicialesJugadores;
+        const colorAleatorio = () => paleta[Math.floor(Math.random() * paleta.length)];
+        const estilo = document.querySelector('input[name="estilo-color-jugador"]:checked').value;
+        if (estilo === "fijo") {
+            colorFijoJugador.value = colorAleatorio();
+            return;
+        }
+
+        const inicio = colorAleatorio();
+        let fin = colorAleatorio();
+        while (fin === inicio) fin = colorAleatorio();
+        colorInicioDegradadoJugador.value = inicio;
+        colorFinDegradadoJugador.value = fin;
+    }
+
+    /**
+     * Guarda el perfil editado en memoria y en el almacenamiento local del navegador.
+     */
+    function guardarPerfilJugador(evento) {
+        evento.preventDefault();
+        if (indiceJugadorEditado === null) return;
+
+        const nombre = inputNombreJugador.value.trim();
+        if (!nombre) {
+            inputNombreJugador.setCustomValidity("Escribe un nombre para el jugador.");
+            inputNombreJugador.reportValidity();
+            inputNombreJugador.setCustomValidity("");
+            return;
+        }
+
+        const estiloColor = document.querySelector('input[name="estilo-color-jugador"]:checked').value;
+        const perfilActual = perfilesJugadores[indiceJugadorEditado];
+        const perfilActualizado = {
+            nombre: nombre.slice(0, 24),
+            estiloColor,
+            color1: estiloColor === "fijo" ? colorFijoJugador.value : colorInicioDegradadoJugador.value,
+            color2: estiloColor === "fijo" ? perfilActual.color2 : colorFinDegradadoJugador.value
+        };
+        const perfilesActualizados = perfilesJugadores.map((perfil, indice) =>
+            indice === indiceJugadorEditado ? perfilActualizado : perfil
+        );
+
+        try {
+            localStorage.setItem(clavePerfilesJugadores, JSON.stringify(perfilesActualizados));
+        } catch (error) {
+            console.error("[TubesTer] No se pudo guardar el perfil del jugador.", error);
+            estadoEditorJugador.textContent = "No se pudo guardar el perfil en este navegador. Revisa el almacenamiento disponible.";
+            estadoEditorJugador.classList.add("error");
+            return;
+        }
+
+        perfilesJugadores[indiceJugadorEditado] = perfilActualizado;
+        actualizarConfiguracionJugadores();
+        cerrarEditorJugador();
+    }
+
+    /**
+     * Cierra el editor y devuelve el foco al jugador que se estaba editando.
+     */
+    function cerrarEditorJugador() {
+        const indiceCerrado = indiceJugadorEditado;
+        modalEditorJugador.classList.add("oculto");
+        indiceJugadorEditado = null;
+        if (elementoEnfoqueEditorJugador && elementoEnfoqueEditorJugador.isConnected) {
+            elementoEnfoqueEditorJugador.focus();
+        } else if (indiceCerrado !== null) {
+            document.querySelector(`[data-jugador-indice="${indiceCerrado}"]`)?.focus();
+        }
+        elementoEnfoqueEditorJugador = null;
     }
 
     /**
@@ -1020,14 +1353,14 @@ document.addEventListener("DOMContentLoaded", () => {
         revelacionFecha.textContent = fechaCompleta;
 
         estadoRevelacion.textContent = "▶️ Reproduciendo canción desde el inicio.";
-        if (ytPlayer) {
+        if (ytPlayer && estadoJuego.reproductorListo && typeof ytPlayer.seekTo === "function") {
             ytPlayer.seekTo(0, true);
             ytPlayer.unMute();
             ytPlayer.setVolume(100);
             ytPlayer.playVideo();
             actualizarBotonToggleVideo(true);
         } else {
-            estadoRevelacion.textContent = "Usa el botón para iniciar la canción.";
+            estadoRevelacion.textContent = "El reproductor todavía se está preparando. Intenta de nuevo en unos segundos.";
             actualizarBotonToggleVideo(false);
         }
 
@@ -1038,7 +1371,10 @@ document.addEventListener("DOMContentLoaded", () => {
      * Reinicia la canción revelada desde el segundo cero.
      */
     function reproducirDesdeInicio() {
-        if (!ytPlayer) return;
+        if (!ytPlayer || !estadoJuego.reproductorListo || typeof ytPlayer.seekTo !== "function") {
+            estadoRevelacion.textContent = "El reproductor todavía se está preparando. Intenta de nuevo en unos segundos.";
+            return;
+        }
         ytPlayer.seekTo(0, true);
         ytPlayer.unMute();
         ytPlayer.setVolume(100);
@@ -1051,7 +1387,10 @@ document.addEventListener("DOMContentLoaded", () => {
      * Reanuda el video revelado desde el punto donde terminó el fragmento a ciegas.
      */
     function continuarDesdeCorte() {
-        if (!ytPlayer) return;
+        if (!ytPlayer || !estadoJuego.reproductorListo || typeof ytPlayer.seekTo !== "function") {
+            estadoRevelacion.textContent = "El reproductor todavía se está preparando. Intenta de nuevo en unos segundos.";
+            return;
+        }
         const puntoCorte = estadoJuego.timestampCorte || estadoJuego.timestampInicio || 0;
         ytPlayer.seekTo(puntoCorte, true);
         ytPlayer.unMute();
@@ -1065,7 +1404,10 @@ document.addEventListener("DOMContentLoaded", () => {
      * Alterna la reproducción del video visible en la pantalla de revelación.
      */
     function toggleVideoRevelado() {
-        if (!ytPlayer) return;
+        if (!ytPlayer || !estadoJuego.reproductorListo) {
+            estadoRevelacion.textContent = "El reproductor todavía se está preparando. Intenta de nuevo en unos segundos.";
+            return;
+        }
         if (estadoJuego.estaReproduciendo) {
             ytPlayer.pauseVideo();
             estadoRevelacion.textContent = "⏸️ Video en pausa";
@@ -1093,16 +1435,20 @@ document.addEventListener("DOMContentLoaded", () => {
      */
     function iniciarPartidaTubester() {
         const cancionesElegibles = obtenerCancionesElegiblesTubester();
-        if (cancionesElegibles.length === 0) {
+        const rondasActivadas = btnRondasTubester.getAttribute("aria-pressed") === "true";
+        const cantidadRondas = Number(cantidadRondasTubester.value);
+        const cancionesRequeridas = cantidadRondas * Number(cantidadJugadores.value);
+        if (cancionesElegibles.length === 0 ||
+            (rondasActivadas && cancionesElegibles.length < cancionesRequeridas)) {
             actualizarDisponibilidadTubester();
             return;
         }
 
         estadoPartidaTubester.activa = true;
-        estadoPartidaTubester.rondasActivadas = btnRondasTubester.getAttribute("aria-pressed") === "true";
-        estadoPartidaTubester.cantidadRondas = Number(cantidadRondasTubester.value);
+        estadoPartidaTubester.rondasActivadas = rondasActivadas;
+        estadoPartidaTubester.cantidadRondas = cantidadRondas;
         estadoPartidaTubester.rondaActual = 1;
-        jugadorActual = 0;
+        iniciarTurnosPartida();
         estadoPartidaTubester.cancionesDisponibles = cancionesElegibles;
         estadoPartidaTubester.cancionesRestantes = [...cancionesElegibles];
         elegirSiguienteCancionTubester();
@@ -1132,9 +1478,12 @@ document.addEventListener("DOMContentLoaded", () => {
             return;
         }
 
+        const esUltimoTurnoDeRonda = ordenTurnosPartida.length <= 1 ||
+            posicionTurnoActual === ordenTurnosPartida.length - 1;
         indicadorRondaTubester.textContent = `Ronda ${estadoPartidaTubester.rondaActual} de ${estadoPartidaTubester.cantidadRondas}`;
         indicadorRondaTubester.classList.remove("oculto");
-        btnSiguienteCarta.textContent = estadoPartidaTubester.rondaActual >= estadoPartidaTubester.cantidadRondas
+        btnSiguienteCarta.textContent = estadoPartidaTubester.rondaActual >= estadoPartidaTubester.cantidadRondas &&
+            esUltimoTurnoDeRonda
             ? "🏁 Finalizar partida"
             : "🃏 Siguiente Carta";
     }
@@ -1143,14 +1492,19 @@ document.addEventListener("DOMContentLoaded", () => {
      * Avanza de ronda, termina al alcanzar el límite o sortea otra canción.
      */
     function avanzarPartidaTubester() {
+        const esUltimoTurnoDeRonda = ordenTurnosPartida.length <= 1 ||
+            posicionTurnoActual === ordenTurnosPartida.length - 1;
         if (estadoPartidaTubester.rondasActivadas &&
-            estadoPartidaTubester.rondaActual >= estadoPartidaTubester.cantidadRondas) {
+            estadoPartidaTubester.rondaActual >= estadoPartidaTubester.cantidadRondas &&
+            esUltimoTurnoDeRonda) {
             finalizarPartida();
             return;
         }
 
         avanzarJugadorActual();
-        estadoPartidaTubester.rondaActual += 1;
+        if (estadoPartidaTubester.rondasActivadas && esUltimoTurnoDeRonda) {
+            estadoPartidaTubester.rondaActual += 1;
+        }
         elegirSiguienteCancionTubester();
     }
 
@@ -1473,39 +1827,169 @@ document.addEventListener("DOMContentLoaded", () => {
             if ([...selector.options].some(opcion => opcion.value === seleccionAnterior)) {
                 selector.value = seleccionAnterior;
             }
-            seleccionados.forEach(valor => {
-                if (![...selector.options].some(opcion => opcion.value === valor)) {
-                    seleccionados.delete(valor);
-                }
-            });
+            if (seleccionados) {
+                seleccionados.forEach(valor => {
+                    if (![...selector.options].some(opcion => opcion.value === valor)) {
+                        seleccionados.delete(valor);
+                    }
+                });
+            }
         };
 
         actualizarSelector(
             selectorVersionTubester,
             cancionesDB.flatMap(obtenerVersionesCancion),
-            "Todas las versiones",
-            versionesTubester
+            "Todas las versiones"
         );
+        for (const version of versionesTubester.keys()) {
+            if (![...selectorVersionTubester.options].some(opcion => opcion.value === version)) {
+                versionesTubester.delete(version);
+            }
+        }
         actualizarSelector(
             selectorGeneroTubester,
             cancionesDB.map(cancion => cancion.genero),
             "Todos los géneros",
             generosTubester
         );
+        renderizarOpcionesDecadasTubester();
         renderizarFiltrosTubester();
         actualizarDisponibilidadTubester();
     }
 
     /**
      * Devuelve canciones que coinciden con todos los filtros activos de Tubester.
-     * Un conjunto vacío de versiones o géneros representa "todas".
+     * Un conjunto vacío de filtros representa "todas".
      * @returns {Array<Object>} Canciones elegibles para la partida.
      */
     function obtenerCancionesElegiblesTubester() {
-        return cancionesDB.filter(cancion =>
-            (!versionesTubester.size || obtenerVersionesCancion(cancion).some(version => versionesTubester.has(version))) &&
-            (!generosTubester.size || generosTubester.has(cancion.genero))
+        const cancionesBase = obtenerCancionesBaseElegiblesTubester();
+        if (!versionesTubester.size) return cancionesBase;
+
+        const cancionesMuestreadas = new Set();
+        versionesTubester.forEach(seleccion => {
+            seleccion.cancionesSeleccionadas.forEach(cancion => cancionesMuestreadas.add(cancion));
+        });
+        return cancionesBase.filter(cancion => cancionesMuestreadas.has(cancion));
+    }
+
+    /**
+     * Devuelve canciones que cumplen los filtros de género y década.
+     * @returns {Array<Object>} Canciones base elegibles antes del muestreo por versión.
+     */
+    function obtenerCancionesBaseElegiblesTubester() {
+        const cancionesBase = cancionesDB.filter(cancion =>
+            (!generosTubester.size || generosTubester.has(cancion.genero)) &&
+            (!decadasTubesterSeleccionadas.size || decadasTubesterSeleccionadas.has(obtenerClaveDecada(cancion)))
         );
+        if (!muestrasDecadasTubester.size) return cancionesBase;
+
+        const cancionesMuestreadas = new Set();
+        muestrasDecadasTubester.forEach(muestra => {
+            muestra.cancionesSeleccionadas.forEach(cancion => cancionesMuestreadas.add(cancion));
+        });
+        return cancionesBase.filter(cancion => cancionesMuestreadas.has(cancion));
+    }
+
+    /**
+     * Crea una muestra aleatoria del porcentaje indicado, redondeando hacia arriba.
+     * @param {Object[]} canciones - Canciones elegibles para el pack.
+     * @param {number} porcentaje - Porcentaje que se conservará.
+     * @returns {Set<Object>} Canciones seleccionadas aleatoriamente.
+     */
+    function crearMuestraAleatoriaTubester(canciones, porcentaje) {
+        const cancionesBarajadas = canciones.slice();
+        for (let indice = cancionesBarajadas.length - 1; indice > 0; indice -= 1) {
+            const indiceAleatorio = Math.floor(Math.random() * (indice + 1));
+            [cancionesBarajadas[indice], cancionesBarajadas[indiceAleatorio]] =
+                [cancionesBarajadas[indiceAleatorio], cancionesBarajadas[indice]];
+        }
+
+        const cantidadSeleccionada = Math.ceil(cancionesBarajadas.length * porcentaje / 100);
+        return new Set(cancionesBarajadas.slice(0, cantidadSeleccionada));
+    }
+
+    /**
+     * Actualiza la muestra aleatoria de una década con su porcentaje actual.
+     * @param {string} decada - Clave de década seleccionada.
+     */
+    function actualizarMuestraDecadaTubester(decada) {
+        const muestra = muestrasDecadasTubester.get(decada);
+        if (!muestra) return;
+
+        mensajeSorteoDecadaTubester.textContent = "";
+        const cancionesElegibles = cancionesDB.filter(cancion =>
+            (!generosTubester.size || generosTubester.has(cancion.genero)) &&
+            obtenerClaveDecada(cancion) === decada
+        );
+        muestra.cancionesSeleccionadas =
+            crearMuestraAleatoriaTubester(cancionesElegibles, muestra.porcentaje);
+    }
+
+    /**
+     * Actualiza la muestra aleatoria de una versión con su porcentaje actual.
+     * @param {string} version - Versión de catálogo seleccionada.
+     */
+    function actualizarMuestraVersionTubester(version) {
+        const seleccion = versionesTubester.get(version);
+        if (!seleccion) return;
+
+        mensajeSorteoVersionTubester.textContent = "";
+        const cancionesElegibles = obtenerCancionesBaseElegiblesTubester()
+            .filter(cancion => obtenerVersionesCancion(cancion).includes(version));
+        seleccion.cancionesSeleccionadas =
+            crearMuestraAleatoriaTubester(cancionesElegibles, seleccion.porcentaje);
+    }
+
+    /**
+     * Vuelve a sortear las muestras activas tras cambiar género o década.
+     */
+    function actualizarMuestrasVersionesTubester() {
+        versionesTubester.forEach((seleccion, version) => actualizarMuestraVersionTubester(version));
+    }
+
+    /**
+     * Vuelve a sortear las muestras dependientes después de cambiar un filtro base.
+     */
+    function actualizarMuestrasDependientesTubester() {
+        muestrasDecadasTubester.forEach((muestra, decada) => actualizarMuestraDecadaTubester(decada));
+        actualizarMuestrasVersionesTubester();
+    }
+
+    /**
+     * Renderiza las décadas seleccionables para el filtro independiente de Tubester.
+     */
+    function renderizarOpcionesDecadasTubester() {
+        const decadaEnfocada = opcionesDecadasTubester.contains(document.activeElement)
+            ? document.activeElement.dataset.decada
+            : null;
+        opcionesDecadasTubester.replaceChildren();
+
+        const opciones = [
+            { clave: "todas", etiqueta: "Todas las décadas" },
+            ...decadasCatalogo
+        ];
+        opciones.forEach(periodo => {
+            const etiqueta = document.createElement("label");
+            etiqueta.className = "opcion-decada";
+
+            const casilla = document.createElement("input");
+            casilla.type = "checkbox";
+            casilla.value = periodo.clave;
+            casilla.dataset.decada = periodo.clave;
+            casilla.checked = periodo.clave === "todas"
+                ? decadasTubesterSeleccionadas.size === 0
+                : decadasTubesterSeleccionadas.has(periodo.clave);
+
+            const texto = document.createElement("span");
+            texto.textContent = periodo.etiqueta;
+            etiqueta.append(casilla, texto);
+            opcionesDecadasTubester.appendChild(etiqueta);
+        });
+
+        if (decadaEnfocada) {
+            opcionesDecadasTubester.querySelector(`[data-decada="${decadaEnfocada}"]`)?.focus();
+        }
     }
 
     /**
@@ -1528,6 +2012,7 @@ document.addEventListener("DOMContentLoaded", () => {
             quitar.setAttribute("aria-label", `Quitar ${tipo}: ${valor}`);
             quitar.addEventListener("click", () => {
                 seleccionados.delete(valor);
+                actualizarMuestrasDependientesTubester();
                 renderizarFiltrosTubester();
                 actualizarDisponibilidadTubester();
             });
@@ -1541,10 +2026,132 @@ document.addEventListener("DOMContentLoaded", () => {
      * Refresca las etiquetas de filtros y su texto contextual de selección.
      */
     function renderizarFiltrosTubester() {
-        renderizarEtiquetasFiltroTubester(versionesTubester, versionesSeleccionadasTubester, "versión");
+        renderizarVersionesTubester();
+        renderizarDecadasSeleccionadasTubester();
         renderizarEtiquetasFiltroTubester(generosTubester, generosSeleccionadosTubester, "género");
         versionesSeleccionadasTubester.dataset.modo = versionesTubester.size ? "versiones seleccionadas" : "todas las versiones";
         generosSeleccionadosTubester.dataset.modo = generosTubester.size ? "géneros seleccionados" : "todos los géneros";
+    }
+
+    /**
+     * Renderiza controles de porcentaje para versiones y décadas.
+     */
+    function renderizarVersionesTubester() {
+        renderizarControlesMuestraTubester(versionesTubester, versionesSeleccionadasTubester, "version");
+    }
+
+    function renderizarDecadasSeleccionadasTubester() {
+        renderizarControlesMuestraTubester(muestrasDecadasTubester, decadasSeleccionadasTubester, "decada");
+    }
+
+    function renderizarControlesMuestraTubester(selecciones, contenedor, tipo) {
+        const esVersion = tipo === "version";
+        const etiquetaTipo = esVersion ? "versión" : "década";
+        contenedor.replaceChildren();
+        selecciones.forEach((seleccion, nombreMuestra) => {
+            const fila = document.createElement("div");
+            fila.className = `fila-${tipo}-tubester`;
+            fila.dataset.tipoMuestra = tipo;
+            fila.dataset.nombreMuestra = nombreMuestra;
+
+            const nombre = document.createElement("span");
+            nombre.className = "nombre-muestra-tubester";
+            nombre.textContent = nombreMuestra;
+
+            const porcentaje = document.createElement("input");
+            porcentaje.type = "range";
+            porcentaje.className = `control-porcentaje-${tipo}-tubester`;
+            porcentaje.min = "0";
+            porcentaje.max = "100";
+            porcentaje.step = "1";
+            porcentaje.value = String(seleccion.porcentaje);
+            porcentaje.dataset.tipoMuestra = tipo;
+            porcentaje.dataset.nombreMuestra = nombreMuestra;
+            porcentaje.setAttribute("aria-label", `Porcentaje de canciones de la ${etiquetaTipo} ${nombreMuestra}`);
+
+            const valorPorcentaje = document.createElement("output");
+            valorPorcentaje.className = "valor-porcentaje-version-tubester";
+            valorPorcentaje.dataset.porcentaje = "";
+            valorPorcentaje.textContent = `${seleccion.porcentaje}%`;
+
+            const acciones = document.createElement("div");
+            acciones.className = "acciones-version-tubester";
+
+            const sortear = document.createElement("button");
+            sortear.type = "button";
+            sortear.className = "boton-sortear-version-tubester";
+            sortear.dataset.accion = "sortear";
+            sortear.textContent = "🎲";
+            sortear.title = `Sortear un nuevo pack de la ${etiquetaTipo} ${nombreMuestra}`;
+            sortear.setAttribute("aria-label", sortear.title);
+            sortear.disabled = seleccion.porcentaje === 0 || seleccion.porcentaje === 100;
+
+            acciones.appendChild(sortear);
+            if (esVersion) {
+                const quitar = document.createElement("button");
+                quitar.type = "button";
+                quitar.className = "quitar-filtro-tubester";
+                quitar.dataset.accion = "quitar";
+                quitar.textContent = "×";
+                quitar.setAttribute("aria-label", `Quitar versión: ${nombreMuestra}`);
+                acciones.appendChild(quitar);
+            }
+            fila.append(nombre, porcentaje, valorPorcentaje, acciones);
+            contenedor.appendChild(fila);
+        });
+    }
+
+    function manejarCambioPorcentajeMuestraTubester(evento) {
+        const control = evento.target.closest('input[type="range"][data-tipo-muestra]');
+        if (!control) return;
+
+        const { tipoMuestra, nombreMuestra } = control.dataset;
+        const seleccion = tipoMuestra === "version"
+            ? versionesTubester.get(nombreMuestra)
+            : muestrasDecadasTubester.get(nombreMuestra);
+        if (!seleccion) return;
+
+        seleccion.porcentaje = Number(control.value);
+        const fila = control.closest(".fila-version-tubester, .fila-decada-tubester");
+        fila.querySelector("[data-porcentaje]").textContent = `${seleccion.porcentaje}%`;
+        fila.querySelector('[data-accion="sortear"]').disabled =
+            seleccion.porcentaje === 0 || seleccion.porcentaje === 100;
+
+        if (tipoMuestra === "version") {
+            actualizarMuestraVersionTubester(nombreMuestra);
+        } else {
+            actualizarMuestraDecadaTubester(nombreMuestra);
+            actualizarMuestrasVersionesTubester();
+        }
+        actualizarDisponibilidadTubester();
+    }
+
+    function manejarAccionMuestraTubester(evento) {
+        const boton = evento.target.closest("button[data-accion]");
+        if (!boton) return;
+
+        const fila = boton.closest("[data-tipo-muestra]");
+        const { tipoMuestra, nombreMuestra } = fila.dataset;
+        if (boton.dataset.accion === "quitar" && tipoMuestra === "version") {
+            versionesTubester.delete(nombreMuestra);
+            mensajeSorteoVersionTubester.textContent = "";
+            renderizarFiltrosTubester();
+        } else if (boton.dataset.accion === "sortear") {
+            if (tipoMuestra === "version") {
+                actualizarMuestraVersionTubester(nombreMuestra);
+                mensajeSorteoVersionTubester.textContent =
+                    `¡Listo! Se actualizó el pack aleatorio de la versión ${nombreMuestra}.`;
+            } else {
+                actualizarMuestraDecadaTubester(nombreMuestra);
+                actualizarMuestrasVersionesTubester();
+                const etiqueta = decadasCatalogo.find(periodo => periodo.clave === nombreMuestra)?.etiqueta || nombreMuestra;
+                mensajeSorteoDecadaTubester.textContent =
+                    `¡Listo! Se actualizó el pack aleatorio de la década ${etiqueta}.`;
+            }
+        } else {
+            return;
+        }
+        actualizarDisponibilidadTubester();
     }
 
     /**
@@ -1552,8 +2159,48 @@ document.addEventListener("DOMContentLoaded", () => {
      */
     function actualizarDisponibilidadTubester() {
         const total = obtenerCancionesElegiblesTubester().length;
-        contadorCancionesTubester.textContent = `${total} ${total === 1 ? "canción disponible" : "canciones disponibles"}`;
-        btnIniciarTubester.disabled = total === 0;
+        const rondasActivadas = btnRondasTubester.getAttribute("aria-pressed") === "true";
+        const cantidadRondas = Number(cantidadRondasTubester.value);
+        const jugadores = Number(cantidadJugadores.value);
+        const cancionesRequeridas = cantidadRondas * jugadores;
+        const minimoRecomendado = jugadores * CANCIONES_MINIMAS_POR_JUGADOR_TUBESTER;
+        const numeroCanciones = document.createElement("span");
+        numeroCanciones.className = "numero-disponibles-tubester";
+        numeroCanciones.textContent = String(total);
+
+        const recomendacion = document.createElement("span");
+        recomendacion.className = "minimo-recomendado-tubester";
+        if (rondasActivadas) {
+            const haySuficientesParaRondas = total >= cancionesRequeridas;
+            numeroCanciones.dataset.nivel = haySuficientesParaRondas ? "abundante" : "insuficiente";
+            recomendacion.dataset.nivel = haySuficientesParaRondas ? "suficiente" : "insuficiente";
+            recomendacion.textContent = haySuficientesParaRondas
+                ? `Requisito cumplido: ${cantidadRondas} rondas × ${jugadores} jugadores = ${cancionesRequeridas} canciones.`
+                : `Mínimo para ${cantidadRondas} rondas × ${jugadores} jugadores: ${cancionesRequeridas} canciones. Ajusta los filtros o porcentajes.`;
+        } else {
+            if (total < minimoRecomendado) {
+                numeroCanciones.dataset.nivel = "insuficiente";
+            } else if (total < minimoRecomendado * 2) {
+                numeroCanciones.dataset.nivel = "recomendado";
+            } else if (total < minimoRecomendado * 3) {
+                const progresoVerde = (total - minimoRecomendado * 2) / minimoRecomendado;
+                const rojo = Math.round(255 + (102 - 255) * progresoVerde);
+                const verde = Math.round(200 + (187 - 200) * progresoVerde);
+                const azul = Math.round(87 + (106 - 87) * progresoVerde);
+                numeroCanciones.dataset.nivel = "transicion";
+                numeroCanciones.style.setProperty("--color-disponibilidad", `rgb(${rojo}, ${verde}, ${azul})`);
+            } else {
+                numeroCanciones.dataset.nivel = "abundante";
+            }
+            recomendacion.textContent =
+                `Mínimo sugerido: ${minimoRecomendado} canciones (${jugadores} × ${CANCIONES_MINIMAS_POR_JUGADOR_TUBESTER} por jugador).`;
+        }
+        contadorCancionesTubester.replaceChildren(
+            numeroCanciones,
+            document.createTextNode(` ${total === 1 ? "canción disponible" : "canciones disponibles"}`),
+            recomendacion
+        );
+        btnIniciarTubester.disabled = total === 0 || (rondasActivadas && total < cancionesRequeridas);
     }
 
     /**
@@ -2297,23 +2944,84 @@ document.addEventListener("DOMContentLoaded", () => {
         btnRondasTubester.setAttribute("aria-pressed", String(activadas));
         btnRondasTubester.textContent = activadas ? "Sí" : "No";
         controlCantidadRondas.classList.toggle("oculto", !activadas);
+        actualizarDisponibilidadTubester();
     });
     cantidadRondasTubester.addEventListener("input", () => {
         valorCantidadRondas.textContent = cantidadRondasTubester.value;
+        actualizarDisponibilidadTubester();
     });
-    btnAgregarVersionTubester.addEventListener("click", () => {
+    selectorVersionTubester.addEventListener("change", () => {
         const version = selectorVersionTubester.value;
-        if (!version) return;
-        versionesTubester.add(version);
+        if (!version) {
+            versionesTubester.clear();
+            mensajeSorteoVersionTubester.textContent = "";
+            renderizarFiltrosTubester();
+            actualizarDisponibilidadTubester();
+            return;
+        }
+        if (!versionesTubester.has(version)) {
+            versionesTubester.set(version, {
+                porcentaje: 100,
+                cancionesSeleccionadas: new Set()
+            });
+            actualizarMuestraVersionTubester(version);
+        }
         selectorVersionTubester.value = "";
         renderizarFiltrosTubester();
         actualizarDisponibilidadTubester();
     });
-    btnAgregarGeneroTubester.addEventListener("click", () => {
+    versionesSeleccionadasTubester.addEventListener("input", manejarCambioPorcentajeMuestraTubester);
+    versionesSeleccionadasTubester.addEventListener("click", manejarAccionMuestraTubester);
+    decadasSeleccionadasTubester.addEventListener("input", manejarCambioPorcentajeMuestraTubester);
+    decadasSeleccionadasTubester.addEventListener("click", manejarAccionMuestraTubester);
+    selectorGeneroTubester.addEventListener("change", () => {
         const genero = selectorGeneroTubester.value;
-        if (!genero) return;
+        if (!genero) {
+            generosTubester.clear();
+            actualizarMuestrasDependientesTubester();
+            renderizarFiltrosTubester();
+            actualizarDisponibilidadTubester();
+            return;
+        }
         generosTubester.add(genero);
         selectorGeneroTubester.value = "";
+        actualizarMuestrasDependientesTubester();
+        renderizarFiltrosTubester();
+        actualizarDisponibilidadTubester();
+    });
+    opcionesDecadasTubester.addEventListener("change", evento => {
+        const casilla = evento.target.closest("input[data-decada]");
+        if (!casilla) return;
+
+        if (casilla.dataset.decada === "todas") {
+            decadasTubesterSeleccionadas.clear();
+            muestrasDecadasTubester.clear();
+            mensajeSorteoDecadaTubester.textContent = "";
+        } else if (casilla.checked) {
+            decadasTubesterSeleccionadas.add(casilla.dataset.decada);
+            muestrasDecadasTubester.set(casilla.dataset.decada, {
+                porcentaje: 100,
+                cancionesSeleccionadas: new Set()
+            });
+            actualizarMuestraDecadaTubester(casilla.dataset.decada);
+        } else {
+            decadasTubesterSeleccionadas.delete(casilla.dataset.decada);
+            muestrasDecadasTubester.delete(casilla.dataset.decada);
+            mensajeSorteoDecadaTubester.textContent = "";
+        }
+
+        actualizarMuestrasVersionesTubester();
+        renderizarOpcionesDecadasTubester();
+        renderizarFiltrosTubester();
+        actualizarDisponibilidadTubester();
+        opcionesDecadasTubester.querySelector(`[data-decada="${casilla.dataset.decada}"]`)?.focus();
+    });
+    btnLimpiarDecadasTubester.addEventListener("click", () => {
+        decadasTubesterSeleccionadas.clear();
+        muestrasDecadasTubester.clear();
+        mensajeSorteoDecadaTubester.textContent = "";
+        actualizarMuestrasVersionesTubester();
+        renderizarOpcionesDecadasTubester();
         renderizarFiltrosTubester();
         actualizarDisponibilidadTubester();
     });
@@ -2434,15 +3142,41 @@ document.addEventListener("DOMContentLoaded", () => {
     document.querySelectorAll('input[name="dificultad-partida"]').forEach(opcion => {
         opcion.addEventListener("change", () => {
             dificultadPartida = opcion.value;
-            const individual = dificultadPartida === "individual";
-            configuracionDuracionCompartida.classList.toggle("oculto", individual);
-            configuracionDuracionIndividual.classList.toggle("oculto", !individual);
-            if (individual) renderizarDificultadesJugadores();
+            actualizarConfiguracionJugadores();
         });
     });
+    document.querySelectorAll('input[name="orden-turno"]').forEach(opcion => {
+        opcion.addEventListener("change", actualizarConfiguracionJugadores);
+    });
     cantidadJugadores.addEventListener("input", () => {
-        valorCantidadJugadores.textContent = cantidadJugadores.value;
-        renderizarDificultadesJugadores();
+        actualizarConfiguracionJugadores();
+    });
+    btnJugadorInicialAleatorio.addEventListener("click", () => {
+        const cantidad = Number(cantidadJugadores.value);
+        selectorJugadorInicial.value = String(Math.floor(Math.random() * cantidad));
+        btnJugadorInicialAleatorio.setAttribute("aria-pressed", "true");
+    });
+    selectorJugadorInicial.addEventListener("change", () => {
+        btnJugadorInicialAleatorio.setAttribute("aria-pressed", "false");
+    });
+    listaJugadoresConfiguracion.addEventListener("click", evento => {
+        const boton = evento.target.closest("button[data-jugador-indice]");
+        if (boton) abrirEditorJugador(Number(boton.dataset.jugadorIndice), boton);
+    });
+    opcionesDuracionJugadores.addEventListener("click", evento => {
+        const boton = evento.target.closest("button[data-jugador-indice]");
+        if (boton) abrirEditorJugador(Number(boton.dataset.jugadorIndice), boton);
+    });
+    document.querySelectorAll('input[name="estilo-color-jugador"]').forEach(opcion => {
+        opcion.addEventListener("change", actualizarCamposColorJugador);
+    });
+    btnColoresAleatoriosJugador.addEventListener("click", elegirColoresAleatoriosJugador);
+    formEditorJugador.addEventListener("submit", guardarPerfilJugador);
+    inputNombreJugador.addEventListener("input", () => inputNombreJugador.setCustomValidity(""));
+    btnCerrarEditorJugador.addEventListener("click", cerrarEditorJugador);
+    btnCancelarEditorJugador.addEventListener("click", cerrarEditorJugador);
+    modalEditorJugador.addEventListener("click", evento => {
+        if (evento.target === modalEditorJugador) cerrarEditorJugador();
     });
     document.querySelectorAll('input[name="duracion"]').forEach((opcion) => {
         opcion.addEventListener("change", () => {
@@ -2462,7 +3196,7 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     });
     btnPartidaClasica.addEventListener("click", () => {
-        jugadorActual = 0;
+        iniciarTurnosPartida();
         iniciarScanner();
     });
     btnCerrarScanner.addEventListener("click", detenerScanner);
@@ -2532,12 +3266,14 @@ document.addEventListener("DOMContentLoaded", () => {
             if (!modalRegistro.classList.contains("oculto")) cerrarModalRegistro();
             if (!modalReproductorCatalogo.classList.contains("oculto")) cerrarReproductorCatalogo();
             if (!modalMapaMundial.classList.contains("oculto")) cerrarMapaMundial();
+            if (!modalEditorJugador.classList.contains("oculto")) cerrarEditorJugador();
         }
     });
 
     // =========================================================================
     // 11. ARRANQUE DE SERVICIOS Y PWA
     // =========================================================================
+    actualizarConfiguracionJugadores();
     cargarBaseDeDatos();
     cargarYouTubeIframeAPI();
 

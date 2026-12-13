@@ -19,7 +19,7 @@
     <div class="contenedor-principal">
         <!-- Pantalla de Inicio / Menú Principal -->
         <header>
-            <h1><span class="brand-tube">Tube</span><span class="brand-ster">sTer</span><span class="brand-version"><span>ver.</span>1.2.1</span></h1>
+            <h1><span class="brand-tube">Tube</span><span class="brand-ster">sTer</span><span class="brand-version"><span>ver.</span>1.2.2</span></h1>
             <p>La fiesta sin límites</p>
         </header>
 
@@ -143,6 +143,39 @@
             <button id="btn-volver-menu" class="btn-enlace">← Volver al menú</button>
             <h2 id="titulo-configuracion">Configurar partida</h2>
 
+            <section class="configuracion-jugadores" aria-labelledby="etiqueta-numero-jugadores">
+                <div class="control-cantidad-jugadores">
+                    <label id="etiqueta-numero-jugadores" for="cantidad-jugadores">Número de jugadores: <strong id="valor-cantidad-jugadores">1</strong></label>
+                    <input id="cantidad-jugadores" type="range" min="1" max="10" step="1" value="1">
+                </div>
+                <div id="opciones-configuracion-jugadores" class="opciones-configuracion-jugadores oculto">
+                    <fieldset class="grupo-opciones">
+                        <legend>Jugador inicial</legend>
+                        <div class="control-jugador-inicial">
+                            <label class="sr-only" for="selector-jugador-inicial">Elegir jugador inicial</label>
+                            <select id="selector-jugador-inicial" class="input-select"></select>
+                            <button id="btn-jugador-inicial-aleatorio" class="btn-secundario btn-aleatorio-jugador" type="button" aria-pressed="false">🎲 Aleatorio</button>
+                        </div>
+                    </fieldset>
+                    <fieldset class="grupo-opciones">
+                        <legend>Orden de turno</legend>
+                        <div class="opciones-segmentadas">
+                            <label class="opcion-segmentada">
+                                <input type="radio" name="orden-turno" value="secuencial" checked>
+                                <span>Secuencial</span>
+                            </label>
+                            <label class="opcion-segmentada">
+                                <input type="radio" name="orden-turno" value="aleatorio">
+                                <span>Aleatorio</span>
+                            </label>
+                        </div>
+                        <p id="ayuda-orden-turno" class="ayuda-numero-jugadores" aria-live="polite">En modo secuencial se sigue el orden de los jugadores desde quien inicia y se vuelve al primero al completar la ronda.</p>
+                    </fieldset>
+                </div>
+                <div id="lista-jugadores-configuracion" class="lista-jugadores-configuracion" aria-label="Jugadores"></div>
+                <p id="ayuda-numero-jugadores" class="ayuda-numero-jugadores">Con un jugador, la duración se configura como compartida.</p>
+            </section>
+
             <fieldset class="grupo-opciones">
                 <legend>Dificultad</legend>
                 <div class="opciones-segmentadas opciones-dificultad">
@@ -181,11 +214,7 @@
                 </fieldset>
             </div>
 
-            <section id="configuracion-duracion-individual" class="configuracion-duracion-individual oculto" aria-labelledby="etiqueta-cantidad-jugadores">
-                <div class="control-cantidad-jugadores">
-                    <label id="etiqueta-cantidad-jugadores" for="cantidad-jugadores"># de jugadores: <strong id="valor-cantidad-jugadores">2</strong></label>
-                    <input id="cantidad-jugadores" type="range" min="2" max="10" step="1" value="2">
-                </div>
+            <section id="configuracion-duracion-individual" class="configuracion-duracion-individual oculto" aria-label="Duración individual por jugador">
                 <div id="opciones-duracion-jugadores" class="opciones-duracion-jugadores"></div>
             </section>
 
@@ -217,6 +246,52 @@
             <button id="btn-partida-tubester" class="btn-secundario btn-tubester">✨ Partida Tubester</button>
         </section>
 
+        <div id="modal-editor-jugador" class="modal oculto" role="dialog" aria-modal="true" aria-labelledby="titulo-editor-jugador">
+            <form id="form-editor-jugador" class="modal-contenido modal-editor-jugador">
+                <div class="modal-header">
+                    <h2 id="titulo-editor-jugador">Editar jugador</h2>
+                    <button id="btn-cerrar-editor-jugador" class="btn-icono" type="button" aria-label="Cerrar">&times;</button>
+                </div>
+                <label class="campo-editor-jugador" for="input-nombre-jugador">
+                    Nombre
+                    <input id="input-nombre-jugador" class="input-select" type="text" maxlength="24" autocomplete="off" required>
+                </label>
+                <fieldset class="grupo-opciones">
+                    <legend>Estilo del nombre</legend>
+                    <div class="opciones-segmentadas">
+                        <label class="opcion-segmentada">
+                            <input type="radio" name="estilo-color-jugador" value="fijo" checked>
+                            <span>Fijo</span>
+                        </label>
+                        <label class="opcion-segmentada">
+                            <input type="radio" name="estilo-color-jugador" value="degradado">
+                            <span>Degradado</span>
+                        </label>
+                    </div>
+                </fieldset>
+                <div id="campo-color-fijo-jugador" class="campo-color-jugador">
+                    <label for="color-fijo-jugador">Color del nombre</label>
+                    <input id="color-fijo-jugador" type="color" value="#4ade80">
+                </div>
+                <div id="campos-colores-degradado-jugador" class="campos-colores-degradado-jugador oculto">
+                    <label class="campo-color-jugador" for="color-inicio-degradado-jugador">
+                        Color inicial
+                        <input id="color-inicio-degradado-jugador" type="color" value="#4ade80">
+                    </label>
+                    <label class="campo-color-jugador" for="color-fin-degradado-jugador">
+                        Color final
+                        <input id="color-fin-degradado-jugador" type="color" value="#60a5fa">
+                    </label>
+                </div>
+                <button id="btn-colores-aleatorios-jugador" class="btn-secundario" type="button">🎲 Colores aleatorios</button>
+                <p id="estado-editor-jugador" class="estado-editor-jugador" aria-live="polite"></p>
+                <div class="acciones-editor-jugador">
+                    <button id="btn-cancelar-editor-jugador" class="btn-secundario" type="button">Cancelar</button>
+                    <button class="btn-principal btn-destacado" type="submit">Guardar</button>
+                </div>
+            </form>
+        </div>
+
         <section id="seccion-configuracion-tubester" class="card-configuracion card-configuracion-tubester oculto" aria-labelledby="titulo-configuracion-tubester">
             <button id="btn-volver-configuracion-tubester" class="btn-enlace">← Volver a configuración</button>
             <h2 id="titulo-configuracion-tubester"><span class="texto-configurar">Configurar</span> <span class="texto-partida">partida</span> <span class="brand-tube">Tube</span><span class="brand-ster">sTer</span></h2>
@@ -226,31 +301,38 @@
                 <button id="btn-rondas-tubester" class="btn-secundario btn-toggle-rondas" type="button" aria-pressed="false">No</button>
             </div>
             <div id="control-cantidad-rondas" class="control-cantidad-rondas oculto">
-                <label for="cantidad-rondas-tubester">Cantidad de rondas: <strong id="valor-cantidad-rondas">10</strong></label>
+                <label for="cantidad-rondas-tubester">Rondas completas: <strong id="valor-cantidad-rondas">10</strong></label>
                 <input id="cantidad-rondas-tubester" type="range" min="1" max="100" value="10">
+                <p class="ayuda-filtros-tubester">Una ronda completa incluye un turno de cada jugador.</p>
             </div>
 
             <div class="grupo-filtros-tubester">
-                <label for="selector-version-tubester">Versiones de cartas</label>
-                <div class="control-agregar-filtro">
-                    <select id="selector-version-tubester" class="input-select">
-                        <option value="">Todas las versiones</option>
-                    </select>
-                    <button id="btn-agregar-version-tubester" class="btn-secundario" type="button">Agregar</button>
-                </div>
-                <p class="ayuda-filtros-tubester">Sin versiones seleccionadas se incluirán todas.</p>
-                <div id="versiones-seleccionadas-tubester" class="filtros-seleccionados" aria-label="Versiones seleccionadas"></div>
+                <label for="selector-version-tubester">Versión de catálogo de canciones</label>
+                <select id="selector-version-tubester" class="input-select">
+                    <option value="">Todas las versiones</option>
+                </select>
+                <p class="ayuda-filtros-tubester">Cada versión se agrega de inmediato; su porcentaje se aplica después de las muestras por década. «Todas las versiones» restablece el filtro.</p>
+                <div id="versiones-seleccionadas-tubester" class="filtros-seleccionados lista-versiones-tubester" aria-label="Versiones seleccionadas"></div>
+                <p id="mensaje-sorteo-version-tubester" class="mensaje-sorteo-version-tubester" role="status" aria-live="polite"></p>
             </div>
+
+            <details id="filtro-decadas-tubester" class="filtro-decadas">
+                <summary>Filtrar por décadas</summary>
+                <div class="opciones-filtro-decadas">
+                    <div id="opciones-decadas-tubester" class="lista-opciones-decadas"></div>
+                    <div id="decadas-seleccionadas-tubester" class="filtros-seleccionados lista-versiones-tubester" aria-label="Porcentajes seleccionados por década"></div>
+                    <p class="ayuda-filtros-tubester">El porcentaje de cada década se aplica después del género y antes del porcentaje de versión.</p>
+                    <p id="mensaje-sorteo-decada-tubester" class="mensaje-sorteo-decada-tubester" role="status" aria-live="polite"></p>
+                    <button id="btn-limpiar-decadas-tubester" class="btn-enlace" type="button">Limpiar décadas</button>
+                </div>
+            </details>
 
             <div class="grupo-filtros-tubester">
                 <label for="selector-genero-tubester">Géneros</label>
-                <div class="control-agregar-filtro">
-                    <select id="selector-genero-tubester" class="input-select">
-                        <option value="">Todos los géneros</option>
-                    </select>
-                    <button id="btn-agregar-genero-tubester" class="btn-secundario" type="button">Agregar</button>
-                </div>
-                <p class="ayuda-filtros-tubester">Sin géneros seleccionados se incluirán todos.</p>
+                <select id="selector-genero-tubester" class="input-select">
+                    <option value="">Todos los géneros</option>
+                </select>
+                <p class="ayuda-filtros-tubester">Cada género se agrega de inmediato; selecciona «Todos los géneros» para restablecer.</p>
                 <div id="generos-seleccionados-tubester" class="filtros-seleccionados" aria-label="Géneros seleccionados"></div>
             </div>
 
