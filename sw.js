@@ -1,5 +1,5 @@
 // Service Worker para TubesTer (PWA)
-const CACHE_NAME = 'tubester-v53';
+const CACHE_NAME = 'tubester-v61';
 
 const ARCHIVOS_CACHE = [
   './',
@@ -16,12 +16,22 @@ const ARCHIVOS_CACHE = [
 
 // Instalación: precarga inmediata de los archivos básicos
 self.addEventListener('install', (evento) => {
-  evento.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => {
-      console.log('[PWA] Precargando archivos en caché.');
-      return cache.addAll(ARCHIVOS_CACHE);
-    })
-  );
+  evento.waitUntil((async () => {
+    const cache = await caches.open(CACHE_NAME);
+    console.log('[PWA] Precargando archivos en caché.');
+    await cache.addAll(ARCHIVOS_CACHE);
+    const respuestaPaises = await fetch('./country.json');
+    if (!respuestaPaises.ok) {
+      throw new Error(`No se pudo cargar country.json: HTTP ${respuestaPaises.status}.`);
+    }
+    const catalogoPaises = await respuestaPaises.clone().json();
+    await cache.put('./country.json', respuestaPaises);
+    const banderasIso = catalogoPaises
+      .filter((pais) => pais.iso === true && pais.flag_4x3)
+      .map((pais) => `./${pais.flag_4x3}`);
+    await cache.addAll(banderasIso);
+    console.log(`[PWA] Banderas ISO precargadas: ${banderasIso.length}.`);
+  })());
   self.skipWaiting();
 });
 

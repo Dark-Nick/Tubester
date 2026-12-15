@@ -19,7 +19,7 @@
     <div class="contenedor-principal">
         <!-- Pantalla de Inicio / Menú Principal -->
         <header>
-            <h1><span class="brand-tube">Tube</span><span class="brand-ster">sTer</span><span class="brand-version"><span>ver.</span>1.2.2</span></h1>
+            <h1><span class="brand-tube">Tube</span><span class="brand-ster">sTer</span><span class="brand-version"><span>ver.</span>1.3.0</span></h1>
             <p>La fiesta sin límites</p>
         </header>
 
@@ -337,7 +337,52 @@
             </div>
 
             <p id="contador-canciones-tubester" class="contador-lista-canciones" aria-live="polite">0 canciones disponibles</p>
-            <button id="btn-iniciar-tubester" class="btn-principal btn-destacado" type="button" disabled>🎲 Iniciar partida</button>
+            <button id="btn-iniciar-tubester" class="btn-principal btn-destacado" type="button" disabled>🎴 Modo Clásico</button>
+            <button id="btn-modo-banderas-tubester" class="btn-secundario btn-tubester" type="button">🚩 Modo Banderas</button>
+            <button id="btn-modo-mapa-mundi-tubester" class="btn-secundario btn-tubester" type="button">🌎 Modo Mapa Mundi</button>
+        </section>
+
+        <section id="seccion-configuracion-mapa" class="card-configuracion card-configuracion-mapa oculto" aria-labelledby="titulo-configuracion-mapa">
+            <button id="btn-volver-configuracion-mapa" class="btn-enlace" type="button">← Volver a configuración Tubester</button>
+            <h2 id="titulo-configuracion-mapa" class="titulo-configuracion-banderas">Configurar Modo Mapamundi</h2>
+            <fieldset class="grupo-opciones">
+                <legend>¿Dónde quieren jugar?</legend>
+                <div id="opciones-continentes-mapa" class="opciones-continentes-mapa"></div>
+            </fieldset>
+            <p id="contador-canciones-mapa" class="contador-lista-canciones" aria-live="polite"></p>
+            <p id="estado-configuracion-mapa" class="estado-catalogo-banderas oculto" role="status" aria-live="polite"></p>
+            <button id="btn-iniciar-mapa" class="btn-principal btn-destacado" type="button" disabled>🌎 Iniciar partida</button>
+        </section>
+
+        <section id="seccion-configuracion-banderas" class="card-configuracion card-configuracion-banderas oculto" aria-labelledby="titulo-configuracion-banderas">
+            <button id="btn-volver-configuracion-banderas" class="btn-enlace" type="button">← Volver a configuración Tubester</button>
+            <h2 id="titulo-configuracion-banderas" class="titulo-configuracion-banderas">Configurar Modo Banderas</h2>
+
+            <fieldset class="grupo-opciones">
+                <legend>Dificultad</legend>
+                <div class="opciones-segmentadas">
+                    <label class="opcion-segmentada">
+                        <input type="radio" name="tipo-dificultad-banderas" value="compartida" checked>
+                        <span>Compartida</span>
+                    </label>
+                    <label class="opcion-segmentada">
+                        <input type="radio" name="tipo-dificultad-banderas" value="individual">
+                        <span>Individual</span>
+                    </label>
+                </div>
+            </fieldset>
+
+            <fieldset id="dificultad-compartida-banderas" class="grupo-opciones">
+                <legend>Cantidad de banderas</legend>
+                <div id="opciones-dificultad-compartida-banderas" class="opciones-duracion opciones-duracion-banderas"></div>
+            </fieldset>
+
+            <div id="dificultad-individual-banderas" class="configuracion-dificultad-banderas oculto" aria-label="Dificultad de banderas por jugador"></div>
+            <p class="ayuda-filtros-tubester">Normal: 4 banderas · Conocedor: 6 · Experto: 10 · Caos: 15.</p>
+            <p class="ayuda-filtros-tubester">En dificultad individual, elige un nivel por jugador con los botones de cada fila.</p>
+            <button id="btn-iniciar-banderas" class="btn-principal btn-destacado" type="button" disabled>🚩 Iniciar partida</button>
+            <p id="estado-catalogo-banderas" class="estado-catalogo-banderas oculto" role="status" aria-live="polite"></p>
+            <p class="ayuda-filtros-tubester">Elige una bandera antes de revelar la canción. Se acepta cualquiera de sus países; cada acierto suma un punto, sin restar por error. La respuesta se comprueba al revelar o al agotarse el tiempo.</p>
         </section>
 
         <!-- Pantalla del Juego: Modo Ciego y Pantalla de Revelación (Fases 3 y 4) -->
@@ -349,8 +394,35 @@
                 <span id="indicador-marca" class="badge-id-carta badge-marca oculto">
                     <span class="brand-tube">Tube</span><span class="brand-ster">sTer</span>
                 </span>
+                <span id="indicador-ronda-banderas" class="indicador-ronda-banderas oculto" aria-live="polite"></span>
             </div>
             <p id="indicador-jugador" class="indicador-jugador oculto" aria-live="polite"></p>
+
+            <div id="interfaz-mapa-juego" class="interfaz-mapa-juego oculto">
+                <svg id="mapa-mundial-juego" class="mapa-mundial-juego" viewBox="0 0 960 480"
+                    preserveAspectRatio="none" role="group" aria-label="Mapamundi interactivo: selecciona un país">
+                    <g id="copias-paises-mapa-juego"></g>
+                    <g id="copias-marcadores-mapa-juego"></g>
+                </svg>
+                <div class="mapa-cabecera-juego">
+                    <span id="jugador-mapa-juego" class="jugador-mapa-juego"></span>
+                    <span id="indicador-ronda-mapa" class="indicador-ronda-mapa oculto" aria-live="polite"></span>
+                    <button id="btn-pausa-mapa" class="btn-ayuda-mapa-juego" type="button" aria-label="Pausar partida" title="Pausar">?</button>
+                </div>
+                <div class="controles-zoom-mapa" aria-label="Controles de zoom">
+                    <button id="btn-zoom-mapa-mas" type="button" aria-label="Acercar mapa" title="Acercar">+</button>
+                    <button id="btn-zoom-mapa-menos" type="button" aria-label="Alejar mapa" title="Alejar">−</button>
+                </div>
+                <div id="resultado-mapa" class="resultado-mapa oculto" aria-live="polite">
+                    <p id="feedback-mapa" class="feedback-mapa"></p>
+                    <p id="cancion-revelada-mapa" class="cancion-revelada-mapa"></p>
+                    <button id="btn-siguiente-mapa" class="btn-siguiente-mapa" type="button">Siguiente turno</button>
+                </div>
+                <button id="btn-confirmar-mapa" class="btn-confirmar-mapa oculto" type="button" disabled>Confirmar país</button>
+                <div class="barra-tiempo-mapa" aria-hidden="true">
+                    <div id="barra-tiempo-mapa-relleno"></div>
+                </div>
+            </div>
 
             <!-- Contenedor del Reproductor de Video -->
             <div class="contenedor-video-ciego">
@@ -392,10 +464,12 @@
 
                 <p id="estado-reproduccion" class="estado-reproduccion">Sintonizando canción...</p>
 
+                <div id="opciones-banderas-partida" class="opciones-banderas-partida oculto" role="group" aria-label="Opciones de banderas para esta canción"></div>
+
                 <!-- Controles del Modo Ciego -->
                 <div class="controles-modo-ciego">
-                    <button id="btn-play-pause" class="btn-secundario">⏸️ Pausar</button>
                     <button id="btn-revelar" class="btn-principal btn-destacado">🎉 Revelar canción</button>
+                    <button id="btn-play-pause" class="btn-secundario">⏸️ Pausar</button>
                 </div>
                 
                 <button id="btn-cancelar-juego" class="btn-enlace btn-finalizar">
@@ -407,9 +481,13 @@
             <div id="bloque-revelacion" class="bloque-fase oculto">
                 <!-- Gran Año de Lanzamiento -->
                 <div class="caja-gran-ano">
-                    <span class="subtitulo-ano">AÑO DE LANZAMIENTO</span>
-                    <div id="revelacion-ano" class="gran-ano">----</div>
+                    <div class="resumen-ano-revelado">
+                        <span class="subtitulo-ano">AÑO DE LANZAMIENTO</span>
+                        <div id="revelacion-ano" class="gran-ano">----</div>
+                    </div>
+                    <div id="banderas-revelacion-cancion" class="banderas-revelacion-cancion oculto" aria-label="País o países de la canción"></div>
                 </div>
+                <p id="resultado-respuesta-banderas" class="resultado-respuesta-banderas oculto" aria-live="polite"></p>
 
                 <!-- Tarjeta Visual Ampliada con Metadata de la Canción -->
                 <div class="ficha-revelacion">
@@ -454,6 +532,33 @@
                 </button>
             </div>
         </section>
+
+        <div id="modal-inicio-turno-banderas" class="modal oculto" role="dialog" aria-modal="true" aria-labelledby="titulo-inicio-turno-banderas">
+            <div class="modal-contenido modal-inicio-banderas">
+                <p class="etiqueta-inicio-banderas">🚩 MODO BANDERAS</p>
+                <h2 id="titulo-inicio-turno-banderas">Turno de <span id="jugador-inicio-banderas" class="nombre-jugador-inicio-banderas"></span></h2>
+                <p id="detalle-ronda-banderas" class="detalle-ronda-banderas"></p>
+                <button id="btn-comenzar-turno-banderas" class="btn-principal btn-destacado" type="button">▶️ Iniciar</button>
+            </div>
+        </div>
+
+        <div id="modal-resultados-banderas" class="modal oculto" role="dialog" aria-modal="true" aria-labelledby="titulo-resultados-banderas">
+            <div class="modal-contenido modal-resultados-banderas">
+                <p class="etiqueta-inicio-banderas">🏁 PARTIDA FINALIZADA</p>
+                <h2 id="titulo-resultados-banderas">Resultados de Modo Banderas</h2>
+                <p id="resumen-resultados-banderas" class="resumen-resultados-banderas"></p>
+                <ol id="lista-resultados-banderas" class="lista-resultados-banderas"></ol>
+                <button id="btn-cerrar-resultados-banderas" class="btn-principal btn-destacado" type="button">Volver al menú</button>
+            </div>
+        </div>
+
+        <div id="modal-pausa-mapa" class="modal oculto" role="dialog" aria-modal="true" aria-labelledby="titulo-pausa-mapa">
+            <div class="modal-contenido modal-pausa-mapa">
+                <h2 id="titulo-pausa-mapa">Juego en pausa</h2>
+                <button id="btn-continuar-mapa" class="btn-principal btn-destacado" type="button">▶️ Continuar</button>
+                <button id="btn-terminar-mapa" class="btn-secundario" type="button">Terminar partida</button>
+            </div>
+        </div>
 
         <!-- Panel para cartas no registradas; el ID visible se limita a sus últimos cinco caracteres. -->
         <section id="seccion-resultado" class="card-resultado oculto">

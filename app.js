@@ -3,7 +3,7 @@
  * TubesTer - Script Principal (app.js)
  * ============================================================================
  * 
- * VERSIÓN 1.2.2
+ * VERSIÓN 1.3.0
  * - Modo Ciego (Fase 3): Reproducción anti-spoilers con inicio aleatorio 15%-80%.
  * - Pantalla de Revelación (Fase 4): Video visible, Gran Año y Controles Duales.
  * - Despliegue PWA (Fase 5): Service Worker con Network-First y aceleración móvil.
@@ -72,6 +72,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const seccionMenu = document.getElementById("seccion-menu");
     const seccionConfiguracion = document.getElementById("seccion-configuracion");
     const seccionConfiguracionTubester = document.getElementById("seccion-configuracion-tubester");
+    const seccionConfiguracionBanderas = document.getElementById("seccion-configuracion-banderas");
     const seccionListaCanciones = document.getElementById("seccion-lista-canciones");
     const btnNuevaPartida = document.getElementById("btn-nueva-partida");
     const btnVolverMenu = document.getElementById("btn-volver-menu");
@@ -79,6 +80,27 @@ document.addEventListener("DOMContentLoaded", () => {
     const btnVolverListaMenu = document.getElementById("btn-volver-lista-menu");
     const btnPartidaClasica = document.getElementById("btn-partida-clasica");
     const btnPartidaTubester = document.getElementById("btn-partida-tubester");
+    const btnModoBanderasTubester = document.getElementById("btn-modo-banderas-tubester");
+    const btnModoMapaMundiTubester = document.getElementById("btn-modo-mapa-mundi-tubester");
+    const seccionConfiguracionMapa = document.getElementById("seccion-configuracion-mapa");
+    const btnVolverConfiguracionMapa = document.getElementById("btn-volver-configuracion-mapa");
+    const opcionesContinentesMapa = document.getElementById("opciones-continentes-mapa");
+    const contadorCancionesMapa = document.getElementById("contador-canciones-mapa");
+    const estadoConfiguracionMapa = document.getElementById("estado-configuracion-mapa");
+    const btnIniciarMapa = document.getElementById("btn-iniciar-mapa");
+    const btnVolverConfiguracionBanderas = document.getElementById("btn-volver-configuracion-banderas");
+    const opcionesDificultadCompartidaBanderas = document.getElementById("opciones-dificultad-compartida-banderas");
+    const dificultadCompartidaBanderas = document.getElementById("dificultad-compartida-banderas");
+    const dificultadIndividualBanderas = document.getElementById("dificultad-individual-banderas");
+    const btnIniciarBanderas = document.getElementById("btn-iniciar-banderas");
+    const indicadorRondaBanderas = document.getElementById("indicador-ronda-banderas");
+    const opcionesBanderasPartida = document.getElementById("opciones-banderas-partida");
+    const modalInicioTurnoBanderas = document.getElementById("modal-inicio-turno-banderas");
+    const tituloInicioTurnoBanderas = document.getElementById("titulo-inicio-turno-banderas");
+    const detalleRondaBanderas = document.getElementById("detalle-ronda-banderas");
+    const jugadorInicioBanderas = document.getElementById("jugador-inicio-banderas");
+    const btnComenzarTurnoBanderas = document.getElementById("btn-comenzar-turno-banderas");
+    const estadoCatalogoBanderas = document.getElementById("estado-catalogo-banderas");
     const opcionesConfiguracionJugadores = document.getElementById("opciones-configuracion-jugadores");
     const listaJugadoresConfiguracion = document.getElementById("lista-jugadores-configuracion");
     const selectorJugadorInicial = document.getElementById("selector-jugador-inicial");
@@ -170,6 +192,12 @@ document.addEventListener("DOMContentLoaded", () => {
     // --- Referencias: Bloque de Revelación (Fase 4) ---
     const bloqueRevelacion = document.getElementById("bloque-revelacion");
     const revelacionAno = document.getElementById("revelacion-ano");
+    const banderasRevelacionCancion = document.getElementById("banderas-revelacion-cancion");
+    const resultadoRespuestaBanderas = document.getElementById("resultado-respuesta-banderas");
+    const modalResultadosBanderas = document.getElementById("modal-resultados-banderas");
+    const resumenResultadosBanderas = document.getElementById("resumen-resultados-banderas");
+    const listaResultadosBanderas = document.getElementById("lista-resultados-banderas");
+    const btnCerrarResultadosBanderas = document.getElementById("btn-cerrar-resultados-banderas");
     const revelacionCancion = document.getElementById("revelacion-cancion");
     const revelacionArtista = document.getElementById("revelacion-artista");
     const revelacionAlbum = document.getElementById("revelacion-album");
@@ -180,6 +208,24 @@ document.addEventListener("DOMContentLoaded", () => {
     const btnToggleVideo = document.getElementById("btn-toggle-video");
     const btnSiguienteCarta = document.getElementById("btn-siguiente-carta");
     const btnTerminarPartida = document.getElementById("btn-terminar-partida");
+    const interfazMapaJuego = document.getElementById("interfaz-mapa-juego");
+    const mapaMundialJuego = document.getElementById("mapa-mundial-juego");
+    const copiasPaisesMapaJuego = document.getElementById("copias-paises-mapa-juego");
+    const copiasMarcadoresMapaJuego = document.getElementById("copias-marcadores-mapa-juego");
+    const jugadorMapaJuego = document.getElementById("jugador-mapa-juego");
+    const indicadorRondaMapa = document.getElementById("indicador-ronda-mapa");
+    const btnPausaMapa = document.getElementById("btn-pausa-mapa");
+    const btnZoomMapaMas = document.getElementById("btn-zoom-mapa-mas");
+    const btnZoomMapaMenos = document.getElementById("btn-zoom-mapa-menos");
+    const btnConfirmarMapa = document.getElementById("btn-confirmar-mapa");
+    const resultadoMapa = document.getElementById("resultado-mapa");
+    const feedbackMapa = document.getElementById("feedback-mapa");
+    const cancionReveladaMapa = document.getElementById("cancion-revelada-mapa");
+    const btnSiguienteMapa = document.getElementById("btn-siguiente-mapa");
+    const barraTiempoMapaRelleno = document.getElementById("barra-tiempo-mapa-relleno");
+    const modalPausaMapa = document.getElementById("modal-pausa-mapa");
+    const btnContinuarMapa = document.getElementById("btn-continuar-mapa");
+    const btnTerminarMapa = document.getElementById("btn-terminar-mapa");
 
     // --- Referencias: Panel de Error ---
     const seccionResultado = document.getElementById("seccion-resultado");
@@ -234,6 +280,42 @@ document.addEventListener("DOMContentLoaded", () => {
         cancionesDisponibles: [],
         cancionesRestantes: []
     };
+    const estadoPartidaBanderas = {
+        activa: false,
+        rondasActivadas: false,
+        cantidadRondas: 0,
+        rondaActual: 0,
+        cancionesDisponibles: [],
+        cancionesRestantes: [],
+        cancionPendiente: null,
+        paisesCorrectos: [],
+        banderaSeleccionada: null,
+        respuestaValidada: false,
+        puntuaciones: Array(10).fill(0)
+    };
+    const estadoPartidaMapa = {
+        activa: false,
+        rondasActivadas: false,
+        cantidadRondas: 0,
+        rondaActual: 0,
+        cancionesDisponibles: [],
+        cancionesRestantes: [],
+        cancionPendiente: null,
+        paisesCorrectos: [],
+        paisSeleccionado: null,
+        respuestaValidada: false,
+        puntuaciones: Array(10).fill(0),
+        reproduciaAlPausar: false
+    };
+    const continentesMapa = new Set();
+    let jugarTodoElMundo = true;
+    let modoMapaActivo = false;
+    let mapaVistaActual = null;
+    let gestoMapa = null;
+    const punterosMapa = new Map();
+    let paisesBanderasDisponibles = null;
+    let paisesBanderasPorCodigo = new Map();
+    let modoBanderasActivo = false;
     const cancionesPorPagina = 10;
     let paginaListaCanciones = 1;
     let mostrarDuplicadosLista = false;
@@ -283,6 +365,96 @@ document.addEventListener("DOMContentLoaded", () => {
         "united states": "USA",
         "united states of america": "USA",
         francia: "FRA",
+        anguila: "AIA",
+        anguilla: "AIA",
+        "antigua and barbuda": "ATG",
+        "antigua y barbuda": "ATG",
+        aruba: "ABW",
+        bahamas: "BHS",
+        "the bahamas": "BHS",
+        bonaire: "BES",
+        "bonaire sint eustatius and saba": "BES",
+        "bonaire san eustaquio y saba": "BES",
+        "saint barthelemy": "BLM",
+        "san bartolome": "BLM",
+        "cayman islands": "CYM",
+        "islas caiman": "CYM",
+        "cocos islands": "CCK",
+        "cocos keeling islands": "CCK",
+        "islas cocos": "CCK",
+        "cook islands": "COK",
+        "islas cook": "COK",
+        "christmas island": "CXR",
+        "isla de navidad": "CXR",
+        curacao: "CUW",
+        curazao: "CUW",
+        dominica: "DMA",
+        "dominican republic": "DOM",
+        "republica dominicana": "DOM",
+        "federated states of micronesia": "FSM",
+        micronesia: "FSM",
+        "polinesia francesa": "PYF",
+        "french polynesia": "PYF",
+        grenada: "GRD",
+        granada: "GRD",
+        guadeloupe: "GLP",
+        guadalupe: "GLP",
+        guam: "GUM",
+        "heard island and mcdonald islands": "HMD",
+        "islas heard y mcdonald": "HMD",
+        kiribati: "KIR",
+        "saint kitts and nevis": "KNA",
+        "st kitts and nevis": "KNA",
+        "san cristobal y nieves": "KNA",
+        "saint lucia": "LCA",
+        "st lucia": "LCA",
+        "santa lucia": "LCA",
+        "saint martin": "MAF",
+        "san martin": "MAF",
+        "marshall islands": "MHL",
+        "islas marshall": "MHL",
+        martinique: "MTQ",
+        martinica: "MTQ",
+        montserrat: "MSR",
+        nauru: "NRU",
+        "new caledonia": "NCL",
+        "nueva caledonia": "NCL",
+        niue: "NIU",
+        "norfolk island": "NFK",
+        "isla norfolk": "NFK",
+        "northern mariana islands": "MNP",
+        "islas marianas del norte": "MNP",
+        palau: "PLW",
+        palaos: "PLW",
+        pitcairn: "PCN",
+        "pitcairn islands": "PCN",
+        "islas pitcairn": "PCN",
+        "samoa americana": "ASM",
+        "american samoa": "ASM",
+        samoa: "WSM",
+        "solomon islands": "SLB",
+        "islas salomon": "SLB",
+        "sint maarten": "SXM",
+        "saint maarten": "SXM",
+        "turks and caicos islands": "TCA",
+        "islas turcas y caicos": "TCA",
+        tokelau: "TKL",
+        tonga: "TON",
+        tuvalu: "TUV",
+        "united states minor outlying islands": "UMI",
+        vanuatu: "VUT",
+        fiji: "FJI",
+        fiyi: "FJI",
+        "wallis and futuna": "WLF",
+        "wallis y futuna": "WLF",
+        "saint vincent and the grenadines": "VCT",
+        "st vincent and the grenadines": "VCT",
+        "san vicente y las granadinas": "VCT",
+        "virgin islands u.s.": "VIR",
+        "u.s. virgin islands": "VIR",
+        "virgin islands us": "VIR",
+        "us virgin islands": "VIR",
+        "islas virgenes de estados unidos": "VIR",
         haiti: "HTI",
         irlanda: "IRL",
         "islas virgenes britanicas": "VGB",
@@ -315,7 +487,83 @@ document.addEventListener("DOMContentLoaded", () => {
         PRI: "Puerto Rico", GBR: "Reino Unido", ZAF: "Sudáfrica", SWE: "Suecia",
         TTO: "Trinidad y Tobago", URY: "Uruguay", VEN: "Venezuela"
     };
+    const etiquetasPaisMapa = {
+        ...etiquetasPaisCatalogo,
+        ABW: "Aruba", AIA: "Anguila", ASM: "Samoa Americana", ATG: "Antigua y Barbuda",
+        BES: "Bonaire, San Eustaquio y Saba", BHS: "Bahamas", BLM: "San Bartolomé",
+        BRB: "Barbados",
+        CCK: "Islas Cocos", COK: "Islas Cook", CUW: "Curazao", CYM: "Islas Caimán",
+        CXR: "Isla de Navidad", DMA: "Dominica", DOM: "República Dominicana",
+        FSM: "Estados Federados de Micronesia",
+        FJI: "Fiyi", GLP: "Guadalupe", GRD: "Granada", GUM: "Guam",
+        HMD: "Islas Heard y McDonald", KIR: "Kiribati", KNA: "San Cristóbal y Nieves",
+        LCA: "Santa Lucía", MAF: "San Martín", MHL: "Islas Marshall",
+        MNP: "Islas Marianas del Norte", MSR: "Montserrat", MTQ: "Martinica",
+        NCL: "Nueva Caledonia", NFK: "Isla Norfolk", NIU: "Niue", NRU: "Nauru",
+        PCN: "Islas Pitcairn", PLW: "Palaos", PNG: "Papúa Nueva Guinea",
+        PRI: "Puerto Rico", PYF: "Polinesia Francesa", SLB: "Islas Salomón",
+        SXM: "Sint Maarten", TCA: "Islas Turcas y Caicos", TKL: "Tokelau",
+        TON: "Tonga", TUV: "Tuvalu", UMI: "Islas menores de Estados Unidos",
+        VCT: "San Vicente y las Granadinas", VUT: "Vanuatu",
+        VIR: "Islas Vírgenes de Estados Unidos", WLF: "Wallis y Futuna", WSM: "Samoa"
+    };
+    const codigosIso2Pais = {
+        DEU: "DE", ARG: "AR", AUS: "AU", BHS: "BS", BRB: "BB", BRA: "BR", CAN: "CA", CHL: "CL",
+        COL: "CO", CUB: "CU", DNK: "DK", ECU: "EC", ESP: "ES", USA: "US", FRA: "FR",
+        DOM: "DO", HTI: "HT", IRL: "IE", VGB: "VG", JAM: "JM", MEX: "MX", NOR: "NO", NZL: "NZ",
+        NLD: "NL", PER: "PE", PRI: "PR", GBR: "GB", ZAF: "ZA", SWE: "SE", TTO: "TT",
+        URY: "UY", VEN: "VE", ABW: "AW", AIA: "AI", ASM: "AS", ATG: "AG", BES: "BQ",
+        BLM: "BL", CCK: "CC", COK: "CK", CUW: "CW", CYM: "KY", CXR: "CX", DMA: "DM",
+        FSM: "FM", FJI: "FJ", GLP: "GP", GRD: "GD", GUM: "GU", HMD: "HM", KIR: "KI",
+        KNA: "KN", LCA: "LC", MAF: "MF", MHL: "MH", MNP: "MP", MSR: "MS", MTQ: "MQ",
+        NCL: "NC", NFK: "NF", NIU: "NU", NRU: "NR", PCN: "PN", PLW: "PW", PNG: "PG",
+        PYF: "PF", SLB: "SB", SXM: "SX", TCA: "TC", TKL: "TK", TON: "TO", TUV: "TV",
+        UMI: "UM", VCT: "VC", VUT: "VU", VIR: "VI", WLF: "WF", WSM: "WS"
+    };
+    const regionesAmericasMapa = {
+        norteamerica: new Set(["CAN", "MEX", "USA"]),
+        centroamerica: new Set(["BLZ", "CRI", "SLV", "GTM", "HND", "NIC", "PAN"]),
+        sudamerica: new Set(["ARG", "BOL", "BRA", "CHL", "COL", "ECU", "GUY", "PER", "PRY", "SUR", "URY", "VEN"]),
+        caribe: new Set([
+            "AIA", "ATG", "ABW", "BHS", "BRB", "BLM", "BES", "CUB", "CUW", "DMA", "DOM",
+            "GRD", "GLP", "HTI", "JAM", "KNA", "CYM", "LCA", "MAF", "MTQ", "MSR", "PRI",
+            "SXM", "TCA", "TTO", "VCT", "VGB", "VIR"
+        ])
+    };
+    const continentesPaisFallbackMapa = {
+        DEU: "Europe", AUS: "Oceania", DNK: "Europe", ESP: "Europe", FRA: "Europe",
+        IRL: "Europe", NOR: "Europe", NZL: "Oceania", NLD: "Europe", GBR: "Europe",
+        ZAF: "Africa", SWE: "Europe", ASM: "Oceania", CCK: "Oceania", COK: "Oceania",
+        CXR: "Oceania", FSM: "Oceania", FJI: "Oceania", GUM: "Oceania", HMD: "Oceania",
+        KIR: "Oceania", MHL: "Oceania", MNP: "Oceania", NCL: "Oceania", NFK: "Oceania",
+        NIU: "Oceania", NRU: "Oceania", PCN: "Oceania", PLW: "Oceania", PNG: "Oceania",
+        PYF: "Oceania", SLB: "Oceania", TKL: "Oceania", TON: "Oceania", TUV: "Oceania",
+        UMI: "Oceania", VUT: "Oceania", WLF: "Oceania", WSM: "Oceania"
+    };
+    const listaContinentesMapa = [
+        { valor: "africa", etiqueta: "África" },
+        { valor: "asia", etiqueta: "Asia" },
+        { valor: "europa", etiqueta: "Europa" },
+        { valor: "oceania", etiqueta: "Oceanía" },
+        { valor: "america", etiqueta: "América (Norte, Centro y Sur)" },
+        { valor: "norteamerica", etiqueta: "Norteamérica" },
+        { valor: "centroamerica", etiqueta: "Centroamérica" },
+        { valor: "sudamerica", etiqueta: "Sudamérica" },
+        { valor: "caribe", etiqueta: "Caribe" }
+    ];
+    const codigosMapaDisponible = new Set(
+        (window.TUBESTER_MAPA_MUNDIAL || []).map(pais => pais.code)
+            .concat((window.TUBESTER_MAPA_MARCADORES || []).map(pais => pais.code))
+    );
     let dificultadPartida = "compartida";
+    let dificultadCompartidaBandera = "normal";
+    const dificultadesBanderasJugadores = Array(10).fill("normal");
+    const opcionesDificultadBanderas = [
+        { valor: "normal", etiqueta: "Normal", cantidad: 4 },
+        { valor: "conocedor", etiqueta: "Conocedor", cantidad: 6 },
+        { valor: "experto", etiqueta: "Experto", cantidad: 10 },
+        { valor: "caos", etiqueta: "Caos", cantidad: 15 }
+    ];
     let jugadorActual = 0;
     const duracionesJugadores = Array(10).fill("aficionado");
     let html5QrCode = null;
@@ -524,7 +772,9 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         try {
-            if (!estadoJuego.inicioReproduccionSolicitado && CONFIG_JUEGO.temporizadorInicio !== "no") {
+            if (!estadoJuego.inicioReproduccionSolicitado &&
+                CONFIG_JUEGO.temporizadorInicio !== "no" &&
+                !modoBanderasActivo && !modoMapaActivo) {
                 ytPlayer.mute();
                 ytPlayer.cueVideoById({ videoId, startSeconds: 0 });
 
@@ -769,21 +1019,44 @@ document.addEventListener("DOMContentLoaded", () => {
         seccionMenu.classList.add("oculto");
         seccionConfiguracion.classList.add("oculto");
         seccionConfiguracionTubester.classList.add("oculto");
+        seccionConfiguracionMapa.classList.add("oculto");
         seccionResultado.classList.add("oculto");
         seccionJuego.classList.remove("oculto");
-        document.querySelector(".contenedor-principal").classList.remove("revelacion-activa");
+        const contenedorPrincipal = document.querySelector(".contenedor-principal");
+        contenedorPrincipal.classList.remove("revelacion-activa");
         indicadorMarca.classList.add("oculto");
-        indicadorIdCarta.classList.remove("oculto");
+        indicadorIdCarta.classList.toggle("oculto", modoBanderasActivo || modoMapaActivo);
 
         bloqueModoCiego.classList.remove("oculto");
         bloqueRevelacion.classList.add("oculto");
         cortinaCiega.classList.remove("oculto");
 
-        badgeModoJuego.textContent = "🎧 Modo Ciego";
+        if (modoMapaActivo) {
+            contenedorPrincipal.classList.add("modo-mapa-activo");
+            interfazMapaJuego.classList.remove("oculto");
+            resultadoMapa.classList.add("oculto");
+            btnConfirmarMapa.disabled = estadoPartidaMapa.paisSeleccionado === null;
+            btnConfirmarMapa.classList.toggle("oculto", estadoPartidaMapa.paisSeleccionado === null);
+            actualizarResaltadoPaisesMapa();
+            actualizarIndicadoresMapa();
+        } else if (modoBanderasActivo) {
+            contenedorPrincipal.classList.add("modo-banderas-activo");
+            estadoReproduccion.after(btnForzarPlay);
+            badgeModoJuego.textContent = "🚩 Modo Banderas";
+            indicadorRondaTubester.classList.add("oculto");
+            opcionesBanderasPartida.classList.remove("oculto");
+            actualizarIndicadoresBanderas();
+        } else {
+            contenedorPrincipal.classList.remove("modo-banderas-activo", "modo-mapa-activo");
+            interfazMapaJuego.classList.add("oculto");
+            cortinaCiega.appendChild(btnForzarPlay);
+            opcionesBanderasPartida.classList.add("oculto");
+            badgeModoJuego.textContent = "🎧 Modo Ciego";
+        }
         badgeModoJuego.className = "badge-modo";
         const idCarta = String(idEscaneado || (Array.isArray(cancion.ids) ? cancion.ids[0] : "") || "");
         indicadorIdCarta.textContent = idCarta ? idCarta.slice(-5) : "NT";
-        actualizarIndicadorRondaTubester();
+        if (!modoBanderasActivo && !modoMapaActivo) actualizarIndicadorRondaTubester();
         estadoReproduccion.textContent = "Conectando con YouTube...";
         textoCortina.textContent = "Música en reproducción a ciegas";
         contadorInicio.classList.add("oculto");
@@ -794,6 +1067,8 @@ document.addEventListener("DOMContentLoaded", () => {
             : `${CONFIG_JUEGO.duracionFragmentoSegundos}s`;
         barraProgresoRelleno.style.width = "100%";
         barraProgresoRelleno.style.backgroundColor = "#1ed760";
+        barraTiempoMapaRelleno.style.width = "100%";
+        barraTiempoMapaRelleno.style.backgroundColor = "#1ed760";
         ecualizadorOndas.classList.remove("sonando");
 
         const enlacesYoutube = Array.isArray(cancion.youtube_urls) ? cancion.youtube_urls : [];
@@ -1034,6 +1309,1051 @@ document.addEventListener("DOMContentLoaded", () => {
         jugadorActual = ordenTurnosPartida[posicionTurnoActual];
     }
 
+    function renderizarConfiguracionBanderas() {
+        const dificultadSeleccionada = document.querySelector('input[name="tipo-dificultad-banderas"]:checked')?.value || "compartida";
+        const esIndividual = dificultadSeleccionada === "individual";
+        dificultadCompartidaBanderas.classList.toggle("oculto", esIndividual);
+        dificultadIndividualBanderas.classList.toggle("oculto", !esIndividual);
+
+        opcionesDificultadCompartidaBanderas.replaceChildren();
+        opcionesDificultadBanderas.forEach(opcion => {
+            const etiqueta = document.createElement("label");
+            etiqueta.className = "opcion-radio";
+
+            const radio = document.createElement("input");
+            radio.type = "radio";
+            radio.name = "dificultad-bandera-compartida";
+            radio.value = opcion.valor;
+            radio.checked = dificultadCompartidaBandera === opcion.valor;
+
+            const texto = document.createElement("span");
+            const nombre = document.createElement("strong");
+            nombre.textContent = opcion.etiqueta;
+            const cantidad = document.createElement("small");
+            cantidad.textContent = `${opcion.cantidad} banderas`;
+            texto.append(nombre, cantidad);
+            etiqueta.append(radio, texto);
+            opcionesDificultadCompartidaBanderas.appendChild(etiqueta);
+        });
+
+        dificultadIndividualBanderas.replaceChildren();
+        const tabla = document.createElement("table");
+        tabla.className = "tabla-dificultad-banderas";
+        const encabezado = document.createElement("thead");
+        const filaEncabezado = document.createElement("tr");
+        const tituloJugadores = document.createElement("th");
+        tituloJugadores.scope = "col";
+        tituloJugadores.textContent = "Jugadores";
+        filaEncabezado.appendChild(tituloJugadores);
+        opcionesDificultadBanderas.forEach(opcion => {
+            const titulo = document.createElement("th");
+            titulo.scope = "col";
+            titulo.textContent = opcion.etiqueta;
+            titulo.title = `${opcion.etiqueta}: ${opcion.cantidad} banderas`;
+            filaEncabezado.appendChild(titulo);
+        });
+        encabezado.appendChild(filaEncabezado);
+        tabla.appendChild(encabezado);
+
+        const cuerpo = document.createElement("tbody");
+        const cantidadJugadoresActual = Number(cantidadJugadores.value);
+        for (let indice = 0; indice < cantidadJugadoresActual; indice += 1) {
+            const fila = document.createElement("tr");
+
+            const nombre = document.createElement("span");
+            nombre.className = "nombre-jugador-banderas";
+            nombre.textContent = perfilesJugadores[indice].nombre;
+            aplicarEstiloNombreJugador(nombre, perfilesJugadores[indice]);
+            const celdaNombre = document.createElement("th");
+            celdaNombre.scope = "row";
+            celdaNombre.appendChild(nombre);
+            fila.appendChild(celdaNombre);
+
+            opcionesDificultadBanderas.forEach(opcion => {
+                const celda = document.createElement("td");
+                const etiqueta = document.createElement("label");
+                etiqueta.className = "radio-dificultad-bandera";
+
+                const radio = document.createElement("input");
+                radio.type = "radio";
+                radio.name = `dificultad-bandera-jugador-${indice}`;
+                radio.value = opcion.valor;
+                radio.checked = dificultadesBanderasJugadores[indice] === opcion.valor;
+                radio.dataset.jugadorIndice = String(indice);
+                radio.setAttribute(
+                    "aria-label",
+                    `${perfilesJugadores[indice].nombre}: ${opcion.etiqueta}, ${opcion.cantidad} banderas`
+                );
+                etiqueta.appendChild(radio);
+                celda.appendChild(etiqueta);
+                fila.appendChild(celda);
+            });
+            cuerpo.appendChild(fila);
+        }
+        tabla.appendChild(cuerpo);
+        dificultadIndividualBanderas.appendChild(tabla);
+    }
+
+    function obtenerCantidadBanderasParaJugador() {
+        const dificultadSeleccionada = document.querySelector('input[name="tipo-dificultad-banderas"]:checked')?.value;
+        const valorDificultad = dificultadSeleccionada === "individual"
+            ? dificultadesBanderasJugadores[jugadorActual]
+            : dificultadCompartidaBandera;
+        return opcionesDificultadBanderas.find(opcion => opcion.valor === valorDificultad)?.cantidad || 4;
+    }
+
+    function mostrarEstadoCatalogoBanderas(mensaje, nivel = "aviso") {
+        estadoCatalogoBanderas.textContent = mensaje;
+        estadoCatalogoBanderas.dataset.nivel = nivel;
+        estadoCatalogoBanderas.classList.toggle("oculto", !mensaje);
+    }
+
+    function crearCatalogoBanderasDesdeCanciones() {
+        const paises = new Map();
+        const codigosUsados = new Set();
+        cancionesDB.forEach(cancion => {
+            const paisesCancion = Array.isArray(cancion.pais) ? cancion.pais : [cancion.pais];
+            paisesCancion.forEach(nombre => {
+                const codigo = codigosPaisCatalogo[normalizarTextoDuplicado(nombre)];
+                if (codigo) codigosUsados.add(codigo);
+            });
+        });
+        codigosUsados.forEach(codigoIso3 => {
+            const codigo = codigosIso2Pais[codigoIso3];
+            const nombre = etiquetasPaisMapa[codigoIso3];
+            if (!codigo || !nombre) return;
+            paises.set(codigo, {
+                codigo,
+                nombre,
+                archivo: `flags/4x3/${codigo.toLowerCase()}.svg`
+            });
+        });
+        return [...paises.values()];
+    }
+
+    async function cargarCatalogoPaisesBanderas() {
+        if (paisesBanderasDisponibles) return paisesBanderasDisponibles;
+
+        try {
+            const respuesta = await fetch("./country.json");
+            if (!respuesta.ok) {
+                throw new Error(`country.json respondió con estado ${respuesta.status}.`);
+            }
+            const catalogo = await respuesta.json();
+            if (!Array.isArray(catalogo)) {
+                throw new Error("country.json no contiene una lista de países válida.");
+            }
+
+            const catalogoIso = catalogo
+                .filter(pais => pais && pais.iso === true && /^[a-z]{2}$/i.test(pais.code) && pais.flag_4x3)
+                .map(pais => ({
+                    codigo: pais.code.toUpperCase(),
+                    nombre: pais.name,
+                    archivo: pais.flag_4x3,
+                    continente: pais.continent || ""
+                }));
+            if (catalogoIso.length < 100) {
+                throw new Error(`Se cargaron solo ${catalogoIso.length} banderas ISO; se esperaban al menos 100.`);
+            }
+            paisesBanderasDisponibles = catalogoIso;
+            paisesBanderasPorCodigo = new Map(
+                paisesBanderasDisponibles.map(pais => [pais.codigo, pais])
+            );
+            mostrarEstadoCatalogoBanderas("", "exito");
+            return paisesBanderasDisponibles;
+        } catch (error) {
+            if (window.location.protocol === "file:") {
+                console.warn("[TubesTer] No se puede leer country.json desde file://; usando los países del catálogo musical.", error);
+                paisesBanderasDisponibles = crearCatalogoBanderasDesdeCanciones();
+                paisesBanderasPorCodigo = new Map(
+                    paisesBanderasDisponibles.map(pais => [pais.codigo, pais])
+                );
+                mostrarEstadoCatalogoBanderas(
+                    "Archivo local: para usar banderas de todos los países, abre TubesTer desde un servidor HTTP(S). Por ahora se usarán los países de las canciones.",
+                    "aviso"
+                );
+                return paisesBanderasDisponibles;
+            }
+
+            console.error("[TubesTer] No se pudo cargar el catálogo de países para Modo Banderas:", error);
+            paisesBanderasDisponibles = null;
+            paisesBanderasPorCodigo = new Map();
+            mostrarEstadoCatalogoBanderas(
+                "No se pudo cargar el catálogo de banderas. Comprueba la conexión e inténtalo de nuevo.",
+                "error"
+            );
+            return null;
+        }
+    }
+
+    function obtenerPaisesCorrectosBanderas(cancion) {
+        const paises = Array.isArray(cancion.pais) ? cancion.pais : [cancion.pais];
+        const resultados = new Map();
+        paises.forEach(nombre => {
+            const nombrePais = String(nombre || "").trim();
+            if (!nombrePais) return;
+            const codigoIso3 = codigosPaisCatalogo[normalizarTextoDuplicado(nombrePais)];
+            const codigo = codigosIso2Pais[codigoIso3];
+            const paisCatalogo = paisesBanderasPorCodigo.get(codigo);
+            if (!paisCatalogo) {
+                throw new Error(`No hay bandera ISO local para "${nombrePais}" en "${cancion.titulo}".`);
+            }
+            if (!resultados.has(codigo)) {
+                resultados.set(codigo, {
+                    ...paisCatalogo,
+                    nombre: etiquetasPaisCatalogo[codigoIso3] || nombrePais
+                });
+            }
+        });
+        if (resultados.size === 0) {
+            throw new Error(`La canción "${cancion.titulo}" no tiene países asociados.`);
+        }
+        return [...resultados.values()];
+    }
+
+    function obtenerRegionesMapaPais(codigoIso3) {
+        for (const [region, codigos] of Object.entries(regionesAmericasMapa)) {
+            if (codigos.has(codigoIso3)) {
+                return region === "caribe"
+                    ? ["caribe"]
+                    : [region, "america"];
+            }
+        }
+
+        const codigoIso2 = codigosIso2Pais[codigoIso3];
+        const pais = codigoIso2 ? paisesBanderasPorCodigo.get(codigoIso2) : null;
+        const continente = normalizarTextoDuplicado(
+            pais?.continente || continentesPaisFallbackMapa[codigoIso3]
+        );
+        const regiones = {
+            africa: "africa",
+            asia: "asia",
+            europe: "europa",
+            oceania: "oceania",
+            "north america": "norteamerica",
+            "south america": "sudamerica"
+        };
+        const region = regiones[continente];
+        return region
+            ? [region, ...(region === "norteamerica" || region === "sudamerica" ? ["america"] : [])]
+            : [];
+    }
+
+    function obtenerCodigosCorrectosMapa(cancion) {
+        const paises = Array.isArray(cancion.pais) ? cancion.pais : [cancion.pais];
+        const codigos = new Set();
+        const regionesSeleccionadas = new Set(continentesMapa);
+        if (regionesSeleccionadas.has("america")) {
+            regionesSeleccionadas.add("norteamerica");
+            regionesSeleccionadas.add("centroamerica");
+            regionesSeleccionadas.add("sudamerica");
+        }
+
+        paises.forEach(nombre => {
+            const codigoIso3 = codigosPaisCatalogo[normalizarTextoDuplicado(nombre)];
+            if (!codigoIso3 || !codigosMapaDisponible.has(codigoIso3)) return;
+            if (!jugarTodoElMundo) {
+                const regiones = obtenerRegionesMapaPais(codigoIso3);
+                if (!regiones.some(region => regionesSeleccionadas.has(region))) return;
+            }
+            codigos.add(codigoIso3);
+        });
+        return [...codigos];
+    }
+
+    function obtenerCancionesElegiblesMapaMundi() {
+        return obtenerCancionesElegiblesTubester()
+            .filter(cancion => obtenerCodigosCorrectosMapa(cancion).length > 0);
+    }
+
+    function renderizarConfiguracionMapa() {
+        opcionesContinentesMapa.replaceChildren();
+
+        const etiquetaTodoElMundo = document.createElement("label");
+        etiquetaTodoElMundo.className = "opcion-continente-mapa opcion-todo-el-mundo";
+        const casillaTodoElMundo = document.createElement("input");
+        casillaTodoElMundo.type = "checkbox";
+        casillaTodoElMundo.dataset.todoElMundo = "true";
+        casillaTodoElMundo.checked = jugarTodoElMundo;
+        const textoTodoElMundo = document.createElement("span");
+        textoTodoElMundo.textContent = "🌐 Todo el mundo";
+        etiquetaTodoElMundo.append(casillaTodoElMundo, textoTodoElMundo);
+        opcionesContinentesMapa.appendChild(etiquetaTodoElMundo);
+
+        opcionesContinentesMapa.appendChild(document.createElement("hr"));
+        opcionesContinentesMapa.lastElementChild.className = "separador-continentes-mapa";
+
+        opcionesContinentesMapa.append(
+            ...listaContinentesMapa.map(opcion => {
+                const etiqueta = document.createElement("label");
+                etiqueta.className = "opcion-continente-mapa";
+                const casilla = document.createElement("input");
+                casilla.type = "checkbox";
+                casilla.value = opcion.valor;
+                casilla.dataset.continenteMapa = opcion.valor;
+                casilla.checked = !jugarTodoElMundo && continentesMapa.has(opcion.valor);
+                const texto = document.createElement("span");
+                texto.textContent = opcion.etiqueta;
+                etiqueta.append(casilla, texto);
+                return etiqueta;
+            })
+        );
+        actualizarDisponibilidadMapa();
+    }
+
+    function actualizarDisponibilidadMapa() {
+        const cancionesElegibles = obtenerCancionesElegiblesMapaMundi();
+        const total = cancionesElegibles.length;
+        const rondasActivadas = btnRondasTubester.getAttribute("aria-pressed") === "true";
+        const cantidadRondas = Number(cantidadRondasTubester.value);
+        const jugadores = Number(cantidadJugadores.value);
+        const cancionesRequeridas = cantidadRondas * jugadores;
+        contadorCancionesMapa.replaceChildren();
+
+        const totalDisponible = document.createElement("span");
+        totalDisponible.className = "numero-disponibles-tubester";
+        totalDisponible.dataset.nivel = total > 0 ? "abundante" : "insuficiente";
+        totalDisponible.textContent = String(total);
+        contadorCancionesMapa.append(
+            totalDisponible,
+            document.createTextNode(` ${total === 1 ? "canción disponible" : "canciones disponibles"}`)
+        );
+
+        const noHayCanciones = total === 0;
+        const faltanCancionesParaRondas = rondasActivadas && total < cancionesRequeridas;
+        btnIniciarMapa.disabled = noHayCanciones || faltanCancionesParaRondas;
+        if (noHayCanciones) {
+            mostrarEstadoConfiguracionMapa(
+                "Con esta selección de continentes y filtros no hay canciones disponibles; es imposible iniciar la partida.",
+                "error"
+            );
+        } else if (faltanCancionesParaRondas) {
+            mostrarEstadoConfiguracionMapa(
+                `Para ${cantidadRondas} rondas y ${jugadores} jugadores se necesitan ${cancionesRequeridas} canciones; con los filtros actuales hay ${total}.`,
+                "error"
+            );
+        } else {
+            mostrarEstadoConfiguracionMapa("", "exito");
+        }
+    }
+
+    function mostrarEstadoConfiguracionMapa(mensaje, nivel) {
+        estadoConfiguracionMapa.textContent = mensaje;
+        estadoConfiguracionMapa.dataset.nivel = nivel;
+        estadoConfiguracionMapa.classList.toggle("oculto", !mensaje);
+    }
+
+    function renderizarMapaDePartida() {
+        const paisesMapa = window.TUBESTER_MAPA_MUNDIAL;
+        if (!Array.isArray(paisesMapa) || paisesMapa.length === 0) {
+            console.error("[TubesTer] No se cargaron las geometrías locales para Modo Mapamundi.");
+            mostrarEstadoConfiguracionMapa("No se pudo cargar el mapa local. Vuelve a cargar la aplicación.", "error");
+            return false;
+        }
+
+        const namespaceSvg = "http://www.w3.org/2000/svg";
+        const marcadores = Array.isArray(window.TUBESTER_MAPA_MARCADORES)
+            ? window.TUBESTER_MAPA_MARCADORES
+            : [];
+        copiasPaisesMapaJuego.replaceChildren();
+        copiasMarcadoresMapaJuego.replaceChildren();
+
+        [-1, 0, 1].forEach(copia => {
+            const grupoPaises = document.createElementNS(namespaceSvg, "g");
+            grupoPaises.setAttribute("transform", `translate(${copia * 960} 0)`);
+            paisesMapa.forEach(pais => {
+                const forma = document.createElementNS(namespaceSvg, "path");
+                forma.setAttribute("d", pais.path);
+                forma.setAttribute("class", "pais-mapa pais-mapa-juego");
+                forma.setAttribute("data-pais-codigo", pais.code);
+                forma.setAttribute("tabindex", "0");
+                forma.setAttribute("role", "button");
+                forma.setAttribute(
+                    "aria-label",
+                    `Seleccionar ${etiquetasPaisMapa[pais.code] || pais.name}`
+                );
+                grupoPaises.appendChild(forma);
+            });
+            copiasPaisesMapaJuego.appendChild(grupoPaises);
+
+            const grupoMarcadores = document.createElementNS(namespaceSvg, "g");
+            grupoMarcadores.setAttribute("transform", `translate(${copia * 960} 0)`);
+            marcadores.forEach(pais => {
+                const marcador = document.createElementNS(namespaceSvg, "circle");
+                marcador.setAttribute("cx", String(pais.x));
+                marcador.setAttribute("cy", String(pais.y));
+                marcador.setAttribute("r", "3");
+                marcador.setAttribute("class", "marcador-pais-mapa marcador-pais-juego");
+                marcador.setAttribute("data-pais-codigo", pais.code);
+                marcador.setAttribute("tabindex", "0");
+                marcador.setAttribute("role", "button");
+                marcador.setAttribute(
+                    "aria-label",
+                    `Seleccionar ${etiquetasPaisMapa[pais.code] || pais.name}`
+                );
+                grupoMarcadores.appendChild(marcador);
+            });
+            copiasMarcadoresMapaJuego.appendChild(grupoMarcadores);
+        });
+        return true;
+    }
+
+    function normalizarXMapa(x) {
+        return ((x % 960) + 960) % 960;
+    }
+
+    function establecerVistaMapa(x, y, altura) {
+        const rectangulo = mapaMundialJuego.getBoundingClientRect();
+        const aspecto = rectangulo.width > 0 && rectangulo.height > 0
+            ? rectangulo.width / rectangulo.height
+            : 2;
+        const alturaMaxima = Math.min(480, 960 / aspecto);
+        const alturaMinima = Math.min(100, alturaMaxima);
+        const alturaFinal = Math.max(alturaMinima, Math.min(alturaMaxima, altura));
+        const anchoFinal = alturaFinal * aspecto;
+        mapaVistaActual = {
+            x: normalizarXMapa(x),
+            y: Math.max(0, Math.min(480 - alturaFinal, y)),
+            width: anchoFinal,
+            height: alturaFinal
+        };
+        mapaMundialJuego.setAttribute(
+            "viewBox",
+            `${mapaVistaActual.x} ${mapaVistaActual.y} ${anchoFinal} ${alturaFinal}`
+        );
+    }
+
+    function ajustarVistaInicialMapa() {
+        if (!modoMapaActivo) return;
+        const rectangulo = mapaMundialJuego.getBoundingClientRect();
+        if (!rectangulo.width || !rectangulo.height) return;
+        const aspecto = rectangulo.width / rectangulo.height;
+        const altura = Math.min(480, 960 / aspecto);
+        const ancho = altura * aspecto;
+        establecerVistaMapa((960 - ancho) / 2, (480 - altura) / 2, altura);
+    }
+
+    function aplicarZoomMapa(factor, puntoX = 0.5, puntoY = 0.5) {
+        if (!mapaVistaActual) ajustarVistaInicialMapa();
+        if (!mapaVistaActual) return;
+        const vista = mapaVistaActual;
+        const anclaX = vista.x + puntoX * vista.width;
+        const anclaY = vista.y + puntoY * vista.height;
+        const altura = vista.height * factor;
+        const rectangulo = mapaMundialJuego.getBoundingClientRect();
+        const aspecto = rectangulo.width / rectangulo.height;
+        establecerVistaMapa(
+            anclaX - puntoX * altura * aspecto,
+            anclaY - puntoY * altura,
+            altura
+        );
+    }
+
+    function seleccionarPaisMapa(codigo) {
+        if (!modoMapaActivo || estadoPartidaMapa.respuestaValidada) return;
+        estadoPartidaMapa.paisSeleccionado = codigo;
+        btnConfirmarMapa.disabled = false;
+        btnConfirmarMapa.classList.remove("oculto");
+        actualizarResaltadoPaisesMapa();
+    }
+
+    function actualizarResaltadoPaisesMapa() {
+        const codigosCorrectos = new Set(
+            estadoPartidaMapa.respuestaValidada ? estadoPartidaMapa.paisesCorrectos : []
+        );
+        mapaMundialJuego.querySelectorAll("[data-pais-codigo]").forEach(elemento => {
+            const codigo = elemento.dataset.paisCodigo;
+            elemento.classList.toggle("pais-mapa-seleccionado", codigo === estadoPartidaMapa.paisSeleccionado);
+            elemento.classList.toggle("pais-mapa-correcto", codigosCorrectos.has(codigo));
+        });
+    }
+
+    function iniciarGestoMapa(evento) {
+        if (!modoMapaActivo || estadoPartidaMapa.respuestaValidada) return;
+        evento.preventDefault();
+        mapaMundialJuego.setPointerCapture(evento.pointerId);
+        punterosMapa.set(evento.pointerId, { x: evento.clientX, y: evento.clientY });
+
+        if (punterosMapa.size > 1) {
+            const puntos = [...punterosMapa.values()];
+            gestoMapa = {
+                tipo: "zoom",
+                distancia: Math.hypot(puntos[0].x - puntos[1].x, puntos[0].y - puntos[1].y),
+                movido: true
+            };
+            return;
+        }
+
+        const vista = mapaVistaActual || { x: 0, y: 0, width: 960, height: 480 };
+        gestoMapa = {
+            tipo: "pan",
+            puntero: evento.pointerId,
+            inicioX: evento.clientX,
+            inicioY: evento.clientY,
+            vistaX: vista.x,
+            vistaY: vista.y,
+            movido: false,
+            codigo: evento.target.closest("[data-pais-codigo]")?.dataset.paisCodigo || null
+        };
+    }
+
+    function moverGestoMapa(evento) {
+        if (!punterosMapa.has(evento.pointerId) || !gestoMapa) return;
+        punterosMapa.set(evento.pointerId, { x: evento.clientX, y: evento.clientY });
+        const rectangulo = mapaMundialJuego.getBoundingClientRect();
+        if (punterosMapa.size > 1 && gestoMapa.tipo === "zoom") {
+            const puntos = [...punterosMapa.values()];
+            const distancia = Math.hypot(puntos[0].x - puntos[1].x, puntos[0].y - puntos[1].y);
+            if (!gestoMapa.distancia || !distancia) return;
+            const medioX = (puntos[0].x + puntos[1].x) / 2;
+            const medioY = (puntos[0].y + puntos[1].y) / 2;
+            aplicarZoomMapa(
+                gestoMapa.distancia / distancia,
+                (medioX - rectangulo.left) / rectangulo.width,
+                (medioY - rectangulo.top) / rectangulo.height
+            );
+            gestoMapa.distancia = distancia;
+            return;
+        }
+
+        if (gestoMapa.tipo !== "pan" || gestoMapa.puntero !== evento.pointerId) return;
+        const deltaX = evento.clientX - gestoMapa.inicioX;
+        const deltaY = evento.clientY - gestoMapa.inicioY;
+        if (Math.abs(deltaX) > 4 || Math.abs(deltaY) > 4) gestoMapa.movido = true;
+        if (!gestoMapa.movido || !mapaVistaActual) return;
+        establecerVistaMapa(
+            gestoMapa.vistaX - (deltaX / rectangulo.width) * mapaVistaActual.width,
+            gestoMapa.vistaY - (deltaY / rectangulo.height) * mapaVistaActual.height,
+            mapaVistaActual.height
+        );
+    }
+
+    function terminarGestoMapa(evento) {
+        if (!punterosMapa.has(evento.pointerId)) return;
+        const gestoActual = gestoMapa;
+        punterosMapa.delete(evento.pointerId);
+        if (gestoActual?.tipo === "pan" && !gestoActual.movido && gestoActual.codigo) {
+            seleccionarPaisMapa(gestoActual.codigo);
+        }
+
+        if (punterosMapa.size === 1) {
+            const [puntero, punto] = [...punterosMapa.entries()][0];
+            gestoMapa = {
+                tipo: "pan",
+                puntero,
+                inicioX: punto.x,
+                inicioY: punto.y,
+                vistaX: mapaVistaActual.x,
+                vistaY: mapaVistaActual.y,
+                movido: true,
+                codigo: null
+            };
+        } else {
+            gestoMapa = null;
+        }
+    }
+
+    function actualizarIndicadoresMapa() {
+        const perfil = perfilesJugadores[jugadorActual] || perfilesJugadores[0];
+        jugadorMapaJuego.replaceChildren();
+        const icono = document.createElement("span");
+        icono.textContent = "🌎";
+        icono.setAttribute("aria-hidden", "true");
+        const nombre = document.createElement("span");
+        nombre.textContent = perfil.nombre;
+        aplicarEstiloNombreJugador(nombre, perfil);
+        const puntos = document.createElement("span");
+        puntos.className = "puntos-jugador-banderas";
+        const totalPuntos = estadoPartidaMapa.puntuaciones[jugadorActual] || 0;
+        puntos.textContent = `⭐ ${totalPuntos} ${totalPuntos === 1 ? "punto" : "puntos"}`;
+        jugadorMapaJuego.append(icono, nombre, puntos);
+
+        indicadorRondaMapa.textContent = estadoPartidaMapa.rondasActivadas
+            ? `Ronda ${estadoPartidaMapa.rondaActual} de ${estadoPartidaMapa.cantidadRondas}`
+            : "";
+        indicadorRondaMapa.classList.toggle("oculto", !estadoPartidaMapa.rondasActivadas);
+    }
+
+    function prepararSiguienteTurnoMapa() {
+        detenerTemporizadorInicio();
+        detenerTemporizador();
+        if (estadoJuego.temporizadorRevelacion) {
+            clearTimeout(estadoJuego.temporizadorRevelacion);
+            estadoJuego.temporizadorRevelacion = null;
+        }
+        if (ytPlayer && ytPlayer.stopVideo) ytPlayer.stopVideo();
+
+        estadoJuego.cancionActual = null;
+        estadoJuego.estaReproduciendo = false;
+        estadoJuego.inicioReproduccionSolicitado = false;
+        estadoJuego.saltoRealizado = false;
+        estadoJuego.tiempoAgotado = false;
+        estadoJuego.timestampCorte = 0;
+        estadoJuego.timestampInicio = 0;
+
+        if (!estadoPartidaMapa.cancionesRestantes.length) {
+            estadoPartidaMapa.cancionesRestantes = [...estadoPartidaMapa.cancionesDisponibles];
+        }
+        const indiceAleatorio = Math.floor(Math.random() * estadoPartidaMapa.cancionesRestantes.length);
+        [estadoPartidaMapa.cancionPendiente] =
+            estadoPartidaMapa.cancionesRestantes.splice(indiceAleatorio, 1);
+        estadoPartidaMapa.paisesCorrectos = obtenerCodigosCorrectosMapa(
+            estadoPartidaMapa.cancionPendiente
+        );
+        estadoPartidaMapa.paisSeleccionado = null;
+        estadoPartidaMapa.respuestaValidada = false;
+        btnConfirmarMapa.disabled = true;
+        btnConfirmarMapa.classList.add("oculto");
+        resultadoMapa.classList.add("oculto");
+        feedbackMapa.textContent = "";
+        cancionReveladaMapa.textContent = "";
+
+        seccionMenu.classList.add("oculto");
+        seccionConfiguracion.classList.add("oculto");
+        seccionConfiguracionTubester.classList.add("oculto");
+        seccionConfiguracionBanderas.classList.add("oculto");
+        seccionConfiguracionMapa.classList.add("oculto");
+        seccionResultado.classList.add("oculto");
+        seccionJuego.classList.remove("oculto");
+        const contenedorPrincipal = document.querySelector(".contenedor-principal");
+        contenedorPrincipal.classList.add("modo-mapa-activo");
+        contenedorPrincipal.classList.remove("modo-banderas-activo", "revelacion-activa");
+        modoMapaActivo = true;
+        modoBanderasActivo = false;
+        bloqueModoCiego.classList.remove("oculto");
+        bloqueRevelacion.classList.add("oculto");
+        interfazMapaJuego.classList.remove("oculto");
+        if (!copiasPaisesMapaJuego.childElementCount && !renderizarMapaDePartida()) return;
+        ajustarVistaInicialMapa();
+        actualizarResaltadoPaisesMapa();
+        indicadorIdCarta.classList.add("oculto");
+        indicadorMarca.classList.add("oculto");
+        badgeModoJuego.textContent = "🌎 Modo Mapamundi";
+        badgeModoJuego.className = "badge-modo";
+        estadoReproduccion.textContent = "Pulsa Iniciar para comenzar este turno.";
+        actualizarIndicadoresMapa();
+
+        const detalle = estadoPartidaMapa.rondasActivadas
+            ? `Ronda ${estadoPartidaMapa.rondaActual} de ${estadoPartidaMapa.cantidadRondas}`
+            : "Prepárate para ubicar el país de la siguiente canción.";
+        detalleRondaBanderas.textContent = detalle;
+        const perfil = perfilesJugadores[jugadorActual] || perfilesJugadores[0];
+        jugadorInicioBanderas.textContent = perfil.nombre;
+        aplicarEstiloNombreJugador(jugadorInicioBanderas, perfil);
+        tituloInicioTurnoBanderas.setAttribute("aria-label", `Turno de ${perfil.nombre}`);
+        document.querySelector(".etiqueta-inicio-banderas").textContent = "🌎 MODO MAPAMUNDI";
+        modalInicioTurnoBanderas.classList.remove("oculto");
+        btnComenzarTurnoBanderas.focus();
+    }
+
+    async function iniciarPartidaMapa() {
+        btnIniciarMapa.disabled = true;
+        await cargarCatalogoPaisesBanderas();
+        actualizarDisponibilidadMapa();
+        if (!Array.isArray(window.TUBESTER_MAPA_MUNDIAL) ||
+            window.TUBESTER_MAPA_MUNDIAL.length === 0) {
+            btnIniciarMapa.disabled = true;
+            mostrarEstadoConfiguracionMapa("No se pudo cargar el mapa local. Vuelve a cargar la aplicación.", "error");
+            return;
+        }
+        const cancionesElegibles = obtenerCancionesElegiblesMapaMundi();
+        const rondasActivadas = btnRondasTubester.getAttribute("aria-pressed") === "true";
+        const cantidadRondas = Number(cantidadRondasTubester.value);
+        const cancionesRequeridas = cantidadRondas * Number(cantidadJugadores.value);
+        if (!cancionesElegibles.length ||
+            (rondasActivadas && cancionesElegibles.length < cancionesRequeridas)) {
+            actualizarDisponibilidadMapa();
+            return;
+        }
+
+        estadoPartidaMapa.activa = true;
+        estadoPartidaMapa.rondasActivadas = rondasActivadas;
+        estadoPartidaMapa.cantidadRondas = cantidadRondas;
+        estadoPartidaMapa.rondaActual = 1;
+        estadoPartidaMapa.cancionesDisponibles = cancionesElegibles;
+        estadoPartidaMapa.cancionesRestantes = [...cancionesElegibles];
+        estadoPartidaMapa.puntuaciones = Array(10).fill(0);
+        iniciarTurnosPartida();
+        prepararSiguienteTurnoMapa();
+    }
+
+    function validarRespuestaMapa() {
+        if (!modoMapaActivo || estadoPartidaMapa.respuestaValidada) return;
+        estadoPartidaMapa.respuestaValidada = true;
+        const acerto = estadoPartidaMapa.paisesCorrectos.includes(
+            estadoPartidaMapa.paisSeleccionado
+        );
+        const nombresCorrectos = estadoPartidaMapa.paisesCorrectos
+            .map(codigo => etiquetasPaisMapa[codigo] || codigo)
+            .join(", ");
+        const perfil = perfilesJugadores[jugadorActual] || perfilesJugadores[0];
+        if (acerto) {
+            estadoPartidaMapa.puntuaciones[jugadorActual] += 1;
+            feedbackMapa.textContent = `¡Correcto, ${perfil.nombre}! +1 punto.`;
+            feedbackMapa.dataset.resultado = "correcto";
+        } else {
+            const prefijo = estadoPartidaMapa.paisSeleccionado
+                ? "No acertaste."
+                : "No seleccionaste un país.";
+            feedbackMapa.textContent = `${prefijo} La respuesta era: ${nombresCorrectos}. No se restan puntos.`;
+            feedbackMapa.dataset.resultado = "incorrecto";
+        }
+
+        const cancion = estadoJuego.cancionActual;
+        const anio = extraerDatosFecha(cancion.lanzamiento).anio;
+        cancionReveladaMapa.textContent = `${anio} · ${cancion.titulo} — ${cancion.artista}`;
+        resultadoMapa.classList.remove("oculto");
+        btnConfirmarMapa.classList.add("oculto");
+        actualizarIndicadoresMapa();
+        actualizarResaltadoPaisesMapa();
+    }
+
+    function avanzarPartidaMapa() {
+        const ultimoTurno = ordenTurnosPartida.length <= 1 ||
+            posicionTurnoActual === ordenTurnosPartida.length - 1;
+        if (estadoPartidaMapa.rondasActivadas &&
+            estadoPartidaMapa.rondaActual >= estadoPartidaMapa.cantidadRondas &&
+            ultimoTurno) {
+            finalizarPartida();
+            return;
+        }
+
+        avanzarJugadorActual();
+        if (estadoPartidaMapa.rondasActivadas && ultimoTurno) {
+            estadoPartidaMapa.rondaActual += 1;
+        }
+        prepararSiguienteTurnoMapa();
+    }
+
+    function pausarPartidaMapa() {
+        if (!estadoPartidaMapa.activa || !modalPausaMapa.classList.contains("oculto")) return;
+        estadoPartidaMapa.reproduciaAlPausar = estadoJuego.estaReproduciendo;
+        estadoJuego.estaReproduciendo = false;
+        if (ytPlayer && ytPlayer.pauseVideo) ytPlayer.pauseVideo();
+        modalPausaMapa.classList.remove("oculto");
+        btnContinuarMapa.focus();
+    }
+
+    function reanudarPartidaMapa() {
+        modalPausaMapa.classList.add("oculto");
+        if (estadoPartidaMapa.reproduciaAlPausar && ytPlayer && ytPlayer.playVideo) {
+            ytPlayer.playVideo();
+        }
+        estadoPartidaMapa.reproduciaAlPausar = false;
+        btnPausaMapa.focus();
+    }
+
+    function barajarElementos(elementos) {
+        for (let indice = elementos.length - 1; indice > 0; indice -= 1) {
+            const indiceAleatorio = Math.floor(Math.random() * (indice + 1));
+            [elementos[indice], elementos[indiceAleatorio]] =
+                [elementos[indiceAleatorio], elementos[indice]];
+        }
+        return elementos;
+    }
+
+    function renderizarBanderasPartida(cancion) {
+        const cantidad = obtenerCantidadBanderasParaJugador();
+        const paisesCorrectos = obtenerPaisesCorrectosBanderas(cancion);
+        const codigosCorrectos = new Set(paisesCorrectos.map(pais => pais.codigo));
+        const distractores = barajarElementos(
+            paisesBanderasDisponibles.filter(pais => !codigosCorrectos.has(pais.codigo))
+        );
+        const opciones = barajarElementos([
+            ...paisesCorrectos,
+            ...distractores.slice(0, Math.max(0, cantidad - paisesCorrectos.length))
+        ]);
+
+        estadoPartidaBanderas.paisesCorrectos = paisesCorrectos;
+        estadoPartidaBanderas.banderaSeleccionada = null;
+        estadoPartidaBanderas.respuestaValidada = false;
+        opcionesBanderasPartida.replaceChildren();
+        opcionesBanderasPartida.dataset.cantidad = String(opciones.length);
+        opciones.forEach((pais, indice) => {
+            const boton = document.createElement("button");
+            boton.type = "button";
+            boton.className = "bandera-opcion";
+            boton.setAttribute("aria-pressed", "false");
+            boton.setAttribute("aria-label", `Opción ${indice + 1}`);
+            boton.title = `Opción ${indice + 1}`;
+            boton.dataset.codigoPais = pais.codigo;
+
+            const imagen = document.createElement("img");
+            imagen.className = "bandera-opcion-imagen";
+            imagen.src = pais.archivo;
+            imagen.alt = "";
+            imagen.draggable = false;
+            boton.appendChild(imagen);
+            opcionesBanderasPartida.appendChild(boton);
+        });
+    }
+
+    function renderizarBanderasRevelacion() {
+        banderasRevelacionCancion.replaceChildren();
+        estadoPartidaBanderas.paisesCorrectos.forEach((pais, indice) => {
+            const bandera = document.createElement("img");
+            bandera.className = indice === 0
+                ? "bandera-revelacion-principal"
+                : "bandera-revelacion-secundaria";
+            bandera.src = pais.archivo;
+            bandera.alt = `Bandera de ${pais.nombre}`;
+            bandera.title = pais.nombre;
+            banderasRevelacionCancion.appendChild(bandera);
+        });
+        banderasRevelacionCancion.classList.toggle(
+            "oculto",
+            estadoPartidaBanderas.paisesCorrectos.length === 0
+        );
+    }
+
+    function actualizarIndicadoresBanderas() {
+        const perfil = perfilesJugadores[jugadorActual] || perfilesJugadores[0];
+        indicadorJugador.replaceChildren();
+        const icono = document.createElement("span");
+        icono.textContent = "🎮 ";
+        icono.setAttribute("aria-hidden", "true");
+        const nombre = document.createElement("span");
+        nombre.textContent = perfil.nombre;
+        aplicarEstiloNombreJugador(nombre, perfil);
+        const puntos = document.createElement("span");
+        puntos.className = "puntos-jugador-banderas";
+        const totalPuntos = estadoPartidaBanderas.puntuaciones[jugadorActual] || 0;
+        puntos.textContent = `⭐ ${totalPuntos} ${totalPuntos === 1 ? "punto" : "puntos"}`;
+        indicadorJugador.append(icono, nombre, puntos);
+        indicadorJugador.classList.remove("oculto");
+
+        indicadorRondaBanderas.textContent = estadoPartidaBanderas.rondasActivadas
+            ? `Ronda ${estadoPartidaBanderas.rondaActual} de ${estadoPartidaBanderas.cantidadRondas}`
+            : "";
+        indicadorRondaBanderas.classList.toggle("oculto", !estadoPartidaBanderas.rondasActivadas);
+        if (estadoPartidaBanderas.rondasActivadas) {
+            const ultimoTurno = ordenTurnosPartida.length <= 1 ||
+                posicionTurnoActual === ordenTurnosPartida.length - 1;
+            btnSiguienteCarta.textContent =
+                estadoPartidaBanderas.rondaActual >= estadoPartidaBanderas.cantidadRondas && ultimoTurno
+                    ? "🏁 Finalizar partida"
+                    : "🃏 Siguiente turno";
+        } else {
+            btnSiguienteCarta.textContent = "🃏 Siguiente turno";
+        }
+    }
+
+    function prepararSiguienteTurnoBanderas() {
+        detenerTemporizadorInicio();
+        detenerTemporizador();
+        if (estadoJuego.temporizadorRevelacion) {
+            clearTimeout(estadoJuego.temporizadorRevelacion);
+            estadoJuego.temporizadorRevelacion = null;
+        }
+        if (ytPlayer && ytPlayer.stopVideo) ytPlayer.stopVideo();
+
+        estadoJuego.cancionActual = null;
+        estadoJuego.estaReproduciendo = false;
+        estadoJuego.inicioReproduccionSolicitado = false;
+        estadoJuego.saltoRealizado = false;
+        estadoJuego.tiempoAgotado = false;
+        estadoJuego.timestampCorte = 0;
+        estadoJuego.timestampInicio = 0;
+
+        if (estadoPartidaBanderas.cancionesRestantes.length === 0) {
+            estadoPartidaBanderas.cancionesRestantes = [...estadoPartidaBanderas.cancionesDisponibles];
+        }
+        const indiceAleatorio = Math.floor(Math.random() * estadoPartidaBanderas.cancionesRestantes.length);
+        [estadoPartidaBanderas.cancionPendiente] =
+            estadoPartidaBanderas.cancionesRestantes.splice(indiceAleatorio, 1);
+
+        seccionMenu.classList.add("oculto");
+        seccionConfiguracion.classList.add("oculto");
+        seccionConfiguracionTubester.classList.add("oculto");
+        seccionConfiguracionBanderas.classList.add("oculto");
+        seccionResultado.classList.add("oculto");
+        seccionJuego.classList.remove("oculto");
+        const contenedorPrincipal = document.querySelector(".contenedor-principal");
+        contenedorPrincipal.classList.add("modo-banderas-activo");
+        contenedorPrincipal.classList.remove("revelacion-activa");
+        bloqueModoCiego.classList.remove("oculto");
+        bloqueRevelacion.classList.add("oculto");
+        indicadorIdCarta.classList.add("oculto");
+        indicadorMarca.classList.add("oculto");
+        badgeModoJuego.textContent = "🚩 Modo Banderas";
+        badgeModoJuego.className = "badge-modo";
+        estadoReproduccion.textContent = "Pulsa Iniciar para comenzar este turno.";
+        actualizarDificultadEnPartida();
+        actualizarIndicadoresBanderas();
+        try {
+            renderizarBanderasPartida(estadoPartidaBanderas.cancionPendiente);
+        } catch (error) {
+            console.error("[TubesTer] No se pudieron preparar las opciones de banderas:", error);
+            estadoReproduccion.textContent = "No se pudieron preparar las banderas de este turno. Termina la partida e inténtalo de nuevo.";
+            opcionesBanderasPartida.replaceChildren();
+            return;
+        }
+        resultadoRespuestaBanderas.textContent = "";
+        resultadoRespuestaBanderas.classList.add("oculto");
+        opcionesBanderasPartida.classList.remove("oculto");
+
+        detalleRondaBanderas.textContent = estadoPartidaBanderas.rondasActivadas
+            ? `Ronda ${estadoPartidaBanderas.rondaActual} de ${estadoPartidaBanderas.cantidadRondas}`
+            : "Prepárate para escuchar la siguiente canción.";
+        const perfil = perfilesJugadores[jugadorActual] || perfilesJugadores[0];
+        jugadorInicioBanderas.textContent = perfil.nombre;
+        aplicarEstiloNombreJugador(jugadorInicioBanderas, perfil);
+        tituloInicioTurnoBanderas.setAttribute("aria-label", `Turno de ${perfil.nombre}`);
+        modalInicioTurnoBanderas.classList.remove("oculto");
+        btnComenzarTurnoBanderas.focus();
+    }
+
+    async function iniciarPartidaBanderas() {
+        btnIniciarBanderas.disabled = true;
+        mostrarEstadoCatalogoBanderas("Cargando catálogo de banderas…", "aviso");
+        const catalogo = await cargarCatalogoPaisesBanderas();
+        if (!catalogo || catalogo.length === 0) {
+            actualizarDisponibilidadTubester();
+            return;
+        }
+        actualizarDisponibilidadTubester();
+
+        let cancionesSinPaisReconocido = 0;
+        const cancionesElegibles = obtenerCancionesElegiblesTubester().filter(cancion => {
+            try {
+                obtenerPaisesCorrectosBanderas(cancion);
+                return true;
+            } catch (error) {
+                cancionesSinPaisReconocido += 1;
+                console.warn("[TubesTer] Se omitió una canción sin países compatibles con las banderas:", error);
+                return false;
+            }
+        });
+        const rondasActivadas = btnRondasTubester.getAttribute("aria-pressed") === "true";
+        const cantidadRondas = Number(cantidadRondasTubester.value);
+        const minimoCanciones = cantidadRondas * Number(cantidadJugadores.value);
+        if (cancionesElegibles.length === 0 ||
+            (rondasActivadas && cancionesElegibles.length < minimoCanciones)) {
+            if (cancionesSinPaisReconocido > 0) {
+                mostrarEstadoCatalogoBanderas(
+                    `Se omitieron ${cancionesSinPaisReconocido} canciones sin países reconocidos. Ajusta los filtros; quedan ${cancionesElegibles.length} canciones válidas.`,
+                    "error"
+                );
+            } else {
+                mostrarEstadoCatalogoBanderas(
+                    `No hay suficientes canciones con países válidos. Quedan ${cancionesElegibles.length}.`,
+                    "error"
+                );
+            }
+            actualizarDisponibilidadTubester();
+            return;
+        }
+
+        if (cancionesSinPaisReconocido > 0) {
+            mostrarEstadoCatalogoBanderas(
+                `Se omitieron ${cancionesSinPaisReconocido} canciones sin países reconocidos; se jugará con ${cancionesElegibles.length}.`,
+                "aviso"
+            );
+        } else if (window.location.protocol !== "file:") {
+            mostrarEstadoCatalogoBanderas("", "exito");
+        }
+
+        modoBanderasActivo = true;
+        estadoPartidaBanderas.activa = true;
+        estadoPartidaBanderas.rondasActivadas = rondasActivadas;
+        estadoPartidaBanderas.cantidadRondas = cantidadRondas;
+        estadoPartidaBanderas.rondaActual = 1;
+        estadoPartidaBanderas.cancionesDisponibles = cancionesElegibles;
+        estadoPartidaBanderas.cancionesRestantes = [...cancionesElegibles];
+        estadoPartidaBanderas.puntuaciones = Array(10).fill(0);
+        iniciarTurnosPartida();
+        prepararSiguienteTurnoBanderas();
+    }
+
+    function validarRespuestaBanderas() {
+        if (!modoBanderasActivo || estadoPartidaBanderas.respuestaValidada) return;
+        estadoPartidaBanderas.respuestaValidada = true;
+
+        const acerto = estadoPartidaBanderas.paisesCorrectos.some(
+            pais => pais.codigo === estadoPartidaBanderas.banderaSeleccionada
+        );
+        const nombresCorrectos = estadoPartidaBanderas.paisesCorrectos
+            .map(pais => pais.nombre)
+            .join(", ");
+        const perfil = perfilesJugadores[jugadorActual] || perfilesJugadores[0];
+        if (acerto) {
+            estadoPartidaBanderas.puntuaciones[jugadorActual] += 1;
+            resultadoRespuestaBanderas.textContent = `¡Correcto, ${perfil.nombre}! +1 punto.`;
+            resultadoRespuestaBanderas.dataset.resultado = "correcto";
+        } else {
+            const prefijo = estadoPartidaBanderas.banderaSeleccionada
+                ? "No acertaste."
+                : "No seleccionaste una bandera.";
+            resultadoRespuestaBanderas.textContent = `${prefijo} La respuesta era: ${nombresCorrectos}. No se restan puntos.`;
+            resultadoRespuestaBanderas.dataset.resultado = "incorrecto";
+        }
+        resultadoRespuestaBanderas.classList.remove("oculto");
+
+        opcionesBanderasPartida.querySelectorAll(".bandera-opcion").forEach(boton => {
+            const esCorrecta = estadoPartidaBanderas.paisesCorrectos.some(
+                pais => pais.codigo === boton.dataset.codigoPais
+            );
+            boton.disabled = true;
+            boton.classList.toggle("respuesta-correcta", esCorrecta);
+            boton.classList.toggle(
+                "respuesta-incorrecta",
+                boton.dataset.codigoPais === estadoPartidaBanderas.banderaSeleccionada && !esCorrecta
+            );
+        });
+        actualizarIndicadoresBanderas();
+    }
+
+    function mostrarResultadosPartida(rondasActivadas, cantidadRondas, modoMapa = false) {
+        const puntuaciones = modoMapa
+            ? estadoPartidaMapa.puntuaciones
+            : estadoPartidaBanderas.puntuaciones;
+        const totalJugadores = Number(cantidadJugadores.value);
+        const resultados = Array.from({ length: totalJugadores }, (_, indice) => ({
+            indice,
+            perfil: perfilesJugadores[indice],
+            puntos: puntuaciones[indice] || 0
+        })).sort((a, b) => b.puntos - a.puntos || a.indice - b.indice);
+
+        document.getElementById("titulo-resultados-banderas").textContent = modoMapa
+            ? "Resultados de Modo Mapamundi"
+            : "Resultados de Modo Banderas";
+        resumenResultadosBanderas.textContent = rondasActivadas
+            ? `Partida de ${cantidadRondas} rondas.`
+            : "Partida finalizada.";
+        listaResultadosBanderas.replaceChildren();
+        resultados.forEach((resultado, indice) => {
+            const fila = document.createElement("li");
+            const nombre = document.createElement("span");
+            nombre.className = "nombre-resultado-banderas";
+            nombre.textContent = resultado.perfil.nombre;
+            aplicarEstiloNombreJugador(nombre, resultado.perfil);
+            const puntos = document.createElement("strong");
+            puntos.textContent = `${resultado.puntos} ${resultado.puntos === 1 ? "punto" : "puntos"}`;
+            fila.setAttribute("aria-label", `Puesto ${indice + 1}: ${resultado.perfil.nombre}, ${puntos.textContent}`);
+            fila.append(nombre, puntos);
+            listaResultadosBanderas.appendChild(fila);
+        });
+        modalResultadosBanderas.classList.remove("oculto");
+        btnCerrarResultadosBanderas.focus();
+    }
+
+    function avanzarPartidaBanderas() {
+        const ultimoTurno = ordenTurnosPartida.length <= 1 ||
+            posicionTurnoActual === ordenTurnosPartida.length - 1;
+        if (estadoPartidaBanderas.rondasActivadas &&
+            estadoPartidaBanderas.rondaActual >= estadoPartidaBanderas.cantidadRondas &&
+            ultimoTurno) {
+            finalizarPartida();
+            return;
+        }
+
+        avanzarJugadorActual();
+        if (estadoPartidaBanderas.rondasActivadas && ultimoTurno) {
+            estadoPartidaBanderas.rondaActual += 1;
+        }
+        prepararSiguienteTurnoBanderas();
+    }
+
     /**
      * Construye una fila de dificultades individuales por jugador.
      */
@@ -1235,6 +2555,7 @@ document.addEventListener("DOMContentLoaded", () => {
         temporizadorSegundos.textContent = `${segEnteros}s`;
         const porcentaje = Math.max(0, Math.min(100, (restante / total) * 100));
         barraProgresoRelleno.style.width = `${porcentaje}%`;
+        barraTiempoMapaRelleno.style.width = `${porcentaje}%`;
         const transcurrido = 1 - porcentaje / 100;
         const rojo = Math.round(30 + (255 - 30) * transcurrido);
         const verde = Math.round(215 + (59 - 215) * transcurrido);
@@ -1333,17 +2654,32 @@ document.addEventListener("DOMContentLoaded", () => {
         const cancion = estadoJuego.cancionActual;
         if (!cancion) return;
 
+        if (modoBanderasActivo) {
+            validarRespuestaBanderas();
+            renderizarBanderasRevelacion();
+        } else if (modoMapaActivo) {
+            validarRespuestaMapa();
+        } else {
+            banderasRevelacionCancion.classList.add("oculto");
+            resultadoRespuestaBanderas.classList.add("oculto");
+        }
+
         // Retirar cortina (video visible)
         cortinaCiega.classList.add("oculto");
-        document.querySelector(".contenedor-principal").classList.add("revelacion-activa");
+        if (!modoMapaActivo) {
+            document.querySelector(".contenedor-principal").classList.add("revelacion-activa");
+        }
         indicadorIdCarta.classList.add("oculto");
-        indicadorMarca.classList.remove("oculto");
+        indicadorMarca.classList.toggle("oculto", modoBanderasActivo || modoMapaActivo);
 
         bloqueModoCiego.classList.add("oculto");
-        bloqueRevelacion.classList.remove("oculto");
+        bloqueRevelacion.classList.toggle("oculto", modoMapaActivo);
+        resultadoMapa.classList.toggle("oculto", !modoMapaActivo);
 
-        badgeModoJuego.textContent = "🎉 Canción revelada";
-        badgeModoJuego.className = "badge-modo revelado";
+        badgeModoJuego.textContent = modoMapaActivo
+            ? "🌎 Modo Mapamundi"
+            : modoBanderasActivo ? "🚩 Modo Banderas" : "🎉 Canción revelada";
+        badgeModoJuego.className = modoBanderasActivo ? "badge-modo" : "badge-modo revelado";
 
         const { anio, fechaCompleta } = extraerDatosFecha(cancion.lanzamiento);
         revelacionAno.textContent = anio;
@@ -1512,6 +2848,14 @@ document.addEventListener("DOMContentLoaded", () => {
      * Limpia el estado de la ronda actual y vuelve directamente al escáner del juego.
      */
     function siguienteCarta() {
+        if (estadoPartidaMapa.activa) {
+            avanzarPartidaMapa();
+            return;
+        }
+        if (estadoPartidaBanderas.activa) {
+            avanzarPartidaBanderas();
+            return;
+        }
         if (estadoPartidaTubester.activa) {
             avanzarPartidaTubester();
             return;
@@ -1552,6 +2896,12 @@ document.addEventListener("DOMContentLoaded", () => {
      * Detiene reproductor y temporizadores, limpia la ronda y vuelve al menú principal.
      */
     function finalizarPartida() {
+        const finalizarModoBanderas = estadoPartidaBanderas.activa;
+        const finalizarModoMapa = estadoPartidaMapa.activa;
+        const rondasBanderasActivadas = estadoPartidaBanderas.rondasActivadas;
+        const cantidadRondasBanderas = estadoPartidaBanderas.cantidadRondas;
+        const rondasMapaActivadas = estadoPartidaMapa.rondasActivadas;
+        const cantidadRondasMapa = estadoPartidaMapa.cantidadRondas;
         detenerTemporizadorInicio();
         detenerTemporizador();
         if (estadoJuego.temporizadorRevelacion) {
@@ -1572,21 +2922,56 @@ document.addEventListener("DOMContentLoaded", () => {
         estadoPartidaTubester.rondaActual = 0;
         estadoPartidaTubester.cancionesDisponibles = [];
         estadoPartidaTubester.cancionesRestantes = [];
+        estadoPartidaBanderas.activa = false;
+        estadoPartidaBanderas.rondasActivadas = false;
+        estadoPartidaBanderas.cantidadRondas = 0;
+        estadoPartidaBanderas.rondaActual = 0;
+        estadoPartidaBanderas.cancionesDisponibles = [];
+        estadoPartidaBanderas.cancionesRestantes = [];
+        estadoPartidaBanderas.cancionPendiente = null;
+        estadoPartidaMapa.activa = false;
+        estadoPartidaMapa.rondasActivadas = false;
+        estadoPartidaMapa.cantidadRondas = 0;
+        estadoPartidaMapa.rondaActual = 0;
+        estadoPartidaMapa.cancionesDisponibles = [];
+        estadoPartidaMapa.cancionesRestantes = [];
+        estadoPartidaMapa.cancionPendiente = null;
+        estadoPartidaMapa.paisesCorrectos = [];
+        estadoPartidaMapa.paisSeleccionado = null;
+        estadoPartidaMapa.respuestaValidada = false;
+        estadoPartidaMapa.reproduciaAlPausar = false;
+        modoMapaActivo = false;
+        modoBanderasActivo = false;
+        modalInicioTurnoBanderas.classList.add("oculto");
+        modalPausaMapa.classList.add("oculto");
+        opcionesBanderasPartida.classList.add("oculto");
+        opcionesBanderasPartida.replaceChildren();
+        indicadorRondaBanderas.classList.add("oculto");
         indicadorRondaTubester.classList.add("oculto");
         indicadorJugador.classList.add("oculto");
+        interfazMapaJuego.classList.add("oculto");
         jugadorActual = 0;
         btnSiguienteCarta.textContent = "🃏 Siguiente Carta";
         seccionJuego.classList.add("oculto");
         seccionConfiguracion.classList.add("oculto");
         seccionConfiguracionTubester.classList.add("oculto");
+        seccionConfiguracionBanderas.classList.add("oculto");
         seccionResultado.classList.add("oculto");
         seccionMenu.classList.remove("oculto");
-        document.querySelector(".contenedor-principal").classList.remove("revelacion-activa");
+        const contenedorPrincipal = document.querySelector(".contenedor-principal");
+        contenedorPrincipal.classList.remove("revelacion-activa", "modo-banderas-activo", "modo-mapa-activo");
+        cortinaCiega.appendChild(btnForzarPlay);
         indicadorMarca.classList.add("oculto");
         indicadorIdCarta.classList.remove("oculto");
         cortinaCiega.classList.remove("oculto");
         bloqueRevelacion.classList.add("oculto");
         bloqueModoCiego.classList.remove("oculto");
+        document.querySelector(".etiqueta-inicio-banderas").textContent = "🚩 MODO BANDERAS";
+        if (finalizarModoBanderas) {
+            mostrarResultadosPartida(rondasBanderasActivadas, cantidadRondasBanderas);
+        } else if (finalizarModoMapa) {
+            mostrarResultadosPartida(rondasMapaActivadas, cantidadRondasMapa, true);
+        }
     }
 
     // =========================================================================
@@ -2200,7 +3585,10 @@ document.addEventListener("DOMContentLoaded", () => {
             document.createTextNode(` ${total === 1 ? "canción disponible" : "canciones disponibles"}`),
             recomendacion
         );
-        btnIniciarTubester.disabled = total === 0 || (rondasActivadas && total < cancionesRequeridas);
+        const partidaNoDisponible = total === 0 || (rondasActivadas && total < cancionesRequeridas);
+        btnIniciarTubester.disabled = partidaNoDisponible;
+        btnIniciarBanderas.disabled = partidaNoDisponible;
+        actualizarDisponibilidadMapa();
     }
 
     /**
@@ -2399,7 +3787,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         paisesMapa.forEach(pais => {
             const cantidad = distribucionPaisesMapa.get(pais.code) || 0;
-            const nombre = etiquetasPaisCatalogo[pais.code] || pais.name;
+            const nombre = etiquetasPaisMapa[pais.code] || pais.name;
             const forma = document.createElementNS(namespaceSvg, "path");
             forma.setAttribute("d", pais.path);
             forma.setAttribute("class", `pais-mapa${cantidad ? " pais-mapa-con-canciones" : ""}`);
@@ -2423,7 +3811,7 @@ document.addEventListener("DOMContentLoaded", () => {
             : [];
         marcadores.forEach(pais => {
             const cantidad = distribucionPaisesMapa.get(pais.code) || 0;
-            const nombre = etiquetasPaisCatalogo[pais.code] || pais.name;
+            const nombre = etiquetasPaisMapa[pais.code] || pais.name;
             const marcador = document.createElementNS(namespaceSvg, "circle");
             marcador.setAttribute("cx", String(pais.x));
             marcador.setAttribute("cy", String(pais.y));
@@ -2446,10 +3834,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
         const opcionesPais = [...distribucionPaisesMapa.entries()]
             .filter(([codigo]) => paisesPorCodigo.has(codigo) || marcadores.some(pais => pais.code === codigo))
-            .sort((a, b) => (etiquetasPaisCatalogo[a[0]] || a[0]).localeCompare(etiquetasPaisCatalogo[b[0]] || b[0], "es"));
+            .sort((a, b) => (etiquetasPaisMapa[a[0]] || a[0]).localeCompare(etiquetasPaisMapa[b[0]] || b[0], "es"));
         selectorPaisMapa.replaceChildren(new Option("Selecciona un país", ""));
         opcionesPais.forEach(([codigo, cantidad]) => {
-            const nombre = etiquetasPaisCatalogo[codigo] || paisesPorCodigo.get(codigo)?.name ||
+            const nombre = etiquetasPaisMapa[codigo] || paisesPorCodigo.get(codigo)?.name ||
                 marcadores.find(pais => pais.code === codigo)?.name || codigo;
             selectorPaisMapa.appendChild(new Option(`${nombre} (${cantidad})`, codigo));
         });
@@ -2471,7 +3859,7 @@ document.addEventListener("DOMContentLoaded", () => {
     function mostrarDetallePaisMapa(codigo) {
         const pais = window.TUBESTER_MAPA_MUNDIAL?.find(item => item.code === codigo);
         const marcador = window.TUBESTER_MAPA_MARCADORES?.find(item => item.code === codigo);
-        const nombre = etiquetasPaisCatalogo[codigo] || pais?.name || marcador?.name || codigo;
+        const nombre = etiquetasPaisMapa[codigo] || pais?.name || marcador?.name || codigo;
         const cantidad = distribucionPaisesMapa.get(codigo) || 0;
         detallePaisMapa.textContent = `${nombre}: ${cantidad} ${cantidad === 1 ? "canción" : "canciones"} con los filtros actuales.`;
         selectorPaisMapa.value = codigo;
@@ -2927,6 +4315,7 @@ document.addEventListener("DOMContentLoaded", () => {
         seccionMenu.classList.add("oculto");
         seccionListaCanciones.classList.add("oculto");
         seccionConfiguracionTubester.classList.add("oculto");
+        seccionConfiguracionBanderas.classList.add("oculto");
         seccionResultado.classList.add("oculto");
         seccionConfiguracion.classList.remove("oculto");
     });
@@ -2937,7 +4326,124 @@ document.addEventListener("DOMContentLoaded", () => {
     });
     btnVolverConfiguracionTubester.addEventListener("click", () => {
         seccionConfiguracionTubester.classList.add("oculto");
+        seccionConfiguracionMapa.classList.add("oculto");
         seccionConfiguracion.classList.remove("oculto");
+    });
+    btnModoBanderasTubester.addEventListener("click", () => {
+        seccionConfiguracionTubester.classList.add("oculto");
+        seccionConfiguracionBanderas.classList.remove("oculto");
+        renderizarConfiguracionBanderas();
+    });
+    btnVolverConfiguracionBanderas.addEventListener("click", () => {
+        seccionConfiguracionBanderas.classList.add("oculto");
+        seccionConfiguracionTubester.classList.remove("oculto");
+    });
+    btnModoMapaMundiTubester.addEventListener("click", async () => {
+        seccionConfiguracionTubester.classList.add("oculto");
+        seccionConfiguracionMapa.classList.remove("oculto");
+        renderizarConfiguracionMapa();
+        if (!paisesBanderasDisponibles) {
+            btnIniciarMapa.disabled = true;
+            mostrarEstadoConfiguracionMapa("Cargando regiones del mapa…", "aviso");
+            await cargarCatalogoPaisesBanderas();
+            renderizarConfiguracionMapa();
+        }
+    });
+    btnVolverConfiguracionMapa.addEventListener("click", () => {
+        seccionConfiguracionMapa.classList.add("oculto");
+        seccionConfiguracionTubester.classList.remove("oculto");
+    });
+    opcionesContinentesMapa.addEventListener("change", evento => {
+        const casillaTodoElMundo = evento.target.closest("input[data-todo-el-mundo]");
+        if (casillaTodoElMundo) {
+            jugarTodoElMundo = casillaTodoElMundo.checked;
+            if (jugarTodoElMundo) continentesMapa.clear();
+        } else {
+            const casillaContinente = evento.target.closest("input[data-continente-mapa]");
+            if (!casillaContinente) return;
+            jugarTodoElMundo = false;
+            if (casillaContinente.checked) continentesMapa.add(casillaContinente.value);
+            else continentesMapa.delete(casillaContinente.value);
+            if (!continentesMapa.size) jugarTodoElMundo = true;
+        }
+        renderizarConfiguracionMapa();
+    });
+    btnIniciarMapa.addEventListener("click", iniciarPartidaMapa);
+    document.querySelectorAll('input[name="tipo-dificultad-banderas"]').forEach(opcion => {
+        opcion.addEventListener("change", renderizarConfiguracionBanderas);
+    });
+    opcionesDificultadCompartidaBanderas.addEventListener("change", evento => {
+        const radio = evento.target.closest('input[name="dificultad-bandera-compartida"]');
+        if (radio) dificultadCompartidaBandera = radio.value;
+    });
+    dificultadIndividualBanderas.addEventListener("change", evento => {
+        const radio = evento.target.closest('input[type="radio"][data-jugador-indice]');
+        if (radio) dificultadesBanderasJugadores[Number(radio.dataset.jugadorIndice)] = radio.value;
+    });
+    opcionesBanderasPartida.addEventListener("click", evento => {
+        const boton = evento.target.closest(".bandera-opcion");
+        if (!boton || boton.disabled || !estadoPartidaBanderas.activa ||
+            estadoPartidaBanderas.respuestaValidada) return;
+        estadoPartidaBanderas.banderaSeleccionada = boton.dataset.codigoPais;
+        opcionesBanderasPartida.querySelectorAll(".bandera-opcion").forEach(opcion => {
+            const seleccionada = opcion === boton;
+            opcion.classList.toggle("seleccionada", seleccionada);
+            opcion.setAttribute("aria-pressed", String(seleccionada));
+        });
+    });
+    btnIniciarBanderas.addEventListener("click", iniciarPartidaBanderas);
+    btnCerrarResultadosBanderas.addEventListener("click", () => {
+        modalResultadosBanderas.classList.add("oculto");
+        document.getElementById("titulo-resultados-banderas").textContent = "Resultados de Modo Banderas";
+        btnNuevaPartida.focus();
+    });
+    btnPausaMapa.addEventListener("click", pausarPartidaMapa);
+    btnContinuarMapa.addEventListener("click", reanudarPartidaMapa);
+    btnTerminarMapa.addEventListener("click", finalizarPartida);
+    btnZoomMapaMas.addEventListener("click", () => aplicarZoomMapa(0.8));
+    btnZoomMapaMenos.addEventListener("click", () => aplicarZoomMapa(1.25));
+    btnConfirmarMapa.addEventListener("click", revelarCarta);
+    btnSiguienteMapa.addEventListener("click", siguienteCarta);
+    mapaMundialJuego.addEventListener("pointerdown", iniciarGestoMapa);
+    mapaMundialJuego.addEventListener("pointermove", moverGestoMapa);
+    mapaMundialJuego.addEventListener("pointerup", terminarGestoMapa);
+    mapaMundialJuego.addEventListener("pointercancel", terminarGestoMapa);
+    mapaMundialJuego.addEventListener("keydown", evento => {
+        if (evento.key !== "Enter" && evento.key !== " ") return;
+        const pais = evento.target.closest("[data-pais-codigo]");
+        if (!pais) return;
+        evento.preventDefault();
+        seleccionarPaisMapa(pais.dataset.paisCodigo);
+    });
+    window.addEventListener("resize", () => {
+        if (modoMapaActivo && mapaVistaActual) {
+            establecerVistaMapa(mapaVistaActual.x, mapaVistaActual.y, mapaVistaActual.height);
+        }
+    });
+    btnComenzarTurnoBanderas.addEventListener("click", () => {
+        if (estadoPartidaMapa.activa) {
+            const cancion = estadoPartidaMapa.cancionPendiente;
+            if (!cancion) {
+                console.error("[TubesTer] No hay una canción preparada para Modo Mapamundi.");
+                mostrarEstadoConfiguracionMapa("No se pudo preparar la canción. Termina la partida e inténtalo de nuevo.", "error");
+                modalInicioTurnoBanderas.classList.add("oculto");
+                return;
+            }
+            modalInicioTurnoBanderas.classList.add("oculto");
+            const idCarta = Array.isArray(cancion.ids) ? cancion.ids[0] : "";
+            iniciarModoCiego(cancion, idCarta);
+            return;
+        }
+        const cancion = estadoPartidaBanderas.cancionPendiente;
+        if (!estadoPartidaBanderas.activa || !cancion) {
+            console.error("[TubesTer] No hay una canción preparada para iniciar el turno de Banderas.");
+            estadoReproduccion.textContent = "No se pudo preparar la canción. Termina la partida e inténtalo de nuevo.";
+            modalInicioTurnoBanderas.classList.add("oculto");
+            return;
+        }
+        modalInicioTurnoBanderas.classList.add("oculto");
+        const idCarta = Array.isArray(cancion.ids) ? cancion.ids[0] : "";
+        iniciarModoCiego(cancion, idCarta);
     });
     btnRondasTubester.addEventListener("click", () => {
         const activadas = btnRondasTubester.getAttribute("aria-pressed") !== "true";

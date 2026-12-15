@@ -1,4 +1,4 @@
-# 🎵 TubesTer v1.2.2
+# 🎵 TubesTer v1.3.0
 
 > **Nota importante:** Este proyecto es una versión pensada para utilizarse como plataforma de música basada en YouTube, **sin ánimo de lucro**, con el objetivo principal de ayudar y servir de alternativa a aquellas personas que no dispongan de Spotify.
 
@@ -42,22 +42,17 @@ Las canciones con el mismo artista y título se pueden revisar desde **Buscar du
 * **HTML (~15.9%):** Estructura base de la aplicación[cite: 1].
 * **PWA:** Configuración mediante Service Worker (`sw.js`) y `manifest.json`[cite: 1].
 
-## Cambios de la versión 1.2.2
-- Se agregó la selección de **1 a 10 jugadores**, con un jugador seleccionado por defecto. Con un solo jugador, las opciones de duración se comportan como dificultad compartida.
-- Se pueden editar los nombres de los jugadores y elegir un color fijo o un degradado de dos colores, incluso al configurar una partida con un solo jugador. El botón **Colores aleatorios** elige uno o dos colores según el estilo seleccionado.
-- Los perfiles de los diez jugadores se guardan localmente en ese navegador/dispositivo y se conservan aunque se reduzca temporalmente la cantidad de jugadores. Si se borran los datos del sitio o del navegador, también se borran estos perfiles.
-- Para partidas con varios jugadores, se puede elegir el jugador inicial desde una lista o sortearlo, y seleccionar orden **Secuencial** o **Aleatorio**. La ayuda explica el orden seleccionado: en el orden secuencial se continúa desde el jugador inicial y se vuelve al primero al completar la ronda; en el aleatorio no se repiten jugadores hasta que todos hayan tenido su turno.
-- El botón para sortear al jugador inicial queda resaltado después del sorteo y se desactiva al elegir un jugador manualmente.
-- La configuración de Partida Tubester incluye un filtro plegable por décadas, desde antes de 1920 hasta después de 2026, además de canciones sin fecha. **Todas las décadas** está seleccionada por defecto y Limpiar décadas restaura esa opción. Al seleccionar décadas específicas, cada una muestra un porcentaje independiente (0–100%, por defecto 100%), con redondeo hacia arriba y su propio botón para volver a sortear.
-- En Partida Tubester, las versiones se identifican como **Versión de catálogo de canciones**; seleccionar una versión o un género lo agrega al instante. Al seleccionar **Todas las versiones** o **Todos los géneros**, se restablece el filtro correspondiente. El filtro por décadas aparece entre esos dos filtros.
-- Cada versión seleccionada en Partida Tubester tiene un porcentaje independiente de canciones (0–100%, por defecto 100%) con una barra en degradado rojo, amarillo y verde. Se aplica después de los filtros de género y las muestras por década, redondeando hacia arriba; el botón de sorteo confirma cuando genera un nuevo pack.
-- Si no se activan rondas, el contador recomienda 15 canciones por jugador: rojo si no se alcanza, amarillo al alcanzar el mínimo, transición gradual hacia verde entre dos y tres veces el mínimo y verde desde tres veces el mínimo. Si se activan rondas, exige una canción por jugador en cada ronda (jugadores × rondas); el número se muestra rojo si no alcanza ese total, verde si lo alcanza, y se bloquea el inicio mientras falten canciones. El indicador de ronda avanza cuando todos los jugadores completan su turno.
-- La selección de jugadores, los perfiles y el orden de turnos se aplican tanto a la partida clásica como a **Partida Tubester**. En dificultad Individual, cada jugador conserva la selección de duración propia.
+## Cambios de la versión 1.3.0
+- La configuración Tubester ofrece los accesos **Modo Clásico**, **Modo Banderas** y **Modo Mapa Mundi**.
+- Se añadió la pantalla de configuración de **Modo Banderas**, con dificultad compartida o individual. Las opciones Normal, Conocedor, Experto y Caos corresponden a 4, 6, 10 y 15 banderas, respectivamente; Normal queda seleccionado por defecto. Las dificultades se eligen con opciones visibles, y el modo individual muestra una matriz de botones de radio por jugador. Las elecciones se conservan al cambiar de pantalla.
+- **Modo Banderas** carga el catálogo ISO desde `country.json` y usa las imágenes SVG locales de `flags/4x3/`. Cada turno mezcla las banderas correctas de la canción con distractores hasta completar la dificultad elegida; no muestra sus nombres antes de responder. Se acepta cualquiera de los países asociados a una canción. La respuesta se valida al revelar o al agotarse el tiempo: cada acierto suma un punto al jugador del turno, sin penalización por error; el marcador acompaña al jugador y los resultados se ordenan al terminar la partida. En `file://` se usa como alternativa el conjunto de países del catálogo musical; por HTTP(S), el Service Worker precarga las banderas ISO para uso sin conexión.
+- **Modo Mapa Mundi** permite filtrar el catálogo por una o varias regiones: África, Asia, Europa, Oceanía, América como grupo (Norte, Centro y Sur), cada subregión americana por separado y Caribe. «Todo el mundo» está seleccionado por defecto; si una canción incluye varios países, basta con que uno pertenezca a las regiones elegidas. Durante el turno se muestra el mapa interactivo a pantalla completa, con zoom mediante botones o gestos táctiles y desplazamiento horizontal circular. Las islas pequeñas del Caribe y Oceanía se representan con marcadores visibles y seleccionables cuando su contorno no se distingue a esta escala. Se selecciona un país con un toque; el botón de confirmar aparece entonces y valida la respuesta. Los aciertos suman un punto y los errores no restan. La pausa detiene la partida y el audio, y los resultados aparecen al terminar. El mapa usa geometría local en `mapa-mundial.js` y países/datos ISO de `country.json`.
 
 ## 📁 Estructura del Repositorio
 * `index.html` - Página principal de la interfaz[cite: 1].
 * `app.js` - Lógica principal de funcionamiento y juego[cite: 1].
 * `canciones.js` & `canciones.json` - Base de datos y catálogo de pistas musicales[cite: 1].
+* `country.json` & `flags/4x3/` - Catálogo de países y banderas SVG locales para Modo Banderas.
 * `style.css` - Estilos visuales del proyecto[cite: 1].
 * `mapa-mundial.js` - Geometría local del mapamundi basada en datos públicos de Natural Earth.
 * `sw.js` - Service Worker para la gestión offline de la PWA[cite: 1].
