@@ -1,5 +1,5 @@
 // Service Worker para TubesTer (PWA)
-const CACHE_NAME = 'tubester-v61';
+const CACHE_NAME = 'tubester-v62';
 
 const ARCHIVOS_CACHE = [
   './',

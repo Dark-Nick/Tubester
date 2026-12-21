@@ -1999,6 +1999,20 @@ button:disabled {
     min-height: 18px;
 }
 
+.btn-elegir-otra-cancion {
+    width: auto;
+    max-width: 100%;
+    padding: 10px 16px;
+}
+
+.contenedor-principal.modo-mapa-activo .btn-elegir-otra-cancion {
+    position: fixed;
+    right: 50%;
+    bottom: calc(20px + env(safe-area-inset-bottom));
+    z-index: 5;
+    transform: translateX(50%);
+}
+
 .controles-modo-ciego {
     width: 100%;
     display: flex;
