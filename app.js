@@ -185,6 +185,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const temporizadorSegundos = document.getElementById("temporizador-segundos");
     const barraProgresoRelleno = document.getElementById("barra-progreso-relleno");
     const estadoReproduccion = document.getElementById("estado-reproduccion");
+    const btnElegirOtraCancion = document.getElementById("btn-elegir-otra-cancion");
     const btnPlayPause = document.getElementById("btn-play-pause");
     const btnRevelar = document.getElementById("btn-revelar");
     const btnCancelarJuego = document.getElementById("btn-cancelar-juego");
@@ -719,17 +720,72 @@ document.addEventListener("DOMContentLoaded", () => {
      * @param {Object} event - Evento de error enviado por YouTube.
      */
     function onPlayerError(event) {
+        console.log(`[TubesTer] Canción con problemas de URL: ${estadoJuego.cancionActual.cancion} |`);
         console.error("[TubesTer] Error del reproductor YouTube:", event.data);
         if (pasarAlSiguienteYoutube(event.data)) return;
 
-        const mensaje = "No se pudo reproducir la canción. Se agotaron los enlaces de respaldo.";
+        manejarErrorFinalReproduccion("No se pudo reproducir la canción. Se agotaron los enlaces de respaldo.");
+    }
+
+    function manejarErrorFinalReproduccion(mensaje) {
         detenerTemporizadorInicio();
+        detenerTemporizador();
+        estadoJuego.estaReproduciendo = false;
         estadoJuego.inicioReproduccionSolicitado = false;
         const estadoVisible = bloqueRevelacion.classList.contains("oculto")
             ? estadoReproduccion
             : estadoRevelacion;
         estadoVisible.textContent = mensaje;
         btnForzarPlay.classList.add("oculto");
+        btnElegirOtraCancion.classList.add("oculto");
+        btnRevelar.disabled = true;
+
+        const estadoPartida = estadoPartidaTubester.activa
+            ? estadoPartidaTubester
+            : estadoPartidaBanderas.activa
+                ? estadoPartidaBanderas
+                : estadoPartidaMapa.activa
+                    ? estadoPartidaMapa
+                    : null;
+        if (!estadoPartida || bloqueModoCiego.classList.contains("oculto")) return;
+
+        const hayOtraCancion = estadoPartida.cancionesRestantes.length > 0 ||
+            estadoPartida.cancionesDisponibles.some(cancion => cancion !== estadoJuego.cancionActual);
+        if (hayOtraCancion) {
+            btnElegirOtraCancion.classList.remove("oculto");
+        } else {
+            estadoVisible.textContent += " No hay otra canción disponible en este catálogo.";
+        }
+    }
+
+    function elegirOtraCancionMismoTurno() {
+        const estadoPartida = estadoPartidaTubester.activa
+            ? estadoPartidaTubester
+            : estadoPartidaBanderas.activa
+                ? estadoPartidaBanderas
+                : estadoPartidaMapa.activa
+                    ? estadoPartidaMapa
+                    : null;
+        if (!estadoPartida) return;
+
+        if (estadoPartida.cancionesRestantes.length === 0) {
+            estadoPartida.cancionesRestantes = estadoPartida.cancionesDisponibles
+                .filter(cancion => cancion !== estadoJuego.cancionActual);
+        }
+        if (estadoPartida.cancionesRestantes.length === 0) {
+            btnElegirOtraCancion.classList.add("oculto");
+            return;
+        }
+
+        btnElegirOtraCancion.classList.add("oculto");
+        btnRevelar.disabled = false;
+        if (estadoPartidaTubester.activa) {
+            elegirSiguienteCancionTubester();
+        } else if (estadoPartidaBanderas.activa) {
+            prepararSiguienteTurnoBanderas();
+        } else {
+            prepararSiguienteTurnoMapa();
+        }
     }
 
     /**
@@ -763,11 +819,10 @@ document.addEventListener("DOMContentLoaded", () => {
      */
     function reproducirYoutubeActual() {
         if (!ytPlayer || !estadoJuego.reproductorListo) return;
-
         const videoId = estadoJuego.youtubeIds[estadoJuego.indiceYoutubeActual];
         if (!videoId) {
-            estadoReproduccion.textContent = "No hay enlaces de YouTube válidos para esta canción.";
-            btnForzarPlay.classList.add("oculto");
+            console.log(`[TubesTer] Canción con problemas de URL: ${estadoJuego.estaReproduciendo} |`);
+            manejarErrorFinalReproduccion("Esta canción no tiene enlaces de YouTube válidos.");
             return;
         }
 
@@ -797,10 +852,8 @@ document.addEventListener("DOMContentLoaded", () => {
                 const estadoVisible = bloqueRevelacion.classList.contains("oculto")
                     ? estadoReproduccion
                     : estadoRevelacion;
-                estadoVisible.textContent = "No se pudo cargar la canción. Se agotaron los enlaces de respaldo.";
-                detenerTemporizadorInicio();
-                estadoJuego.inicioReproduccionSolicitado = false;
-                btnForzarPlay.classList.add("oculto");
+                estadoVisible.textContent = `No se pudo cargar la canción: ${cancion.titulo} (${anio}). Se agotaron los enlaces de respaldo.`;
+                manejarErrorFinalReproduccion("No se pudo cargar la canción. Se agotaron los enlaces de respaldo.");
             }
         }
     }
@@ -1030,6 +1083,8 @@ document.addEventListener("DOMContentLoaded", () => {
         bloqueModoCiego.classList.remove("oculto");
         bloqueRevelacion.classList.add("oculto");
         cortinaCiega.classList.remove("oculto");
+        btnElegirOtraCancion.classList.add("oculto");
+        btnRevelar.disabled = false;
 
         if (modoMapaActivo) {
             contenedorPrincipal.classList.add("modo-mapa-activo");
@@ -1070,7 +1125,6 @@ document.addEventListener("DOMContentLoaded", () => {
         barraTiempoMapaRelleno.style.width = "100%";
         barraTiempoMapaRelleno.style.backgroundColor = "#1ed760";
         ecualizadorOndas.classList.remove("sonando");
-
         const enlacesYoutube = Array.isArray(cancion.youtube_urls) ? cancion.youtube_urls : [];
         estadoJuego.youtubeIds = enlacesYoutube.map(extraerVideoId).filter(Boolean);
         estadoJuego.indiceYoutubeActual = 0;
@@ -1078,8 +1132,7 @@ document.addEventListener("DOMContentLoaded", () => {
             console.warn(`[TubesTer] Se omitieron ${enlacesYoutube.length - estadoJuego.youtubeIds.length} enlaces de YouTube inválidos para ${cancion.titulo}.`);
         }
         if (estadoJuego.youtubeIds.length === 0) {
-            estadoReproduccion.textContent = "Esta canción no tiene enlaces de YouTube válidos.";
-            btnForzarPlay.classList.add("oculto");
+            manejarErrorFinalReproduccion(`Esta canción no tiene enlaces de YouTube válidos: ${cancion.artista} - ${cancion.titulo}.`);
             return;
         }
 
@@ -2797,10 +2850,10 @@ document.addEventListener("DOMContentLoaded", () => {
         if (estadoPartidaTubester.cancionesRestantes.length === 0) {
             estadoPartidaTubester.cancionesRestantes = [...estadoPartidaTubester.cancionesDisponibles];
         }
-
         const indiceAleatorio = Math.floor(Math.random() * estadoPartidaTubester.cancionesRestantes.length);
         const [cancionElegida] = estadoPartidaTubester.cancionesRestantes.splice(indiceAleatorio, 1);
         const idCarta = Array.isArray(cancionElegida.ids) ? cancionElegida.ids[0] : "";
+        console.log(`[TubesTer HACK] canción elegida: ${cancionElegida.titulo}  |  ${cancionElegida.artista}`);
         iniciarModoCiego(cancionElegida, idCarta);
     }
 
@@ -4712,6 +4765,7 @@ document.addEventListener("DOMContentLoaded", () => {
     btnPlayPause.addEventListener("click", togglePlayPause);
     btnRevelar.addEventListener("click", revelarCarta);
     btnCancelarJuego.addEventListener("click", cancelarJuego);
+    btnElegirOtraCancion.addEventListener("click", elegirOtraCancionMismoTurno);
 
     btnForzarPlay.addEventListener("click", () => {
         if (!ytPlayer || !estadoJuego.reproductorListo) return;
