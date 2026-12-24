@@ -720,11 +720,11 @@ document.addEventListener("DOMContentLoaded", () => {
      * @param {Object} event - Evento de error enviado por YouTube.
      */
     function onPlayerError(event) {
-        console.log(`[TubesTer] Canción con problemas de URL: ${estadoJuego.cancionActual.cancion} |`);
+        console.log(`[TubesTer] Canción con problemas de URL: ${estadoJuego.cancionActual.titulo} | ${estadoJuego.cancionActual.artista}`);
         console.error("[TubesTer] Error del reproductor YouTube:", event.data);
         if (pasarAlSiguienteYoutube(event.data)) return;
 
-        manejarErrorFinalReproduccion("No se pudo reproducir la canción. Se agotaron los enlaces de respaldo.");
+        manejarErrorFinalReproduccion(`No se pudo reproducir "${estadoJuego.cancionActual.titulo}" de ${estadoJuego.cancionActual.artista}. Se agotaron los enlaces de respaldo.`);
     }
 
     function manejarErrorFinalReproduccion(mensaje) {
@@ -925,6 +925,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 const estadoVisible = bloqueRevelacion.classList.contains("oculto")
                     ? estadoReproduccion
                     : estadoRevelacion;
+                console.log(`[TubesTer ENTRO AQUI 928] canción elegida: ${cancionElegida.titulo}  |  ${cancionElegida.artista}`);
                 estadoVisible.textContent = "No se pudo iniciar la canción. Se agotaron los enlaces de respaldo.";
                 estadoJuego.inicioReproduccionSolicitado = false;
                 btnForzarPlay.classList.add("oculto");
